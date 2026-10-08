@@ -16,6 +16,7 @@ npm tulee Node.js-asennuksen mukana, joten sitä ei tarvitse asentaa erikseen.
 Voit tarkistaa asentamasi versiot komennolla:
 
 ```powershell
+git --version
 node --version
 npm --version
 python --version
