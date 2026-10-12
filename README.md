@@ -10,6 +10,7 @@ Asenna seuraavat työkalut:
 - [Node.js (v20+)](https://nodejs.org/en/download/)
 - [Python 3.13](https://www.python.org/downloads/)
 - [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- [Ollama](https://ollama.com/download)
 
 npm tulee Node.js-asennuksen mukana, joten sitä ei tarvitse asentaa erikseen.
 
@@ -21,6 +22,7 @@ node --version
 npm --version
 python --version
 uv --version
+ollama --version
 ```
 
 Muista tarvittaessa lisätä/päivittää työkalut myös PATHiin, että toimivat komennoilla terminaalissa.
@@ -78,9 +80,19 @@ Voit tarkistaa API:n avaamalla:
 - `http://localhost:8000/docs`
 - `http://localhost:8000/redoc`
 
-## 4. Projektin käynnistäminen yhdessä
+## 4. Asenna kielimalli
 
-Frontend käyttää oletusarvoisesti porttia `5173` ja backend porttia `8000`.
+Huom! Kielimallin koko on n. 8 GB. Varmista, että vapaata levytilaa on riittävästi.
+
+```powershell
+ollama pull gemma4:12b
+```
+
+Voit tarkistaa, että Ollama on käynnissä osoitteesta `http://localhost:11434/`
+
+## 5. Projektin käynnistäminen yhdessä
+
+Frontend käyttää oletusarvoisesti porttia `5173`, backend porttia `8000` ja Ollama porttia `11434`.
 
 ## Projektin rakenne
 
@@ -105,3 +117,4 @@ ai-pedagogiikassa/
 - Python 3.13
 - uv
 - npm
+- Ollama + Gemma 4
