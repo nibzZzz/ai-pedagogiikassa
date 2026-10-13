@@ -80,6 +80,16 @@ Voit tarkistaa API:n avaamalla:
 - `http://localhost:8000/docs`
 - `http://localhost:8000/redoc`
 
+Frontendin API-tyypit generoidaan `openapi-typescript`-työkalulla FastAPI-palvelimen OpenAPI-skeemasta, ja `openapi-fetch` käyttää niitä pyynnöissä. Pidä backend käynnissä ja suorita frontend-kansiossa:
+
+```powershell
+npm run generate:api
+```
+
+FastAPI tarjoaa skeeman automaattisesti osoitteessa `http://localhost:8000/openapi.json`; sitä ei tarvitse luoda tai ylläpitää erillisenä tiedostona.
+
+Generoitu `frontend/src/lib/api/schema.d.ts` on jätetty pois Gitistä, joten aja generointikomento.
+
 ## 4. Asenna kielimalli
 
 Huom! Kielimallin koko on n. 8 GB. Varmista, että vapaata levytilaa on riittävästi.
