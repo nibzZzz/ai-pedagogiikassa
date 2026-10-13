@@ -1,2 +1,79 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<script lang="ts">
+	import createClient from 'openapi-fetch';
+	import type { paths } from '../lib/api/schema';
+
+	const api = createClient<paths>({ baseUrl: 'http://localhost:8000' });
+
+	let response = $state<string | null>(null);
+	let error = $state<string | null>(null);
+	let loading = $state(false);
+
+	async function checkBackend() {
+		loading = true;
+		response = null;
+		error = null;
+
+		try {
+			const { data, error: requestError } = await api.GET('/');
+			if (requestError) {
+				throw new Error('The backend returned an error response.');
+			}
+			if (!data) {
+				throw new Error('The backend returned an empty response.');
+			}
+
+			response = data.Hello;
+		} catch (cause) {
+			error = cause instanceof Error ? cause.message : 'Could not connect to the backend.';
+		} finally {
+			loading = false;
+		}
+	}
+</script>
+
+<svelte:head>
+	<title>Svelte + FastAPI</title>
+</svelte:head>
+
+<main>
+	<h1>Svelte + FastAPI</h1>
+	<p>Send a request from this Svelte page to the FastAPI backend.</p>
+
+	<button onclick={checkBackend} disabled={loading}>
+		{loading ? 'Connecting…' : 'Check backend connection'}
+	</button>
+
+	{#if response}
+		<p>Backend response: {response}</p>
+	{:else if error}
+		<p>Request failed: {error}</p>
+	{/if}
+</main>
+
+<style>
+	main {
+		max-width: 40rem;
+		margin: 4rem auto;
+		padding: 0 1.5rem;
+		font-family: system-ui, sans-serif;
+	}
+
+	h1 {
+		margin-bottom: 0.5rem;
+	}
+
+	button {
+		margin-top: 1rem;
+		padding: 0.65rem 1rem;
+		border: 0;
+		border-radius: 0.35rem;
+		background: #2563eb;
+		color: white;
+		cursor: pointer;
+	}
+
+	button:disabled {
+		cursor: wait;
+		opacity: 0.7;
+	}
+</style>
