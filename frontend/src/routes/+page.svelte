@@ -29,6 +29,21 @@
 			loading = false;
 		}
 	}
+	
+	/* Formiin liittyvät koodit */
+	import WorkspaceComplete from '../lib/workspaceBase.svelte';
+	
+	let generatedResponse = $state(null);
+	
+	function handleSubmit(formData) {
+		console.log("Lomake ok, ", formData);
+		
+		// Tähän tilalle oikea API kutsu joka taas liitetään tuohon generatedResponse ja vastaus ilmaantuu tauluun
+		let formattedAIRequest = formData.selectedLevel + formData.enteredText;
+		
+		generatedResponse = formData.enteredText;
+	}
+	
 </script>
 
 <svelte:head>
@@ -49,6 +64,12 @@
 		<p>Request failed: {error}</p>
 	{/if}
 </main>
+
+<!-- Pääkoodi sivuun itse -->
+<WorkspaceComplete 
+	onSubmit={handleSubmit} 
+	response={generatedResponse}
+/>
 
 <style>
 	main {
@@ -75,5 +96,41 @@
 	button:disabled {
 		cursor: wait;
 		opacity: 0.7;
+	}
+	
+	/* Itse oikea css tässä alla, poista yllä oleva osa kun ei enää tarvetta */
+	
+	:root {
+		--green: #16a34a;
+		--green-hover: #15803d;
+		--text: #111827;
+		--muted: #6b7280;
+		--border: #e5e7eb;
+		--control-border: #d1d5db;
+		--surface: #f9fafb;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	body {
+		margin: 0;
+		background: #ffffff;
+		color: var(--text);
+		font-family: Inter, Arial, sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	button, textarea, input {
+		font: inherit;
+	}
+
+	button {
+		cursor: pointer;
+	}
+
+	.app-shell {
+		min-height: 100vh;
 	}
 </style>
