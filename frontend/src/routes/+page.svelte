@@ -1,12 +1,15 @@
 <script lang="ts">
 	import createClient from 'openapi-fetch';
 	import type { paths } from '../lib/api/schema';
+	import Topbar from '../lib/components/topbar.svelte';
+	import Modal from '../lib/components/modal.svelte';
 
 	const api = createClient<paths>({ baseUrl: 'http://localhost:8000' });
 
 	let response = $state<string | null>(null);
 	let error = $state<string | null>(null);
 	let loading = $state(false);
+	let showInstructions = $state(false);
 
 	async function checkBackend() {
 		loading = true;
@@ -31,7 +34,7 @@
 	}
 	
 	/* Formiin liittyvät koodit */
-	import WorkspaceComplete from '../lib/workspaceBase.svelte';
+	import WorkspaceComplete from '../lib/components/workspaceBase.svelte';
 	
 	let generatedResponse = $state(null);
 	
@@ -49,6 +52,8 @@
 <svelte:head>
 	<title>Svelte + FastAPI</title>
 </svelte:head>
+
+<Topbar onOpenInstructions={() => showInstructions = true} />
 
 <main>
 	<h1>Svelte + FastAPI</h1>
@@ -70,6 +75,11 @@
 	onSubmit={handleSubmit} 
 	response={generatedResponse}
 />
+
+{#if showInstructions}
+    <Modal closeInstructions={() => showInstructions = false} />
+{/if}
+
 
 <style>
 	main {
