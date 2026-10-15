@@ -1,12 +1,15 @@
 <script lang="ts">
 	import createClient from 'openapi-fetch';
 	import type { paths } from '../lib/api/schema';
+	import Topbar from '../lib/components/topbar.svelte';
+	import Modal from '../lib/components/modal.svelte';
 
 	const api = createClient<paths>({ baseUrl: 'http://localhost:8000' });
 
 	let response = $state<string | null>(null);
 	let error = $state<string | null>(null);
 	let loading = $state(false);
+	let showInstructions = $state(false);
 
 	async function checkBackend() {
 		loading = true;
@@ -35,6 +38,8 @@
 	<title>Svelte + FastAPI</title>
 </svelte:head>
 
+<Topbar onOpenInstructions={() => showInstructions = true} />
+
 <main>
 	<h1>Svelte + FastAPI</h1>
 	<p>Send a request from this Svelte page to the FastAPI backend.</p>
@@ -49,6 +54,11 @@
 		<p>Request failed: {error}</p>
 	{/if}
 </main>
+
+{#if showInstructions}
+    <Modal closeInstructions={() => showInstructions = false} />
+{/if}
+
 
 <style>
 	main {
