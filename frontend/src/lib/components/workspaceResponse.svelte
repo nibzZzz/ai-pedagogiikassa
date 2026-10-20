@@ -1,8 +1,8 @@
 <!-- Koodiblokki -->
-<script>
-	let { response } = $props();
-	
-	console.log({response});
+<script lang="ts">
+	import type { components } from '../api/schema';
+
+	let { response }: { response: components['schemas']['GenerateTextResponse']['modified_text'] | null } = $props();
 </script>
 
 <!-- Pohja, itse vastaus -->

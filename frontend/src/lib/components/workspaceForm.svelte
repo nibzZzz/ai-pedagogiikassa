@@ -1,16 +1,24 @@
 <!-- Koodiblokki -->
-<script>
-	let { onSubmit } = $props();
+<script lang="ts">
+	import type { components } from '../api/schema';
+
+	let {
+		onSubmit,
+		disabled = false
+	}: {
+		onSubmit: (request: components['schemas']['GenerateTextRequest']) => void;
+		disabled?: boolean;
+	} = $props();
 	
 	let enteredText = $state("");
-	let selectedLevel = $state("A1");
+	let selectedLevel = $state<components['schemas']['GenerateTextRequest']['target_level']>("A1");
 	
-	function handleSubmit (event) {
+	function handleSubmit (event: SubmitEvent) {
 		event.preventDefault();
 		
-		//console.log("formin oma check");
+		if (disabled || !enteredText.trim()) return;
 		
-		onSubmit({enteredText, selectedLevel});
+		onSubmit({ text: enteredText, target_level: selectedLevel });
 	}
 </script>
 
@@ -74,7 +82,7 @@
             ></textarea>
     </div>
 
-    <button type="submit" class="adapt-button">
+    <button type="submit" class="adapt-button" disabled={disabled}>
         Luo eriytetty materiaali
     </button>
 </form>
@@ -198,6 +206,11 @@
 
 	.adapt-button:hover {
 		background: var(--green-hover);
+	}
+
+	.adapt-button:disabled {
+		cursor: wait;
+		opacity: 0.7;
 	}
 	
 	@media (max-width: 1100px) {
