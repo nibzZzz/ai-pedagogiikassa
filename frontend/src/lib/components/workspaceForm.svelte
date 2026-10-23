@@ -1,90 +1,128 @@
 <!-- Koodiblokki -->
 <script lang="ts">
-	import type { components } from '../api/schema';
+	import { api } from "#lib/conf/generalConf.ts";
+	import type { CEFRLevel } from "#lib/util/types.ts";
+	import type { components } from "../api/schema";
 
 	let {
 		onSubmit,
-		disabled = false
+		disabled = false,
 	}: {
-		onSubmit: (request: components['schemas']['GenerateTextRequest']) => void;
+		onSubmit: (
+			request: components["schemas"]["GenerateTextRequest"],
+		) => void;
 		disabled?: boolean;
 	} = $props();
-	
+
 	let enteredText = $state("");
-	let selectedLevel = $state<components['schemas']['GenerateTextRequest']['target_level']>("A1");
-	
-	function handleSubmit (event: SubmitEvent) {
+	let selectedLevel =
+		$state<components["schemas"]["GenerateTextRequest"]["target_level"]>(
+			"A1",
+		);
+	let evaluationResult = $state<CEFRLevel | null>(null);
+	let loadingEvaluation = $state(false);
+
+	function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
-		
+
 		if (disabled || !enteredText.trim()) return;
-		
+
 		onSubmit({ text: enteredText, target_level: selectedLevel });
+	}
+
+	// Function evaluates CEFR level of the entered text via an external API call
+	async function evaluateLevel(text: string) {
+		loadingEvaluation = true;
+		const { data, response } = await api.POST("/evaluate", { body: { text } });
+		const respText = data?.evaluated_text ?? "Arviointi epäonnistui.";
+
+		evaluationResult =
+			response.status === 200 ? (respText as CEFRLevel) : null;
+		loadingEvaluation = false;
 	}
 </script>
 
 <!-- Itse formi kokonaisuudessaan -->
-<form class="material-form"	onsubmit={handleSubmit}>
-    <fieldset class="level-fieldset">
-        <legend>Oppilaan kielitaso</legend>
+<form class="material-form" onsubmit={handleSubmit}>
+	<fieldset class="level-fieldset">
+		<legend>Oppilaan kielitaso</legend>
 
-        <div class="level-grid">
-            <label class="level-option">
-                <input
+		<div class="level-grid">
+			<label class="level-option">
+				<input
 					type="radio"
-                    name="level"
-                    value="A1"
-                    checked
+					name="level"
+					value="A1"
+					checked
 					bind:group={selectedLevel}
-                >
-                <span>A1</span>
-            </label>
+				/>
+				<span>A1</span>
+			</label>
 
-            <label class="level-option">
-                <input 
-					type="radio" 
-					name="level" 
+			<label class="level-option">
+				<input
+					type="radio"
+					name="level"
 					value="A2"
 					bind:group={selectedLevel}
-				>
-                <span>A2</span>
-            </label>
+				/>
+				<span>A2</span>
+			</label>
 
-            <label class="level-option">
-                <input 
-					type="radio" 
-					name="level" 
+			<label class="level-option">
+				<input
+					type="radio"
+					name="level"
 					value="B1"
 					bind:group={selectedLevel}
-				>
-                <span>B1</span>
-            </label>
+				/>
+				<span>B1</span>
+			</label>
 
-            <label class="level-option">
-                <input 
-					type="radio" 
-					name="level" 
+			<label class="level-option">
+				<input
+					type="radio"
+					name="level"
 					value="B2"
 					bind:group={selectedLevel}
-				>
-                <span>B2</span>
-            </label>
-        </div>
-    </fieldset>
+				/>
+				<span>B2</span>
+			</label>
+		</div>
+	</fieldset>
 
-    <div class="text-field">
-        <label for="material">Oppimateriaalin teksti</label>
-            <textarea
-				bind:value={enteredText}
-                id="material"
-                name="material"
-                maxlength="15000"
-                placeholder="Liitä oppimateriaali tähän."
-            ></textarea>
-    </div>
+	<div class="text-field">
+		<label for="material">
+			Oppimateriaalin teksti
+			{#if evaluationResult !== null}
+				<span class="text-(--green)">
+					(Arvioitu kielitaso: {evaluationResult})
+				</span>
+			{/if}
+			<span> </span>
+		</label>
+		<textarea
+			bind:value={enteredText}
+			id="material"
+			name="material"
+			maxlength="15000"
+			placeholder="Liitä oppimateriaali tähän."
+			oninput={() => (evaluationResult = null)}></textarea>
+	</div>
 
-    <button type="submit" class="adapt-button" disabled={disabled}>
-        Luo eriytetty materiaali
-    </button>
+	<button type="submit" class="adapt-button" {disabled}>
+		Luo eriytetty materiaali
+	</button>
+	<button
+		class="bg-[#768894] text-white rounded-md py-3 hover:bg-[#5a6b7a] font-semibold disabled:cursor-wait disabled:opacity-70"
+		onclick={(e: MouseEvent) => {
+			e.preventDefault();
+			evaluateLevel(enteredText);
+		}}
+		disabled={loadingEvaluation}
+	>
+		Arvioi lähtömateriaalin kielitaso
+	</button>
 </form>
 
 <!-- Tyliiblokki -->
@@ -94,7 +132,7 @@
 		flex-direction: column;
 		gap: 24px;
 	}
-	
+
 	.level-fieldset {
 		min-width: 0;
 		margin: 0;
@@ -109,13 +147,13 @@
 		font-size: 14px;
 		font-weight: 600;
 	}
-	
+
 	.level-grid {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 12px;
 	}
-	
+
 	.level-option {
 		position: relative;
 		cursor: pointer;
@@ -156,7 +194,7 @@
 		outline: 3px solid #86efac;
 		outline-offset: 3px;
 	}
-	
+
 	.text-field {
 		display: flex;
 		flex-direction: column;
@@ -168,7 +206,7 @@
 		font-size: 14px;
 		font-weight: 600;
 	}
-	
+
 	textarea {
 		display: block;
 		width: 100%;
@@ -212,18 +250,18 @@
 		cursor: wait;
 		opacity: 0.7;
 	}
-	
+
 	@media (max-width: 1100px) {
 		.level-grid {
 			gap: 8px;
 		}
 	}
-	
+
 	@media (max-width: 400px) {
 		.level-grid {
 			gap: 6px;
 		}
-		
+
 		.adapt-button {
 			font-size: 14px;
 		}
