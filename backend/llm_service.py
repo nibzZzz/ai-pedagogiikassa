@@ -1,8 +1,13 @@
 
 import httpx
 
+MODELS = [
+    "gemma4:12b", 
+    "jobautomation/OpenEuroLLM-Finnish:latest"
+]
+
 OLLAMA_URL = "http://127.0.0.1:11434"
-MODEL = "gemma4:12b"
+MODEL = MODELS[1]
 
 
 async def generate_text(text: str, target_level: str) -> str:

@@ -7,7 +7,7 @@
 	 * onSubmit = Palauttaa ensin funktion jolla hoidetaan lomakkeen tietojen siirto 
 	 * response = Tekoälyn antama vastaus joka tulee näyttää
 	 */
-	let { onSubmit, response } = $props();
+	let { onSubmit, response, loadingText, targetLevel } = $props();
 </script>
 
 <!-- Pohja itse jonne loppu formi rakentuu -->
@@ -22,7 +22,7 @@
 			</div>
 			<CompleteForm onSubmit={onSubmit} />
 		</section>
-		<CompleteResponse response={response} />
+		<CompleteResponse response={response} loading={loadingText} targetLevel={targetLevel} />
 	</div>
 </main>
 

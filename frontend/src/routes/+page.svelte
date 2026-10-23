@@ -35,16 +35,30 @@
 	
 	/* Formiin liittyvät koodit */
 	import WorkspaceComplete from '../lib/components/workspaceBase.svelte';
+    import type { LanguageLevel } from '../util/types';
 	
-	let generatedResponse = $state(null);
+	let generatedResponse: string | null = $state(null);
+	let loading_text = $state(false);
+	let targetLevel: LanguageLevel | null = $state(null);
 	
-	function handleSubmit(formData) {
+	async function handleSubmit(formData: { enteredText: string; selectedLevel: string }) {
 		console.log("Lomake ok, ", formData);
+
+		loading_text = true;
+		targetLevel = null;
 		
 		// Tähän tilalle oikea API kutsu joka taas liitetään tuohon generatedResponse ja vastaus ilmaantuu tauluun
-		let formattedAIRequest = formData.selectedLevel + formData.enteredText;
+		const resp = await api.POST('/generate', {
+			body: {
+				text: formData.enteredText,
+				target_level: formData.selectedLevel as LanguageLevel
+			}
+		});
+		const respText = resp.data?.modified_text ?? null;
 		
-		generatedResponse = formData.enteredText;
+		generatedResponse = respText;
+		loading_text = false;
+		targetLevel = formData.selectedLevel as LanguageLevel;
 	}
 	
 </script>
@@ -74,6 +88,8 @@
 <WorkspaceComplete 
 	onSubmit={handleSubmit} 
 	response={generatedResponse}
+	loadingText={loading_text}
+	targetLevel={targetLevel}
 />
 
 {#if showInstructions}

@@ -1,6 +1,6 @@
 <!-- Koodiblokki -->
 <script>
-	let { response } = $props();
+	let { response, loading, targetLevel } = $props();
 	
 	console.log({response});
 </script>
@@ -11,11 +11,11 @@
     aria-labelledby="output-heading"
 >
     <div class="panel-heading">
-        <h2 id="output-heading">Eriytetty materiaali (A1)</h2>
+        <h2 id="output-heading">Eriytetty materiaali {targetLevel ? `(${targetLevel})` : ""}</h2>
     </div>
 
     <div class="output-content">
-        <p>{response ?? "Eriytetty materiaali näkyy tässä."}</p>
+        <p>{loading ? "Ladataan..." : response ?? "Eriytetty materiaali näkyy tässä."}</p>
     </div>
 </section>
 
