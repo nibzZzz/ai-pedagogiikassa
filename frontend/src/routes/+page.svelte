@@ -1,8 +1,9 @@
 <script lang="ts">
 	import createClient from 'openapi-fetch';
-	import type { paths } from '../lib/api/schema';
+	import type { components, paths } from '../lib/api/schema';
 	import Topbar from '../lib/components/topbar.svelte';
 	import Modal from '../lib/components/modal.svelte';
+	import WorkspaceComplete from '../lib/components/workspaceBase.svelte';
 
 	const api = createClient<paths>({ baseUrl: 'http://localhost:8000' });
 
@@ -34,19 +35,28 @@
 	}
 	
 	/* Formiin liittyvät koodit */
-	import WorkspaceComplete from '../lib/components/workspaceBase.svelte';
-	
-	let generatedResponse = $state(null);
-	
-	function handleSubmit(formData) {
-		console.log("Lomake ok, ", formData);
-		
-		// Tähän tilalle oikea API kutsu joka taas liitetään tuohon generatedResponse ja vastaus ilmaantuu tauluun
-		let formattedAIRequest = formData.selectedLevel + formData.enteredText;
-		
-		generatedResponse = formData.enteredText;
+	let generatedResponse = $state<string | null>(null);
+	let generating = $state(false);
+
+	async function handleSubmit(request: components['schemas']['GenerateTextRequest']) {
+		generating = true;
+		generatedResponse = 'Luodaan eriytettyä materiaalia…';
+
+		try {
+			const { data, error: requestError } = await api.POST('/generate', { body: request });
+			if (requestError || !data) {
+				throw new Error('Backend palautti virheen.');
+			}
+
+			generatedResponse = data.modified_text;
+		} catch (cause) {
+			generatedResponse =
+				cause instanceof Error ? cause.message : 'Yhteys backendiin epäonnistui.';
+		} finally {
+			generating = false;
+		}
 	}
-	
+
 </script>
 
 <svelte:head>
@@ -55,25 +65,11 @@
 
 <Topbar onOpenInstructions={() => showInstructions = true} />
 
-<main>
-	<h1>Svelte + FastAPI</h1>
-	<p>Send a request from this Svelte page to the FastAPI backend.</p>
-
-	<button onclick={checkBackend} disabled={loading}>
-		{loading ? 'Connecting…' : 'Check backend connection'}
-	</button>
-
-	{#if response}
-		<p>Backend response: {response}</p>
-	{:else if error}
-		<p>Request failed: {error}</p>
-	{/if}
-</main>
-
 <!-- Pääkoodi sivuun itse -->
 <WorkspaceComplete 
 	onSubmit={handleSubmit} 
 	response={generatedResponse}
+	disabled={generating}
 />
 
 {#if showInstructions}
@@ -82,31 +78,6 @@
 
 
 <style>
-	main {
-		max-width: 40rem;
-		margin: 4rem auto;
-		padding: 0 1.5rem;
-		font-family: system-ui, sans-serif;
-	}
-
-	h1 {
-		margin-bottom: 0.5rem;
-	}
-
-	button {
-		margin-top: 1rem;
-		padding: 0.65rem 1rem;
-		border: 0;
-		border-radius: 0.35rem;
-		background: #2563eb;
-		color: white;
-		cursor: pointer;
-	}
-
-	button:disabled {
-		cursor: wait;
-		opacity: 0.7;
-	}
 	
 	/* Itse oikea css tässä alla, poista yllä oleva osa kun ei enää tarvetta */
 	
@@ -122,25 +93,5 @@
 
 	* {
 		box-sizing: border-box;
-	}
-
-	body {
-		margin: 0;
-		background: #ffffff;
-		color: var(--text);
-		font-family: Inter, Arial, sans-serif;
-		-webkit-font-smoothing: antialiased;
-	}
-
-	button, textarea, input {
-		font: inherit;
-	}
-
-	button {
-		cursor: pointer;
-	}
-
-	.app-shell {
-		min-height: 100vh;
 	}
 </style>

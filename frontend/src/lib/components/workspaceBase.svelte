@@ -1,13 +1,23 @@
 <!-- Koodiblokki -->
-<script>
+<script lang="ts">
+	import type { components } from '../api/schema';
 	import CompleteForm from './workspaceForm.svelte';
 	import CompleteResponse from './workspaceResponse.svelte';
 
 	/*
 	 * onSubmit = Palauttaa ensin funktion jolla hoidetaan lomakkeen tietojen siirto 
 	 * response = Tekoälyn antama vastaus joka tulee näyttää
+	 * disabled = Estää lomakkeen lähetyksen kun vastausta odotetaan
 	 */
-	let { onSubmit, response } = $props();
+	let {
+		onSubmit,
+		response,
+		disabled = false
+	}: {
+		onSubmit: (request: components['schemas']['GenerateTextRequest']) => void;
+		response: components['schemas']['GenerateTextResponse']['modified_text'] | null;
+		disabled?: boolean;
+	} = $props();
 </script>
 
 <!-- Pohja itse jonne loppu formi rakentuu -->
@@ -20,7 +30,7 @@
 			<div class="panel-heading">
 				<h2 id="input-heading">Alkuperäinen materiaali</h2>
 			</div>
-			<CompleteForm onSubmit={onSubmit} />
+			<CompleteForm onSubmit={onSubmit} disabled={disabled} />
 		</section>
 		<CompleteResponse response={response} />
 	</div>
