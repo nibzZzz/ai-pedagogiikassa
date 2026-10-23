@@ -7,7 +7,7 @@ MODELS = [
 ]
 
 OLLAMA_URL = "http://127.0.0.1:11434"
-MODEL = MODELS[1]  # Change this to the model you want to use
+MODEL = MODELS[0]  # Change this to the model you want to use
 
 
 async def generate_text(text: str, target_level: str) -> str:
