@@ -21,7 +21,7 @@
         justify-content: space-between;
         gap: 24px;
         border-bottom: 1px solid var(--border);
-        background: #86efac;
+        background: white;
     }
 
     .brand {
@@ -52,7 +52,6 @@
         justify-content: center;
         gap: 8px;
         padding: 8px 12px;
-        border: 1px solid black;
         border-radius: 8px;
         background: transparent;
         color: var(--muted);

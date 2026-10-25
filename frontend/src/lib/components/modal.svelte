@@ -5,13 +5,25 @@
 <div class="container">
     <div class="dialog">
         <h2 class="dialog_title">Käyttöohjeet</h2>
-        <p class= "dialog_text">
-            1. Valitse oppilaan suomen kielen kielitasoa vastaava kielitaso lomakkeesta painamalla kielitason nimeä.<br>
-            2. Kirjoita tai liitä haluamasi materiaali lomakkeen tekstikenttään.<br>
-            3. Paina "Luo eriytetty materiaali" nappia. <br>
-            4. Tekoälyn luoma eriytetty materiaali näkyy näytössä oikealla puolella olevassa tekstikentässä. <br>
-        </p>
-        <button class="ohje_button" type="button" onclick={closeInstructions}>Sulje ohjeet</button>
+        <div class="dialog_body">
+			<div class="ohje_rivi">
+				<span class="number">1.</span>
+				<span class="text">Valitse oppilaan suomen kielen kielitasoa vastaava kielitaso lomakkeesta klikkaamalla kielitason nimeä.</span>
+			</div>
+			<div class="ohje_rivi">
+				<span class="number">2.</span>
+				<span class="text">Kirjoita tai liitä haluamasi materiaali lomakkeen tekstikenttään.</span>
+			</div>
+			<div class="ohje_rivi">
+				<span class="number">3.</span>
+				<span class="text">Paina "Luo eriytetty materiaali" nappia.</span>
+			</div>
+			<div class="ohje_rivi">
+				<span class="number">4.</span>
+				<span class="text">Tekoälyn luoma eriytetty materiaali näkyy näytössä oikealla puolella olevassa tekstikentässä.</span>
+			</div>
+		</div>
+        <button type="button" onclick={closeInstructions}>Sulje ohjeet</button>
     </div>
 </div>
 
@@ -42,7 +54,41 @@
     }
 
 	.dialog_title {
+		padding-bottom: 1rem;
 		font-weight: bolder;
-		align-items: center;
+	}
+
+	.dialog_body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        width: 100%;
+        text-align: left;
+        margin-bottom: 1rem;
+    }
+
+	.ohje_rivi {
+        display: grid;
+        grid-template-columns: 25px 1fr; /* Numerolle oma kiinteä tila, loput tekstille */
+        gap: 8px;
+        align-items: start;
+    }
+
+	.number {
+        font-weight: 500;
+    }
+
+    .text {
+        line-height: 1.4;
+    }
+
+	button {
+		margin-top: 1rem;
+		padding: 0.65rem 1rem;
+		border: 0;
+		border-radius: 0.35rem;
+		background: var(--green);
+		color: white;
+		cursor: pointer;
 	}
 </style>
