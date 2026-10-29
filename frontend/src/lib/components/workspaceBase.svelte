@@ -3,6 +3,7 @@
 	import type { components } from '../api/schema';
 	import CompleteForm from './workspaceForm.svelte';
 	import CompleteResponse from './workspaceResponse.svelte';
+    import CompleteForm2 from './workspaceEditForm.svelte';
 
 	/*
 	 * onSubmit = Palauttaa ensin funktion jolla hoidetaan lomakkeen tietojen siirto 
@@ -25,28 +26,40 @@
 <!-- Pohja itse jonne loppu formi rakentuu -->
 <main class="main-content">
 	<div class="workspace">
-		<section
-			class="workspace-panel input-panel"
-			aria-labelledby="input-heading"
-		>
-			<div class="panel-heading">
-				<h2 id="input-heading">Alkuperäinen materiaali</h2>
-			</div>
-			<CompleteForm onSubmit={onSubmit} disabled={disabled} />
-		</section>
-		<CompleteResponse response={response} textLevel={textLevel} />
+		<!--Vasen palsta jossa ensimmäinen ja toinen lomake-->
+		<div class="input-panels">
+			<section
+				class="workspace-panel input-panel"
+				aria-labelledby="input-heading"
+			>
+				<div class="panel-heading">
+					<h2 id="input-heading">Alkuperäinen materiaali</h2>
+				</div>
+				<CompleteForm onSubmit={onSubmit} disabled={disabled} />
+			</section>
+			<section
+				class="workspace-panel input-panel"
+				aria-labelledby="second-input-heading"
+			>
+				<div class="panel-heading">
+					<h2 id="second-input-heading">Muokkaa materiaalia</h2>
+				</div>
+				<CompleteForm2/>
+			</section>
+		</div>
+		<CompleteResponse response={response} textLevel={textLevel}/>
 	</div>
 </main>
 
 <!-- Tyliiblokki -->
 <style>
 	.main-content {
-		padding: 40px 64px 64px;
+		padding: 24px 16px 32px 24px;
 	}
 	
 	.workspace {
 		display: grid;
-		grid-template-columns: minmax(0, 7fr) minmax(0, 9fr);
+		grid-template-columns: 1fr 2fr;
 		align-items: start;
 		gap: 32px;
 	}
@@ -57,15 +70,19 @@
 		border: 1px solid var(--border);
 		border-radius: 16px;
 	}
+
+	.input-panels {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		min-width: 0;
+	}
 	
 	.input-panel {
 		background: #ffffff;
 	}
 	
 	.panel-heading {
-		display: flex;
-		align-items: center;
-		gap: 12px;
 		margin-bottom: 24px;
 	}
 	
