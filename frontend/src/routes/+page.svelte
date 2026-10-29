@@ -1,11 +1,9 @@
 <script lang="ts">
-	import createClient from 'openapi-fetch';
-	import type { components, paths } from '../lib/api/schema';
+	import type { components } from '../lib/api/schema';
 	import Topbar from '../lib/components/topbar.svelte';
 	import Modal from '../lib/components/modal.svelte';
 	import WorkspaceComplete from '../lib/components/workspaceBase.svelte';
-
-	const api = createClient<paths>({ baseUrl: 'http://localhost:8000' });
+    import { api } from '#lib/conf/generalConf.ts';
 
 	let response = $state<string | null>(null);
 	let error = $state<string | null>(null);
@@ -37,10 +35,12 @@
 	/* Formiin liittyvät koodit */
 	let generatedResponse = $state<string | null>(null);
 	let generating = $state(false);
+	let textLevel = $state<string | null>(null);
 
 	async function handleSubmit(request: components['schemas']['GenerateTextRequest']) {
 		generating = true;
 		generatedResponse = 'Luodaan eriytettyä materiaalia…';
+		textLevel = null;
 
 		try {
 			const { data, error: requestError } = await api.POST('/generate', { body: request });
@@ -49,6 +49,7 @@
 			}
 
 			generatedResponse = data.modified_text;
+			textLevel = request.target_level;
 		} catch (cause) {
 			generatedResponse =
 				cause instanceof Error ? cause.message : 'Yhteys backendiin epäonnistui.';
@@ -70,6 +71,7 @@
 	onSubmit={handleSubmit} 
 	response={generatedResponse}
 	disabled={generating}
+	textLevel={textLevel}
 />
 
 {#if showInstructions}
