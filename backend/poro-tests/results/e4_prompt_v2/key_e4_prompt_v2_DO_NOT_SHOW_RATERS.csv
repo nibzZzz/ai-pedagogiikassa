@@ -1,0 +1,19 @@
+﻿item_id;run_id;prompt_version;level;temperature;repeat_penalty;seed;flags;missing_numbers;new_numbers;word_ratio;avg_sentence_words;seconds;tokens_per_s
+R001;00_smoke_test_kirjasto|v2|B1|t0.2|rp1.1|s2|5ea39306;v2;B1;0.2;1.1;2;;;;0.82;7.0;39.5;5.96
+R002;00_smoke_test_kirjasto|v2|B1|t0.2|rp1.1|s1|5ea39306;v2;B1;0.2;1.1;1;;;;0.87;6.7;43.3;5.91
+R003;00_smoke_test_kirjasto|v2|A1|t0.2|rp1.1|s2|005f5ccb;v2;A1;0.2;1.1;2;MISSING_NUMBERS;26 41;;0.88;5.7;38.9;5.92
+R004;00_smoke_test_kirjasto|v2|A2|t0.2|rp1.1|s1|5f04a7de;v2;A2;0.2;1.1;1;MISSING_NUMBERS;26 41;;0.9;6.3;64.8;5.9
+R005;00_smoke_test_kirjasto|v2|A1|t0.2|rp1.1|s1|005f5ccb;v2;A1;0.2;1.1;1;;;;0.79;5.1;59.5;5.91
+R006;00_smoke_test_kirjasto|v2|A2|t0.2|rp1.1|s2|5f04a7de;v2;A2;0.2;1.1;2;;;;0.87;5.6;41.3;5.89
+R007;01_riku|v2|B1|t0.2|rp1.1|s2|f8508414;v2;B1;0.2;1.1;2;;;;0.71;7.1;65.3;5.48
+R008;01_riku|v2|A1|t0.2|rp1.1|s2|9330241c;v2;A1;0.2;1.1;2;;;;0.43;4.6;40.7;5.55
+R009;01_riku|v2|A1|t0.2|rp1.1|s1|9330241c;v2;A1;0.2;1.1;1;;;;0.38;4.1;58.9;5.61
+R010;01_riku|v2|A2|t0.2|rp1.1|s2|81ad1418;v2;A2;0.2;1.1;2;;;;0.54;4.8;52.7;5.24
+R011;01_riku|v2|B1|t0.2|rp1.1|s1|f8508414;v2;B1;0.2;1.1;1;;;;0.76;7.2;100.8;5.4
+R012;01_riku|v2|A2|t0.2|rp1.1|s1|81ad1418;v2;A2;0.2;1.1;1;;;;0.58;5.2;81.3;5.21
+R013;02_uusia_ideoita|v2|A1|t0.2|rp1.1|s2|fa56358e;v2;A1;0.2;1.1;2;;;;0.45;4.8;37.5;5.53
+R014;02_uusia_ideoita|v2|B1|t0.2|rp1.1|s2|de552125;v2;B1;0.2;1.1;2;;;;0.78;8.3;69.7;5.46
+R015;02_uusia_ideoita|v2|B1|t0.2|rp1.1|s1|de552125;v2;B1;0.2;1.1;1;;;;0.77;8.1;91.2;5.36
+R016;02_uusia_ideoita|v2|A2|t0.2|rp1.1|s1|8d57d510;v2;A2;0.2;1.1;1;;;;0.57;6.5;72.7;5.42
+R017;02_uusia_ideoita|v2|A2|t0.2|rp1.1|s2|8d57d510;v2;A2;0.2;1.1;2;;;;0.53;6.0;42.9;5.51
+R018;02_uusia_ideoita|v2|A1|t0.2|rp1.1|s1|fa56358e;v2;A1;0.2;1.1;1;;;;0.41;4.6;59.1;5.56

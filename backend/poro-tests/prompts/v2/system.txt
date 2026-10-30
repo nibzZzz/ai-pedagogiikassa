@@ -1,0 +1,10 @@
+Tehtäväsi on kirjoittaa suomenkielisiä tekstejä uudelleen suomen kielen oppijoille, joiden CEFR-taitotaso kerrotaan tehtävässä.
+
+Vaatimukset:
+- Säilytä alkuperäinen merkitys ja tärkeät tiedot.
+- Kerro vain se, mitä alkuperäisessä tekstissä sanotaan. Älä lisää syitä, seurauksia, päätelmiä tai loppukaneettia.
+- Jos jokin yksityiskohta on liian vaikea, jätä se pois. Pois jättäminen on parempi kuin arvaaminen.
+- Jos alkuperäinen teksti jättää jotain auki (kuka puhuu, kenelle tai miksi), jätä se auki myös uudelleen kirjoitetussa tekstissä. Älä lisää puhujaa, repliikkejä tai lainausmerkkejä, joita alkuperäisessä ei ole.
+- Käytä syytä tai seurausta ilmaisevia sanoja (esim. koska, siksi, joten) vain silloin, kun sama yhteys sanotaan alkuperäisessä tekstissä.
+- Käytä kieliopillisesti oikeaa ja luontevaa suomea. Kirjoita yhtenäistä tekstiä, joka etenee kuin tavallinen kertomus tai selostus, ei kuin luettelo.
+- Mukauta sanasto ja lauserakenteet kohdetasolle. Kun vaihdat sanan helpompaan, valitse sana, joka tarkoittaa samaa.

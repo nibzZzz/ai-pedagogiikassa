@@ -18,13 +18,13 @@ from pathlib import Path
 import requests
 
 # ================= EXPERIMENT CONFIGURATION: edit for each round =================
-EXPERIMENT = "e3_repeat_penalty"          # results go to results/<EXPERIMENT>/
+EXPERIMENT = "e4_prompt_v2"               # results go to results/<EXPERIMENT>/
 MODEL = "poro2"   # Ollama alias for hf.co/mradermacher/Llama-Poro-2-8B-Instruct-GGUF:Q4_K_M
-PROMPT_VERSIONS = ["v1"]                  # folders under prompts/
-LEVELS = ["B1", "A2"]                     # files under prompts/levels/
+PROMPT_VERSIONS = ["v2"]                  # folders under prompts/
+LEVELS = ["A1", "A2", "B1"]                     # files under prompts/<version>/levels/, else prompts/levels/
 TEMPERATURES = [0.2]
-REPEAT_PENALTIES = [1.0, 1.1]
-SEEDS = [1, 2, 3]
+REPEAT_PENALTIES = [1.1]                  # e3: 1.0 vs 1.1 made no visible difference
+SEEDS = [1, 2]
 FIXED_OPTIONS = {"num_ctx": 8192, "num_predict": 1500}
 # =================================================================================
 
@@ -35,7 +35,13 @@ RESULTS_DIR = BASE / "results" / EXPERIMENT
 RESULTS_FILE = RESULTS_DIR / "results.jsonl"
 
 NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
+LEVEL_CODE_RE = re.compile(r"\b[ABC][12]\b")   # "B1-tasolle" in a preamble is not a figure from the text
 PREAMBLE_RE = re.compile(r"^(tässä|seuraavassa|muokattu|mukautettu|teksti taitotasolle|taitotaso)", re.I)
+# Sections the model appends after the text: a short heading line ("Muutokset:") or list items
+# ("- ...", "* ...", "1. ..."). Dialogue dashes in stories are "–", so they don't match.
+EXTRA_SECTION_RE = re.compile(r"^[#*\s]*(?:\S+(?:\s+\S+){0,3}:[*\s]*|[-*•]\s.*|\d+\.\s.*)$", re.M)
+# ...or a plain last paragraph commenting on the rewrite ("Tässä tekstissä on käytetty...")
+META_END_RE = re.compile(r"^(tässä tekstissä|tekstissä|teksti on|käytin|muutin)", re.I)
 
 
 def read(path):
@@ -52,7 +58,11 @@ def load_texts():
 def build_prompt(version, level, text):
     system = read(BASE / "prompts" / version / "system.txt")
     user_tmpl = read(BASE / "prompts" / version / "user.txt")
-    level_spec = read(BASE / "prompts" / "levels" / f"{level}.txt")
+    # A version with its own levels/ folder uses it; older versions use the shared prompts/levels/
+    level_dir = BASE / "prompts" / version / "levels"
+    if not level_dir.is_dir():
+        level_dir = BASE / "prompts" / "levels"
+    level_spec = read(level_dir / f"{level}.txt")
     # TEXT is replaced last so braces inside the source text are never touched
     user = user_tmpl.replace("{LEVEL_SPEC}", level_spec).replace("{LEVEL}", level).replace("{TEXT}", text)
     return system, user
@@ -97,7 +107,8 @@ def call_ollama(system, user, options):
 
 def auto_metrics(source, output):
     """Cheap sanity checks. They flag outputs for a closer look; they are not quality scores."""
-    src_nums, out_nums = set(NUM_RE.findall(source)), set(NUM_RE.findall(output))
+    nums = lambda s: set(NUM_RE.findall(LEVEL_CODE_RE.sub("", s)))
+    src_nums, out_nums = nums(source), nums(output)
     words = output.split()
     sentences = [s for s in re.split(r"[.!?]+(?:\s+|$)|\n+", output.strip()) if s.strip()]
     return {
@@ -107,6 +118,8 @@ def auto_metrics(source, output):
         "word_ratio": round(len(words) / max(1, len(source.split())), 2),
         "avg_sentence_words": round(len(words) / max(1, len(sentences)), 1),
         "preamble": bool(PREAMBLE_RE.match(output.strip())),
+        "extra_section": bool(EXTRA_SECTION_RE.search(output)
+                              or META_END_RE.match(output.strip().split("\n")[-1].strip())),
     }
 
 
@@ -119,6 +132,8 @@ def make_flags(resp, m):
         flags.append("CONTEXT_FULL")     # heuristic; also check Ollama's server log
     if m["preamble"]:
         flags.append("PREAMBLE")
+    if m["extra_section"]:
+        flags.append("EXTRA_SECTION")
     if m["missing_numbers"]:
         flags.append("MISSING_NUMBERS")
     if m["new_numbers"]:
@@ -218,7 +233,7 @@ def cmd_summary(args):
         groups[(r["prompt_version"], r["level"], r["temperature"], r["repeat_penalty"])].append(r)
 
     head = f"{'prompt':<7}{'lvl':<5}{'temp':<6}{'rep':<6}{'n':>4}{'sec':>7}{'tok/s':>7}" \
-           f"{'w_ratio':>9}{'sent_w':>8}{'miss#':>7}{'new#':>6}{'pream':>7}{'cut':>5}"
+           f"{'w_ratio':>9}{'sent_w':>8}{'miss#':>7}{'new#':>6}{'pream':>7}{'extra':>7}{'cut':>5}"
     print(head)
     print("-" * len(head))
     for key in sorted(groups):
@@ -227,8 +242,9 @@ def cmd_summary(args):
         share = lambda flag: sum(flag in x["flags"] for x in g)
         print(f"{key[0]:<7}{key[1]:<5}{key[2]:<6}{key[3]:<6}{len(g):>4}{mean('seconds'):>7.0f}"
               f"{mean('tokens_per_s'):>7.1f}{mean('word_ratio'):>9.2f}{mean('avg_sentence_words'):>8.1f}"
-              f"{share('MISSING_NUMBERS'):>7}{share('NEW_NUMBERS'):>6}{share('PREAMBLE'):>7}{share('CUT_OFF'):>5}")
-    print("\nmiss#/new#/pream/cut = number of outputs with that flag in the group.")
+              f"{share('MISSING_NUMBERS'):>7}{share('NEW_NUMBERS'):>6}{share('PREAMBLE'):>7}"
+              f"{share('EXTRA_SECTION'):>7}{share('CUT_OFF'):>5}")
+    print("\nmiss#/new#/pream/extra/cut = number of outputs with that flag in the group.")
 
 
 def cmd_export(args):
@@ -262,12 +278,13 @@ def cmd_export(args):
                 "seconds": r["seconds"], "tokens_per_s": r["tokens_per_s"],
             })
 
-    for fname, rows in [("rating_sheet.csv", rating_rows), ("key_DO_NOT_SHOW_RATERS.csv", key_rows)]:
+    sheet, key = f"rating_sheet_{EXPERIMENT}.csv", f"key_{EXPERIMENT}_DO_NOT_SHOW_RATERS.csv"
+    for fname, rows in [(sheet, rating_rows), (key, key_rows)]:
         with open(RESULTS_DIR / fname, "w", encoding="utf-8-sig", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), delimiter=CSV_DELIMITER)
             w.writeheader()
             w.writerows(rows)
-    print(f"Wrote {n} items to {RESULTS_DIR}/rating_sheet.csv and key_DO_NOT_SHOW_RATERS.csv")
+    print(f"Wrote {n} items to {RESULTS_DIR}/{sheet} and {key}")
 
 
 if __name__ == "__main__":
