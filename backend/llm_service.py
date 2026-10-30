@@ -3,6 +3,7 @@ import httpx
 
 OLLAMA_URL = "http://127.0.0.1:11434"
 MODEL = "gemma4:12b"
+NUM_CTX = 8192
 
 
 async def generate_text(text: str, target_level: str) -> str:
@@ -33,6 +34,7 @@ Original text:
                 "prompt": prompt,
                 "stream": False,
                 "think": False,
+                "options": {"num_ctx": NUM_CTX},
             },
         )
 
