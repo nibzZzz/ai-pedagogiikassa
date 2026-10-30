@@ -1,0 +1,13 @@
+Kirjoita seuraava suomenkielinen teksti uudelleen suomen kielen
+oppijalle, jonka CEFR-taitotaso on {LEVEL}.
+
+Vaatimukset:
+- Säilytä alkuperäinen merkitys ja tärkeät tiedot.
+- Käytä kieliopillisesti oikeaa suomea.
+- Mukauta sanasto ja lauserakenteet kohdetasolle.
+- Sisällytä vastaukseen ainoastaan uudelleen kirjoitettu teksti.
+
+{LEVEL_SPEC}
+
+Alkuperäinen teksti:
+{TEXT}

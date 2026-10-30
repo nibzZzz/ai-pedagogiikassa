@@ -1,0 +1,3 @@
+Mukauta seuraava teksti suomen kielen taitotasolle {LEVEL}. Säilytä merkitys.
+
+{TEXT}
