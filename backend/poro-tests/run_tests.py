@@ -18,10 +18,10 @@ from pathlib import Path
 import requests
 
 # ================= EXPERIMENT CONFIGURATION: edit for each round =================
-EXPERIMENT = "e4_prompt_v2"               # results go to results/<EXPERIMENT>/
+EXPERIMENT = "e5_prompt_v3"               # results go to results/<EXPERIMENT>/
 MODEL = "poro2"   # Ollama alias for hf.co/mradermacher/Llama-Poro-2-8B-Instruct-GGUF:Q4_K_M
-PROMPT_VERSIONS = ["v2"]                  # folders under prompts/
-LEVELS = ["A1", "A2", "B1"]                     # files under prompts/<version>/levels/, else prompts/levels/
+PROMPT_VERSIONS = ["v3"]                  # folders under prompts/
+LEVELS = ["A1", "A2", "B1", "B2"]                     # files under prompts/<version>/levels/, else prompts/levels/
 TEMPERATURES = [0.2]
 REPEAT_PENALTIES = [1.1]                  # e3: 1.0 vs 1.1 made no visible difference
 SEEDS = [1, 2]
