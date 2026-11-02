@@ -1,0 +1,157 @@
+﻿item_id;source_file;target_level;output;omissions;additions;distortions;grammar_errors;naturalness_1to3;level_fit(hard/ok/easy);comments
+R001;texts/00_smoke_test_kirjasto.txt;A2;"Järvelän kaupunki rakentaa uuden kirjaston. Se avataan vuonna 2028. Kirjasto tulee keskustaan. Hankkeen hinta on noin 14 miljoonaa euroa.
+
+Kaupunginvaltuusto päätti asiasta äänin 41–26. Valtuutetut eivät olleet yksimielisiä. Monet halusivat käyttää rahat koulujen korjaamiseen.
+
+Uuteen kirjastoon siirretään nykyisen lähikirjaston kirjat. Kirjojen määrä kasvaa, koska alueella asuu enemmän ihmisiä. Kirjastoon tulee myös tiloja nuorille ja kielikursseille.
+
+Monet kaupungin asukkaat kannattivat hanketta. Heidän mielestään kirjasto on tarpeen. Rakennustöiden aloittaminen saattaa viivästyä, jos maaperätutkimuksissa löytyy ongelmia.";;;;;;;
+R002;texts/00_smoke_test_kirjasto.txt;A1;"Järvelän kaupunki tekee uuden kirjaston. Se tulee keskustaan vuonna 2028. Kirjasto maksaa noin 14 miljoonaa euroa. Kaupunginvaltuusto päätti siitä maaliskuussa. He äänestivät asiasta.
+
+Uuteen kirjastoon menevät vanhan lähikirjaston kirjat. Niitä on liian vähän alueen asukkaille. Kirjastoon tulee myös tiloja nuorille ja kielikurssien opiskeluun.
+
+Useimmat kaupungin asukkaat haluavat uuden kirjaston. Rakennustöitä ei voi aloittaa, jos maaperä on huono.";;;;;;;
+R003;texts/00_smoke_test_kirjasto.txt;B2;"Järvelän kaupunki rakentaa uuden kirjaston keskustaan. Kirjasto valmistuu vuonna 2028, ja sen arvioidaan maksavan noin 14 miljoonaa euroa. Kaupunginvaltuusto päätti asiasta maaliskuussa äänin 41–26.
+
+Uuteen kirjastoon siirretään nykyisen lähikirjaston kokoelmat, jotka eivät riitä alueen kasvavalle väestölle. Kirjastoon suunnitellaan myös tiloja nuorille ja kielikursseille. Rakennustöiden aloittaminen saattaa viivästyä, jos maaperätutkimuksissa löytyy ongelmia.
+
+Useimmat asukkaat pitivät uutta kirjastoa tarpeellisena. Vanhan lähikirjaston tilat ovat liian pienet, ja kaupunki haluaa palvella kasvavaa väestöä paremmin. Kaupunginvaltuuston päätös ei ollut yksimielinen, sillä jotkut valtuutetut olisivat käyttäneet rahat koulujen korjaamiseen.";;;;;;;
+R004;texts/00_smoke_test_kirjasto.txt;B1;Järvelän kaupunki rakentaa uuden kirjaston keskustaan. Kirjasto avataan vuonna 2028. Hankkeen hinta on noin 14 miljoonaa euroa. Kaupunginvaltuusto päätti asiasta maaliskuussa äänin 41–26. Uuteen kirjastoon siirretään nykyisen lähikirjaston kokoelmat, jotka ovat liian pienet alueen kasvavalle väestölle. Kirjastoon tulee myös tiloja nuorille ja kielikurssitoiminnalle. Rakennustöiden aloittaminen voi viivästyä, jos maaperätutkimuksissa löytyy ongelmia. Useimmat asukkaat pitivät hanketta tarpeellisena.;;;;;;;
+R005;texts/00_smoke_test_kirjasto.txt;A2;"Järvelän kaupunki avaa uuden kirjaston. Se tulee keskustaan vuonna 2028. Kirjasto maksaa noin 14 miljoonaa euroa. Kaupunginvaltuusto päätti asiasta maaliskuussa. Päätös ei ollut yksimielinen.
+
+Uuteen kirjastoon tulee nykyisen lähikirjaston kokoelmat. Ne ovat liian pienet alueen kasvavalle väestölle. Kirjastoon suunnitellaan myös tiloja nuorille ja kielikurssitoiminnalle.
+
+Monet asukkaat pitivät hanketta tarpeellisena. Kaupunginvaltuutetut äänestivät 41–26 puolesta. Vastustajien mielestä rahat olisi pitänyt käyttää koulujen korjaamiseen. Rakennustyöt saattavat viivästyä, jos maaperätutkimuksissa löytyy ongelmia.";;;;;;;
+R006;texts/00_smoke_test_kirjasto.txt;A1;"Järvelän kaupunki avaa uuden kirjaston. Kirjasto tulee keskustaan vuonna 2028. Se on iso ja tarpeellinen. Hankkeen hinta on noin 14 miljoonaa euroa. Kaupunginvaltuusto päätti asiasta äänin 41–26.
+
+Uuteen kirjastoon tulee paljon kirjoja. Siellä voi myös opiskella kieliä ja tehdä töitä nuorten kanssa. Monet asukkaat halusivat uuden kirjaston. He ajattelivat, että vanha kirjasto on liian pieni.
+
+Rakennustöiden aloittaminen saattaa viivästyä. Maaperätutkimuksissa voi löytyä ongelmia. Useimmat asukkaat pitivät hanketta hyvänä.";;;;;;;
+R007;texts/00_smoke_test_kirjasto.txt;B1;"Järvelän kaupunki rakentaa uuden kirjaston keskustaan. Kirjasto valmistuu vuonna 2028. Hankkeen kustannukset ovat noin 14 miljoonaa euroa. Kaupunginvaltuusto päätti asiasta maaliskuussa äänin 41–26.
+
+Uuteen kirjastoon siirretään nykyisen lähikirjaston kirjat, koska ne eivät riitä alueen kasvavalle väestölle. Kirjastoon tulee myös tiloja nuorille ja kielikursseille.
+
+Useimmat asukkaat pitivät hanketta tarpeellisena. Rakennustöiden aloittaminen saattaa viivästyä, jos maaperätutkimuksissa löytyy ongelmia. Koulujen korjaamiseen ei käytetä rahoja, koska ne menevät kirjastoon.";;;;;;;
+R008;texts/00_smoke_test_kirjasto.txt;B2;"Järvelän kaupungissa avataan uusi kirjasto keskustaan vuonna 2028. Uuden kirjaston rakentamisen arvioidaan maksavan noin 14 miljoonaa euroa. Kaupunginvaltuusto päätti asiasta maaliskuussa äänin 41–26, eikä päätös ollut yksimielinen. Vastustajat olisivat halunneet käyttää rahat koulujen korjaamiseen.
+
+Uuteen kirjastoon siirretään nykyisen lähikirjaston kirjat, koska ne eivät riitä alueen kasvavalle väestölle. Kirjastoon suunnitellaan myös tiloja nuorille ja kielikursseille. Rakennustöiden aloittaminen saattaa viivästyä, jos maaperätutkimuksissa havaitaan ongelmia. Useimmat asukkaat pitivät hanketta tarpeellisena.";;;;;;;
+R009;texts/01_riku.txt;B1;"Riku oli nuori koira, joka rakasti metsäkävelyjä. Eräänä keväisenä aamuna se lähti omistajansa kanssa tutulle polulle. Aurinko paistoi puiden välistä ja ilma tuoksui raikkaalta. Riku kulki iloisena, nuuski ympärillään.
+
+Yhtäkkiä hän kuuli piipityksen. Hän pysähtyi ja kuunteli tarkasti. Ääni kuului läheltä. Riku lähestyi varovasti ja näki pienen linnunpoikasen, joka oli eksynyt. 
+
+Riku istui poikasen viereen hiljaa. Hän ei ymmärtänyt, miksi poikanen oli yksin, mutta tiesi sen tarvitsevan apua. Läheltä kuului emon levotonta viserrystä. Omistaja nosti poikasen varovasti ja vei lähemmäs puuta, jossa emo odotti.
+
+Kun poikanen oli turvallisessa paikassa, emo lensi sen luo. Riku näki, kuinka emo ja poikanen löysivät toisensa. Kotimatkalla hän käveli rauhallisesti omistajansa vierellä. Illalla hän nukahti onnellisena petiinsä.";;;;;;;
+R010;texts/01_riku.txt;B1;"Riku oli nuori koira, joka rakasti metsäkävelyjä. Eräänä aamuna se lähti omistajansa kanssa tutulle polulle. Aurinko paistoi ja ilma tuoksui raikkaalta. Riku kulki iloisena ja nuuski ympärillään.
+
+Yhtäkkiä hän kuuli piipityksen. Hän pysähtyi ja kuunteli. Ääni tuli läheltä, korkean puun juurelta. Riku lähestyi varovasti ja näki pienen linnunpoikasen, joka oli yksin ja pelokas.
+
+Riku istui poikasen viereen hiljaa. Hän ei tiennyt, miksi poikanen tarvitsi apua, mutta hän huomasi sen olevan eksynyt. Läheltä kuului emon levotonta viserrystä. Emon etsintä jatkui, kunnes se löysi poikasensa. Riku auttoi omistajaansa nostamaan poikasen turvallisempaan paikkaan.
+
+Kun emo löysi poikasensa, he tapasivat ja Riku näki onnellisen hetken. Kotimatkalla Riku käveli rauhallisesti. Hän sai kehuja hyvästä avustaan. Illalla hän nukahti tyytyväisenä.";;;;;;;
+R011;texts/01_riku.txt;B2;"Riku oli nuori koira, joka rakasti metsäkävelyjä. Eräänä keväisenä aamuna se lähti omistajansa kanssa tutulle polulle. Aurinko paistoi puiden välistä ja ilma tuoksui raikkaalta. Riku kulki iloisena, nuuski ympärillään olevia uusia hajuja.
+
+Yhtäkkiä Riku kuuli piipityksen. Se pysähtyi ja kuunteli tarkasti. Ääni tuli läheltä, korkean kuusen juurelta. Riku lähestyi varovasti paikkaa ja huomasi pienen linnunpoikasen, joka näytti pelokkaalta. 
+
+Riku istui hiljaa poikasen vieressä. Se ei ymmärtänyt, miksi poikanen oli yksin, mutta tiesi sen tarvitsevan apua. Läheltä kuului levotonta viserrystä. Emo etsi poikaansa puusta toiseen ja kutsui sitä. Riku auttoi omistajaansa nostamaan poikasen turvallisempaan paikkaan lähemmäs emoja.
+
+Kun poikanen oli turvassa, emo lensi sen luo. Riku näki, kuinka emo ja poikanen löysivät toisensa. Kotimatkalla Riku käveli rauhallisesti omistajansa vierellä. Illalla se nukahti onnellisena omaan petiinsä.";;;;;;;
+R012;texts/01_riku.txt;A2;"Riku on nuori koira. Se tykkää kävellä metsässä. Eräänä aamuna Riku meni omistajansa kanssa metsään. Aurinko paistoi ja linnut lauloivat.
+
+Riku kuuli piipityksen. Hän pysähtyi ja kuunteli. Ääni tuli puun juurelta. Siellä oli pieni lintu, joka näytti pelokkaalta.
+
+Riku istui lähelle lintua. Emo etsi poikaansa. Omistaja otti linnun syliin ja vei sen lähemmäs puuta. Emo tuli pian takaisin.
+
+Lopulta emo ja poikanen löysivät toisensa. Riku oli iloinen. Kotona Riku nukkui hyvin.";;;;;;;
+R013;texts/01_riku.txt;A1;"Riku on pieni koira. Hän tykkää kävellä metsässä. Eräänä aamuna Riku ja hänen omistajansa menivät metsään. Siellä oli kaunis ilma, aurinko paistoi ja linnut lauloivat.
+
+Riku haisteli ympärillään. Hän kuuli piipityksen. Se tuli puusta. Riku näki pienen linnunpojan maassa. Poika pelkäsi.
+
+Riku istui pojan viereen. Omistaja otti pojan syliin. He veivät pojan lähemmäs puuta, jossa emolintu odotti.
+
+Emo tuli ja lensi ympyrää. Se etsi poikaansa. Poika löytyi. Riku näki iloiset linnut. Hän käveli takaisin kotiin omistajansa kanssa.
+
+Illalla Riku meni nukkumaan. Hän oli onnellinen.";;;;;;;
+R014;texts/01_riku.txt;A2;"Riku oli nuori koira. Se rakasti metsäkävelyjä. Eräänä aamuna Riku meni omistajansa kanssa metsään. Siellä aurinko paistoi ja linnut lauloivat.
+
+Riku kuuli piipityksen. Hän pysähtyi ja kuunteli. Ääni tuli polun vierestä. Riku näki pienen linnunpoikasen, joka oli eksynyt.
+
+Riku istui lähelle poikasta. Emo etsi poikaansa puusta. Omistaja auttoi poikasta ja vei sen lähemmäs emoja.
+
+Emo löysi poikasensa. Riku katseli tyytyväisenä. Kotona Riku sai kehuja. Illalla Riku nukkui onnellisena.";;;;;;;
+R015;texts/01_riku.txt;A1;"Riku on nuori koira. Se tykkää kävellä metsässä. Eräänä aamuna Riku meni omistajansa kanssa metsään. Aurinko paistaa ja linnut laulavat. Riku haistelee kaikkea.
+
+Riku kuulee piipitystä. Hän pysähtyy. Lähellä on pieni lintu, joka näyttää pelokkaalta. Riku istuu linnun viereen hiljaa.
+
+Linnun emo etsii poikaansa. Emo kutsuu poikastaan. Omistaja auttaa ja vie linnunpojan lähemmäs puuta, jossa emo on.
+
+Emo löytää poikasensa. Riku näkee tämän. Hän on tyytyväinen. Kotiin mennessä Riku kävelee rauhallisesti. Omistaja kehuu häntä. Illalla Riku nukkuu hyvin.";;;;;;;
+R016;texts/01_riku.txt;B2;"Riku oli nuori koira, joka rakasti metsäkävelyjä. Eräänä keväisenä aamuna se lähti omistajansa kanssa tutulle polulle. Aurinko paistoi puiden välistä ja ilma tuoksui raikkaalta. Riku kulki iloisena, nuuski ympärillään olevia uusia hajuja.
+
+Yhtäkkiä se kuuli hiljaisen piipityksen. Se pysähtyi ja kuunteli tarkasti. Ääni tuli läheltä, korkean kuusen juurelta. Riku lähestyi paikkaa varovasti ja huomasi pienen linnunpoikasen, joka näytti pelokkaalta.
+
+Riku istui linnun viereen hiljaa. Se ei ymmärtänyt poikasen tilannetta, mutta tiesi tämän tarvitsevan apua. Läheltä kuului levotonta viserrystä. Puussa istui emo, joka etsi poikaansa ja kutsui tätä yhä uudelleen.
+
+Omistaja nosti linnunpoikasen varovasti käsiinsä ja vei sen lähemmäs puuta, missä emo odotti. Hetken kuluttua emo lensi poikasensa luo. Riku katseli tyytyväisenä, kuinka emo ja poikanen löysivät toisensa.
+
+Kotimatkalla Riku käveli rauhallisesti omistajansa rinnalla. Hän sai paljon kehuja hyvää käytöstään. Illalla hän käpertyi petiinsä, sulki silmänsä ja nukahti onnellisena.";;;;;;;
+R017;texts/02_uusia_ideoita.txt;A1;"Istun sohvalla. Katselen äidin ja isän kanssa uutisia. Uutisissa puhutaan sähköautoista, Finnairista ja rakennuksista.
+
+Mietin, miltä Suomi näyttää tulevaisuudessa? Voinko tilata ruokaa kotiin droonilla? Voinko ajaa robotti-autolla?
+
+Setäni on kirvesmies. Lainaan hänen työhuoneensa. Antti on kaverini, ja hän auttaa minua.
+
+Menemme setäni luokse huomenna. Hän antoi luvan käyttää työhuonetta. Siellä on paljon sahanpurua, mutta siellä on kaikki tarvittavat työkalut.
+
+Nyt katson paperia ja mietin ideoita Antin kanssa.";;;;;;;
+R018;texts/02_uusia_ideoita.txt;B1;"Istun sohvalla ja katson uutisia äidin ja isän kanssa. Uutisissa puhutaan sähköautojen yleistymisestä ja verotuksesta, Finnairin osakkeiden noususta sekä uusista rakennushankkeista Keski-Suomessa.
+
+Mietin, miltä tulevaisuuden Suomi voisi näyttää. Voisimmeko tilata ruokaa droonilla kotiin tai matkustaa autolla, jonka ajaisi robotti? Ajattelen, että keksijän ammatti voisi olla minulle sopiva.
+
+Setäni on kirvesmies, ja hän antoi luvan käyttää työhuonettaan. Kaverini Antti on hyvä ideoimaan, joten pyydän häntä työparikseni. Sovimme tapaavamme setäni luona huomenna koulun jälkeen.
+
+Setäni antoi luvan käyttää työhuonettaan, joka on pieni ja täynnä sahanpuruja, mutta siellä on kaikki tarvittavat työkalut. Antti toi myös oman työkalupakkinsa. Meillä on nyt kaikki tarvittava keksintöjen tekemiseen. Edessämme on tyhjää luonnostelupaperia ja sedän keskeneräisiä suunnitelmia pöydällä. Otan yhden suunnitelman ja katson Anttia, joka odottaa innostuneena. Kuulemme varmasti pian setäni ideoista.";;;;;;;
+R019;texts/02_uusia_ideoita.txt;B2;"Olen sohvalla olohuoneessamme ja katson uutisia vanhempieni kanssa. Uutisissa puhutaan sähköautojen yleistymisestä ja niiden verotuksesta, Finnairin osakkeiden noususta sekä uusista rakennushankkeista Keski-Suomessa. Mietin, miltä tulevaisuuden Suomi voisi näyttää.
+
+Voisimmeko tilata ruokaa lähikaupasta droonilla kotiin tai matkustaa autolla, jonka ajaisi robotti? Kaikki on mahdollista, ja alan haaveilla keksijän urasta. Setäni on kirvesmies, joten voin käyttää hänen työhuonettaan.
+
+Kaverini Antti on aina hyvien ideoiden lähde, joten pyydän häntä työparikseni. Sovimme menevämme setäni luokse huomenna koulun jälkeen. Setä antaa meille luvan käyttää työhuonettaan, vaikka se on pieni ja täynnä sahanpuruja.
+
+Meillä on kaikki tarvittavat työkalut keksintöjen tekemiseen, ja Antti tuo oman työkalupakkinsa. Edessämme on tyhjää luonnostelupaperia sekä setän keskeneräisiä suunnitelmia pöydällä. Otan yhden suunnitelman eteeni ja katson Anttia odottavasti, sillä kuulemme vielä paljon setästäni.";;;;;;;
+R020;texts/02_uusia_ideoita.txt;A2;"Istun sohvalla äidin ja isän kanssa. He katsovat uutisia televisiosta. Uutisissa puhutaan sähköautoista, Finnairista ja rakennuksista.
+
+Ajattelen tulevaisuutta. Voinko tilata ruokaa kotiin droonilla? Entä ajaisiko robotti autoa?
+
+Setäni on kirvesmies. Hän antoi minulle luvan käyttää työhuonettaan. Työhuoneessa on paljon sahanpurua ja työkaluja.
+
+Antti on kaverini. Hän tulee huomenna auttamaan minua. Me teemme keksintöjä setäni luona. Otamme paperia ja katselemme suunnitelmia pöydällä.";;;;;;;
+R021;texts/02_uusia_ideoita.txt;A1;"Minä istun sohvalla. Minä katson uutisia äidin ja isän kanssa. Uutisissa puhutaan sähköautoista, Finnairista ja rakennuksista.
+
+Minä ajattelen tulevaisuutta. Voinko tilata ruokaa kotiin? Voinko mennä autoon ilman kuljettajaa?
+
+Setäni on kirvesmies. Minä menen hänen luokseen huomenna koulun jälkeen. Antti tulee minun kanssani.
+
+Setäni antaa meille luvan käyttää työhuonetta. Siellä on sahanpuruja ja työkaluja. Meillä on paperi ja kynä piirtämiseen. Minä katson suunnitelmaa pöydällä. Antti odottaa minua.";;;;;;;
+R022;texts/02_uusia_ideoita.txt;B1;"Istun olohuoneen sohvalla ja katson uutisia vanhempieni kanssa. Uutisissa puhutaan sähköautojen yleistymisestä ja verotuksesta, Finnairin osakkeiden noususta sekä uusista rakennushankkeista Keski-Suomessa.
+
+Mietin, miltä tulevaisuuden Suomi näyttää. Voisimmeko tilata ruokaa lähikaupasta droonilla kotiin tai ajaa autolla, jonka ratissa on robotti? Kaikki on mahdollista.
+
+Setäni on kirvesmies, joten saamme käyttää hänen työhuonettaan. Kaverini Antti on hyvä keksimään ideoita, joten sovimme menevämme setäni luo huomenna koulun jälkeen.
+
+Setä antaa meille luvan käyttää työhuonetta, vaikka se on pieni ja täynnä sahanpurua. Meillä on kaikki tarvittavat työkalut keksintöjen tekemiseen. Antti tuo oman työkalupakkinsa, joten meillä on hyvä aloittaa.
+
+Nyt edessämme on tyhjää paperia ja setän suunnitelmia pöydällä. Otan yhden suunnitelman ja katson Anttia. Kuulette vielä meistä ja erityisesti setästäni.";;;;;;;
+R023;texts/02_uusia_ideoita.txt;B2;"Istun olohuoneen sohvalla ja katson uutisia vanhempieni kanssa. Uutisissa kerrotaan sähköautojen yleistymisestä ja niiden verotuksesta, Finnairin osakkeiden noususta sekä uusista rakennushankkeista Keski-Suomessa. Mietin, millainen Suomi voisi olla tulevaisuudessa.
+
+Voisimmeko tilata ruokakaupasta ostokset kotiin droonilla tai hypätä autoon, jonka kuljettajana on robotti? Kaikki on mahdollista, ja ajattelen, että voisin ryhtyä keksijäksi. Setäni on kirvesmies, joten voin käyttää hänen työhuonettaan.
+
+Kaverini Antti on aina hyvien ideoiden takana, joten pyydän häntä työparikseni. Sovimme tapaavamme setäni luona koulun jälkeen seuraavana päivänä. Setä antaa meille luvan käyttää työhuonettaan, vaikka se on pieni ja täynnä sahanpurua. Meillä on kaikki tarvittavat työkalut keksintöjen tekemiseen.
+
+Antti tuo oman työkalupakkinsa, joten meillä on hyvät mahdollisuudet aloittaa suunnittelutyömme. Näen pöydällä luonnostelupaperia ja setän keskeneräisiä suunnitelmia. Otan yhden suunnitelman tarkasteltavaksi, ja katson Anttia odottavasti. Kuulemme varmasti lisää setäni keksinnöistä.";;;;;;;
+R024;texts/02_uusia_ideoita.txt;A2;"Istun sohvalla ja katson uutisia äidin ja isän kanssa. Uutisissa puhutaan sähköautoista, Finnairin osakkeista ja rakennuksista.
+
+Mietin, miltä Suomi näyttää tulevaisuudessa. Voinko tilata ruokaa kotiin droonilla? Entä ajaisinko robotti-autolla?
+
+Setäni on kirvesmies. Hän antoi luvan käyttää työhuonettaan. Se on pieni, mutta siellä on kaikki tarvittavat työkalut.
+
+Antti on kaverini. Hän tulee minun kanssani setäni huoneeseen. Meillä on paljon ideoita keksintöjen tekemiseen. Otan yhden suunnitelman ja katson Anttia. Kuulet meistä vielä.";;;;;;;

@@ -1,0 +1,25 @@
+﻿item_id;run_id;prompt_version;level;temperature;repeat_penalty;seed;flags;missing_numbers;new_numbers;word_ratio;avg_sentence_words;seconds;tokens_per_s
+R001;00_smoke_test_kirjasto|v5|A2|t0.2|rp1.1|s2|4de1d9fa;v5;A2;0.2;1.1;2;;;;0.95;5.6;48.3;5.51
+R002;00_smoke_test_kirjasto|v5|A1|t0.2|rp1.1|s2|ae08ecee;v5;A1;0.2;1.1;2;MISSING_NUMBERS;26 41;;0.74;5.7;33.2;5.82
+R003;00_smoke_test_kirjasto|v5|B2|t0.2|rp1.1|s2|8a2a09b4;v5;B2;0.2;1.1;2;;;;1.08;9.2;55.4;5.55
+R004;00_smoke_test_kirjasto|v5|B1|t0.2|rp1.1|s1|63f705a9;v5;B1;0.2;1.1;1;;;;0.73;7.0;56.8;5.96
+R005;00_smoke_test_kirjasto|v5|A2|t0.2|rp1.1|s1|4de1d9fa;v5;A2;0.2;1.1;1;;;;0.88;5.7;74.3;5.44
+R006;00_smoke_test_kirjasto|v5|A1|t0.2|rp1.1|s1|ae08ecee;v5;A1;0.2;1.1;1;;;;0.88;5.7;76.1;5.54
+R007;00_smoke_test_kirjasto|v5|B1|t0.2|rp1.1|s2|63f705a9;v5;B1;0.2;1.1;2;;;;0.84;7.2;41.5;5.89
+R008;00_smoke_test_kirjasto|v5|B2|t0.2|rp1.1|s1|8a2a09b4;v5;B2;0.2;1.1;1;;;;0.87;8.4;64.6;5.83
+R009;01_riku|v5|B1|t0.2|rp1.1|s2|1fffb9f0;v5;B1;0.2;1.1;2;;;;0.66;7.0;84.0;3.96
+R010;01_riku|v5|B1|t0.2|rp1.1|s1|1fffb9f0;v5;B1;0.2;1.1;1;;;;0.67;6.7;126.5;3.57
+R011;01_riku|v5|B2|t0.2|rp1.1|s2|c08553e0;v5;B2;0.2;1.1;2;;;;0.73;7.3;74.0;5.12
+R012;01_riku|v5|A2|t0.2|rp1.1|s2|d5c9e0e9;v5;A2;0.2;1.1;2;;;;0.42;4.7;37.1;5.51
+R013;01_riku|v5|A1|t0.2|rp1.1|s1|914def5e;v5;A1;0.2;1.1;1;;;;0.5;4.4;69.2;5.54
+R014;01_riku|v5|A2|t0.2|rp1.1|s1|d5c9e0e9;v5;A2;0.2;1.1;1;;;;0.4;4.5;67.3;4.97
+R015;01_riku|v5|A1|t0.2|rp1.1|s2|914def5e;v5;A1;0.2;1.1;2;;;;0.46;4.3;43.3;5.55
+R016;01_riku|v5|B2|t0.2|rp1.1|s1|c08553e0;v5;B2;0.2;1.1;1;;;;0.82;7.7;110.4;5.03
+R017;02_uusia_ideoita|v5|A1|t0.2|rp1.1|s2|2075f84d;v5;A1;0.2;1.1;2;;;;0.45;5.2;40.5;5.28
+R018;02_uusia_ideoita|v5|B1|t0.2|rp1.1|s1|7c2ce2c3;v5;B1;0.2;1.1;1;;;;0.84;8.9;99.4;5.45
+R019;02_uusia_ideoita|v5|B2|t0.2|rp1.1|s1|ac83933a;v5;B2;0.2;1.1;1;;;;0.82;10.1;102.7;5.16
+R020;02_uusia_ideoita|v5|A2|t0.2|rp1.1|s2|7cd5cb1e;v5;A2;0.2;1.1;2;;;;0.41;4.7;38.6;5.21
+R021;02_uusia_ideoita|v5|A1|t0.2|rp1.1|s1|2075f84d;v5;A1;0.2;1.1;1;;;;0.45;4.7;61.6;5.56
+R022;02_uusia_ideoita|v5|B1|t0.2|rp1.1|s2|7c2ce2c3;v5;B1;0.2;1.1;2;;;;0.77;8.8;68.0;5.34
+R023;02_uusia_ideoita|v5|B2|t0.2|rp1.1|s2|ac83933a;v5;B2;0.2;1.1;2;;;;0.86;9.1;81.9;5.25
+R024;02_uusia_ideoita|v5|A2|t0.2|rp1.1|s1|7cd5cb1e;v5;A2;0.2;1.1;1;;;;0.47;5.4;66.6;5.43

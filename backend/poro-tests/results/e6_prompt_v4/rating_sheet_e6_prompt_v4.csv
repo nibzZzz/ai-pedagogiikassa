@@ -3,13 +3,13 @@ R001;texts/00_smoke_test_kirjasto.txt;A2;"Järvelän kaupunki avaa uuden kirjast
 
 Uuteen kirjastoon siirretään nykyisen lähikirjaston kokoelmat. Ne ovat liian pienet alueen kasvavalle väestölle. Kirjastoon tulee myös tiloja nuorille ja kielikurssitoiminnalle.
 
-Useimmat asukkaat pitivät hanketta tarpeellisena. Rakennustöiden aloittaminen voi viivästyä, jos maaperätutkimuksissa havaitaan ongelmia.";;;;;;;
+Useimmat asukkaat pitivät hanketta tarpeellisena. Rakennustöiden aloittaminen voi viivästyä, jos maaperätutkimuksissa havaitaan ongelmia.";;;;;3;;
 R002;texts/00_smoke_test_kirjasto.txt;A1;"Järvelän kaupunki tekee uuden kirjaston. Se tulee keskustaan vuonna 2028. Kirjasto maksaa noin 14 miljoonaa euroa. Kaupunginvaltuusto päätti asiasta maaliskuussa. He äänestivät 41–26.
 
-Uuteen kirjastoon tulee vanhan lähikirjaston kirjat. Kirjasto on liian pieni alueen asukkaille. Uudessa kirjastossa on tilaa myös nuorille ja kielikurssille. Rakennustyöt voivat viivästyä, jos maaperässä on ongelmia. Useimmat asukkaat pitivät hanketta hyvänä.";;;;;;;
+Uuteen kirjastoon tulee vanhan lähikirjaston kirjat. Kirjasto on liian pieni alueen asukkaille. Uudessa kirjastossa on tilaa myös nuorille ja kielikurssille. Rakennustyöt voivat viivästyä, jos maaperässä on ongelmia. Useimmat asukkaat pitivät hanketta hyvänä.";;;;;2;;
 R003;texts/00_smoke_test_kirjasto.txt;B2;"Järvelän kaupungin suunnitelmissa on avata uusi kirjasto keskustaan vuonna 2028. Uuden kirjaston kustannukset arvioidaan noin 14 miljoonaksi euroksi. Kaupunginvaltuusto päätti asiasta maaliskuussa äänin 41–26, eikä päätös ollut yksimielinen. Vastustajat olisivat halunneet käyttää rahoja koulujen korjauksiin.
 
-Uuteen kirjastoon siirretään nykyisen lähikirjaston kokoelmat, jotka ovat liian pienet kasvavalle väestölle. Kirjastoon suunnitellaan myös tiloja nuorille ja kielikursseille. Rakennustöiden aloittaminen saattaa viivästyä, jos tontin maaperätutkimuksissa löytyy ongelmia. Suurin osa kaupungin asukkaista piti hanketta tarpeellisena ja kannatti sitä kyselyssä.";;;;;;;
+Uuteen kirjastoon siirretään nykyisen lähikirjaston kokoelmat, jotka ovat liian pienet kasvavalle väestölle. Kirjastoon suunnitellaan myös tiloja nuorille ja kielikursseille. Rakennustöiden aloittaminen saattaa viivästyä, jos tontin maaperätutkimuksissa löytyy ongelmia. Suurin osa kaupungin asukkaista piti hanketta tarpeellisena ja kannatti sitä kyselyssä.";;;;;2;;
 R004;texts/00_smoke_test_kirjasto.txt;B1;"Järvelän kaupunki rakentaa uuden kirjaston keskustaan. Kirjasto avataan vuonna 2028. Hankkeen hinta on noin 14 miljoonaa euroa. Kaupunginvaltuusto päätti asiasta äänin 41–26.
 
 Uuteen kirjastoon siirretään nykyisen lähikirjaston kokoelmat, koska ne ovat liian pienet alueen kasvavalle väestölle. Kirjastoon tulee myös tiloja nuorille ja kielikurssitoiminnalle.
@@ -19,7 +19,7 @@ R005;texts/00_smoke_test_kirjasto.txt;A2;"Järvelän kaupunki avaa uuden kirjast
 
 Uuteen kirjastoon tulee nykyisen lähikirjaston kokoelmat. Ne ovat liian pienet alueen kasvavalle väestölle. Kirjastoon suunnitellaan myös tiloja nuorille ja kielikurssitoiminnalle.
 
-Monet asukkaat pitivät hanketta tarpeellisena. Rakennustöiden aloittaminen saattaa viivästyä, jos tontin maaperässä on ongelmia.";;;;;;;
+Monet asukkaat pitivät hanketta tarpeellisena. Rakennustöiden aloittaminen saattaa viivästyä, jos tontin maaperässä on ongelmia.";;;;;3;;
 R006;texts/00_smoke_test_kirjasto.txt;A1;"Järvelän kaupunki avaa uuden kirjaston. Kirjasto tulee keskustaan vuonna 2028. Se maksaa noin 14 miljoonaa euroa. Kaupunginvaltuusto päätti asiasta maaliskuussa. Päätös ei ollut helppo, sillä äänestys oli tasainen.
 
 Uuteen kirjastoon tulee vanhan lähikirjaston kirjat. Kirjoja on liian vähän alueen asukkaille. Uudessa kirjastossa on myös tiloja nuorille ja kielen opiskeluun. Rakennustyöt voivat viivästyä, jos maaperässä on ongelmia. Useimmat asukkaat halusivat uuden kirjaston.";;;;;;;
@@ -89,7 +89,7 @@ Riku kuulee piipityksen. Hän pysähtyy ja katsoo ympärilleen. Lähellä on pie
 
 Riku istuu linnun viereen hiljaa. Omistaja ottaa linnun syliin. He vievät linnun puuhun, jossa emolintu odottaa.
 
-Emo löytää poikasensa ja on iloinen. Riku on tyytyväinen. Kotiin mennessä Riku kävelee rauhallisesti. Illalla hän nukkuu hyvin.";;;;;;;
+Emo löytää poikasensa ja on iloinen. Riku on tyytyväinen. Kotiin mennessä Riku kävelee rauhallisesti. Illalla hän nukkuu hyvin.";;;"Riku on sekä ""hän"" että ""se""";;;;
 R016;texts/01_riku.txt;B2;"Riku oli nuori koira, joka rakasti metsäkävelyjä. Eräänä keväisenä aamuna se lähti omistajansa kanssa tutulle polulle. Aurinko paistoi puiden välistä ja ilma tuoksui raikkaalta. Riku kulki iloisena, nuuski ympärillään olevia uusia hajuja.
 
 Yhtäkkiä se kuuli hiljaisen piipityksen. Se pysähtyi ja kuunteli tarkasti. Ääni tuli läheltä, korkean kuusen juurelta. Riku lähestyi paikkaa varovasti ja huomasi pienen linnunpoikasen, joka näytti pelokkaalta.
@@ -107,7 +107,7 @@ Setäni on kirvesmies. Hän antoi luvan käyttää työhuonettaan. Antti on kave
 
 Menemme setäni luokse huomenna. Otamme siellä ideoita ja suunnitelmia. Setäni työhuoneessa on paljon työkaluja. Meillä on paperi ja kynä piirtämiseen. Antti tuo oman työkalupakkinsa.
 
-Katson yhtä setäni suunnitelmaa. Mietin, mitä tehdään seuraavaksi.";;;;;;;
+Katson yhtä setäni suunnitelmaa. Mietin, mitä tehdään seuraavaksi.";;;;"""Otamme ideoita ja suunnitelmia""";;;
 R018;texts/02_uusia_ideoita.txt;B1;"Istun olohuoneen sohvalla ja katson uutisia vanhempieni kanssa. Uutisissa puhutaan sähköautojen yleistymisestä ja verotuksesta, Finnairin osakkeiden noususta sekä uusista rakennushankkeista Keski-Suomessa.
 
 Mietin, miltä tulevaisuuden Suomi voisi näyttää. Voisimmeko tilata ruokaa lähikaupasta droonilla kotiin tai matkustaa autolla, jonka ajaisi robotti? Kaikki on mahdollista.
@@ -116,14 +116,14 @@ Setäni on kirvesmies, joten saamme käyttää hänen työhuonettaan. Kaverini A
 
 Setä antaa meille luvan käyttää työhuonetta. Huone on pieni ja siellä on paljon sahanpurua, mutta sieltä löytyy kaikki tarvittavat työkalut. Antti tuo myös oman työkalupakkinsa. Meillä on nyt kaikki mitä tarvitsemme.
 
-Edessämme on tyhjää paperia ja setän keskeneräisiä suunnitelmia pöydällä. Otan yhden suunnitelman ja katson Anttia. Kuulet meistä vielä, erityisesti setästäni.";;;;;;;
+Edessämme on tyhjää paperia ja setän keskeneräisiä suunnitelmia pöydällä. Otan yhden suunnitelman ja katson Anttia. Kuulet meistä vielä, erityisesti setästäni.";;;;"Autolla, jonka ajaisi""";;;
 R019;texts/02_uusia_ideoita.txt;B2;"Olohuoneessamme istun sohvalla ja katson uutisia vanhempieni kanssa. Uutisissa kerrotaan sähköautojen yleistymisestä, niiden verotuksesta sekä Finnairin osakkeiden noususta. Lisäksi mainitaan uudet rakennushankkeet Keski-Suomessa. Mietin, millainen tulevaisuuden Suomi voisi olla.
 
 Voisiko tulevaisuudessa tilata ruokaostokset droonilla kotiin tai matkustaa autolla, jonka ajaisi robotti? Ajatus on mielenkiintoinen. Päätän ryhtyä keksijäksi ja pohtia mahdollisuuksia.
 
 Setäni on kirvesmies, joten saamme käyttää hänen työhuonettaan. Kaverini Antti on luova ja osaa hyviä ideoita, joten sovimme menevämme setäni luo huomenna koulun jälkeen.
 
-Setäni antaa meille luvan käyttää työhuonettaan, vaikka se on pieni ja täynnä sahanpuruja. Antti tuo oman työkalupakkinsa, joten meillä on kaikki tarvittava keksintöjen tekemiseen. Edessämme on tyhjää luonnostelupaperia sekä setän keskeneräisiä suunnitelmia pöydällä. Otan yhden suunnitelman ja katson Anttia odottaen, että hän kuulee meistä ja erityisesti sedästäni pian.";;;;;;;
+Setäni antaa meille luvan käyttää työhuonettaan, vaikka se on pieni ja täynnä sahanpuruja. Antti tuo oman työkalupakkinsa, joten meillä on kaikki tarvittava keksintöjen tekemiseen. Edessämme on tyhjää luonnostelupaperia sekä setän keskeneräisiä suunnitelmia pöydällä. Otan yhden suunnitelman ja katson Anttia odottaen, että hän kuulee meistä ja erityisesti sedästäni pian.";;;;"Autolla, jonka ajaisi""";;;
 R020;texts/02_uusia_ideoita.txt;A2;"Istun sohvalla ja katson uutisia äidin ja isän kanssa. Uutisissa puhutaan sähköautoista, Finnairin osakkeista ja rakennuksista.
 
 Mietin, millainen Suomi on tulevaisuudessa? Voinko tilata ruokaa kotiin droonilla tai ajaa robotti-autolla?
@@ -132,7 +132,7 @@ Setäni on kirvesmies. Lainaan hänen työhuoneensa keksintöjä varten. Kaverin
 
 Menemme setäni luo huomenna koulun jälkeen. Hän antaa meille luvan käyttää työhuonetta. Siellä on kaikki tarvittavat työkalut.
 
-Nyt katson paperia ja mietin, mitä keksimme. Antti odottaa minua.";;;;;;;
+Nyt katson paperia ja mietin, mitä keksimme. Antti odottaa minua.";;;;robotti-auto;;;
 R021;texts/02_uusia_ideoita.txt;A1;"Minä istun sohvalla. Minä katson uutisia äidin ja isän kanssa. Uutisissa puhutaan sähköautoista, Finnairista ja rakennuksista.
 
 Minä ajattelen tulevaisuutta. Voinko tilata ruokaa kotiin? Voinko mennä autoon ilman kuljettajaa?
@@ -146,7 +146,7 @@ Mietin, miltä tulevaisuuden Suomi näyttää. Voisimmeko tilata ruokaa kotiin d
 
 Setäni on kirvesmies, ja hän antoi luvan käyttää työhuonettaan. Kaverini Antti on hyvä ideoimaan, joten pyydän häntä työparikseni. Sovimme menevämme setäni luokse huomenna koulun jälkeen.
 
-Setäni antaa meille luvan käyttää työhuonettaan, vaikka se on pieni ja täynnä sahanpuruja. Antti tuo oman työkalupakkinsa, joten meillä on kaikki tarvittava. Edessämme on tyhjä paperi ja setän suunnitelmia pöydällä. Otan yhden suunnitelman ja katson Anttia. Kuulet meistä vielä, erityisesti setästäni.";;;;;;;
+Setäni antaa meille luvan käyttää työhuonettaan, vaikka se on pieni ja täynnä sahanpuruja. Antti tuo oman työkalupakkinsa, joten meillä on kaikki tarvittava. Edessämme on tyhjä paperi ja setän suunnitelmia pöydällä. Otan yhden suunnitelman ja katson Anttia. Kuulet meistä vielä, erityisesti setästäni.";;;;setästäni;;;
 R023;texts/02_uusia_ideoita.txt;B2;"Istun olohuoneen sohvalla ja katson uutisia vanhempieni kanssa. Uutisissa kerrotaan sähköautojen yleistymisestä ja niiden verotuksesta, Finnairin osakkeiden noususta sekä uusista rakennushankkeista Keski-Suomessa. Mietin, miltä tulevaisuuden Suomi voisi näyttää.
 
 Voisimmeko tilata ruokaa lähikaupasta droonilla kotiin tai matkustaa autolla, jonka kuljettajana toimii robotti? Kaikki on mahdollista. Päätän ryhtyä keksijäksi.
@@ -160,4 +160,4 @@ Mietin, miltä Suomi näyttää tulevaisuudessa. Voinko tilata ruokaa kotiin dro
 
 Setäni on kirvesmies. Hän antoi minulle luvan käyttää työhuonettaan. Kaverini Antti tulee minun kanssani sinne.
 
-Antti tuo omat työkalunsa. Meillä on kaikki tarvittava keksintöjen tekemiseen. Setäni pöydällä on suunnitelmia, joita voimme katsoa. Otan yhden suunnitelman ja katson Anttia. Kuulemme setästäni vielä.";;;;;;;
+Antti tuo omat työkalunsa. Meillä on kaikki tarvittava keksintöjen tekemiseen. Setäni pöydällä on suunnitelmia, joita voimme katsoa. Otan yhden suunnitelman ja katson Anttia. Kuulemme setästäni vielä.";;;;setästäni;;;

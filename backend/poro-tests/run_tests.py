@@ -18,9 +18,9 @@ from pathlib import Path
 import requests
 
 # ================= EXPERIMENT CONFIGURATION: edit for each round =================
-EXPERIMENT = "e6_prompt_v4"               # results go to results/<EXPERIMENT>/
+EXPERIMENT = "e7_prompt_v5"               # results go to results/<EXPERIMENT>/
 MODEL = "poro2"   # Ollama alias for hf.co/mradermacher/Llama-Poro-2-8B-Instruct-GGUF:Q4_K_M
-PROMPT_VERSIONS = ["v4"]                  # folders under prompts/
+PROMPT_VERSIONS = ["v5"]                  # folders under prompts/
 LEVELS = ["A1", "A2", "B1", "B2"]                     # files under prompts/<version>/levels/, else prompts/levels/
 TEMPERATURES = [0.2]
 REPEAT_PENALTIES = [1.1]                  # e3: 1.0 vs 1.1 made no visible difference
