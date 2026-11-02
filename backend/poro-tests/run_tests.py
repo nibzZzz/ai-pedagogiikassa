@@ -9,6 +9,7 @@ Test runner for Poro 2 text adaptation via Ollama.
   python run_tests.py export          # blind rating sheet + key for human raters
 
 Requires: Python 3.9+, `pip install requests`, Ollama running locally.
+Models with a slash in the name ("google/...") go to OpenRouter instead; set OPENROUTER_API_KEY.
 """
 import argparse, csv, hashlib, itertools, json, os, random, re, statistics, time
 from collections import defaultdict
@@ -18,8 +19,8 @@ from pathlib import Path
 import requests
 
 # ================= EXPERIMENT CONFIGURATION: edit for each round =================
-EXPERIMENT = "e9_v5_gemma4"               # results go to results/<EXPERIMENT>/
-MODEL = "gemma4:12b"   # Poro 2 8B: "poro2" (Q4_K_M), "poro2_Q8" (Q8_0)
+EXPERIMENT = "e10_v5_gemma4_31b"          # results go to results/<EXPERIMENT>/
+MODEL = "google/gemma-4-31b-it:free"   # Ollama: "poro2" (Q4_K_M), "poro2_Q8" (Q8_0), "gemma4:12b"; OpenRouter ids contain "/"
 PROMPT_VERSIONS = ["v5"]                  # folders under prompts/
 LEVELS = ["A1", "A2", "B1", "B2"]                     # files under prompts/<version>/levels/, else prompts/levels/
 TEMPERATURES = [0.2]
@@ -29,6 +30,8 @@ FIXED_OPTIONS = {"num_ctx": 8192, "num_predict": 1500}
 # =================================================================================
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434/api/generate")
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+USE_OPENROUTER = "/" in MODEL
 CSV_DELIMITER = ";"   # semicolon opens correctly in Finnish-locale Excel
 BASE = Path(__file__).resolve().parent
 RESULTS_DIR = BASE / "results" / EXPERIMENT
@@ -105,6 +108,42 @@ def call_ollama(system, user, options):
     return r.json()
 
 
+def call_openrouter(system, user, options):
+    """Same prompt and sampling settings through OpenRouter, returned in Ollama's response shape."""
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if not key:
+        raise SystemExit("OPENROUTER_API_KEY is not set in this shell.")
+    messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
+    payload = {
+        "model": MODEL, "messages": messages, "reasoning": {"enabled": False},
+        "temperature": options.get("temperature"), "repetition_penalty": options.get("repeat_penalty"),
+        "seed": options.get("seed"), "max_tokens": options.get("num_predict"),
+    }
+    t0 = time.time()
+    r = requests.post(OPENROUTER_URL, json=payload, headers={"Authorization": f"Bearer {key}"}, timeout=600)
+    data = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
+    if not r.ok or "error" in data:   # e.g. 429 when the free daily limit is used up
+        raise requests.HTTPError(f"{r.status_code} {data.get('error') or r.text.strip()}", response=r)
+    choice, usage = data["choices"][0], data.get("usage", {})
+    return {
+        "response": choice["message"].get("content") or "",
+        "prompt_eval_count": usage.get("prompt_tokens", 0), "eval_count": usage.get("completion_tokens", 0),
+        "eval_duration": (time.time() - t0) * 1e9,   # wall time incl. network and queueing, so tok/s is a lower bound
+        "done_reason": choice.get("finish_reason"),  # "stop" / "length", same values as Ollama
+        "provider": data.get("provider"),            # free models may be served by different providers
+    }
+
+
+def call_model(system, user, options):
+    return call_openrouter(system, user, options) if USE_OPENROUTER else call_ollama(system, user, options)
+
+
+def backend_error(e):
+    if USE_OPENROUTER:
+        return f"OpenRouter request failed: {e}"
+    return f"Cannot reach Ollama at {OLLAMA_URL}. Is it running and is the model pulled?\n{e}"
+
+
 def auto_metrics(source, output):
     """Cheap sanity checks. They flag outputs for a closer look; they are not quality scores."""
     nums = lambda s: set(NUM_RE.findall(LEVEL_CODE_RE.sub("", s)))
@@ -157,9 +196,9 @@ def cmd_try(args):
     print(user)
     t0 = time.time()
     try:
-        resp = call_ollama(system, user, options)
+        resp = call_model(system, user, options)
     except requests.RequestException as e:
-        raise SystemExit(f"Cannot reach Ollama at {OLLAMA_URL}. Is it running and is the model pulled?\n{e}")
+        raise SystemExit(backend_error(e))
     secs = time.time() - t0
     output = resp["response"].strip()
     m = auto_metrics(texts[name], output)
@@ -169,7 +208,7 @@ def cmd_try(args):
     print(f"total {secs:.1f}s (model load {resp.get('load_duration', 0) / 1e9:.1f}s)  "
           f"prompt {resp.get('prompt_eval_count', 0)} tok  output {resp.get('eval_count', 0)} tok  "
           f"{resp.get('eval_count', 0) / gen_secs if gen_secs else 0:.1f} tok/s  "
-          f"done_reason={resp.get('done_reason')}")
+          f"done_reason={resp.get('done_reason')}" + (f"  provider={resp['provider']}" if resp.get("provider") else ""))
     print(f"flags: {' '.join(make_flags(resp, m)) or 'ok'}")
     print(f"metrics: {m}")
 
@@ -183,11 +222,12 @@ def cmd_run(args):
     if args.dry_run or not todo:
         return
 
-    print("Loading model (warm-up)...")
-    try:
-        call_ollama("", "Hei", {**FIXED_OPTIONS, "num_predict": 1})
-    except requests.RequestException as e:
-        raise SystemExit(f"Cannot reach Ollama at {OLLAMA_URL}. Is it running and is the model pulled?\n{e}")
+    if not USE_OPENROUTER:   # a hosted model needs no loading, and a warm-up would use up a free request
+        print("Loading model (warm-up)...")
+        try:
+            call_ollama("", "Hei", {**FIXED_OPTIONS, "num_predict": 1})
+        except requests.RequestException as e:
+            raise SystemExit(backend_error(e))
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     durations = []
@@ -197,9 +237,11 @@ def cmd_run(args):
                        "repeat_penalty": run["repeat_penalty"], "seed": run["seed"]}
             t0 = time.time()
             try:
-                resp = call_ollama(run["_system"], run["_user"], options)
+                resp = call_model(run["_system"], run["_user"], options)
             except requests.RequestException as e:
                 print(f"[{i}/{len(todo)}] ERROR {run['run_id']}: {e}")
+                if USE_OPENROUTER:   # don't spend the free daily request limit on repeated failures
+                    raise SystemExit("Stopped. Run again later; finished runs are skipped.")
                 continue
             secs = time.time() - t0
             output = resp["response"].strip()
@@ -215,6 +257,8 @@ def cmd_run(args):
                 "tokens_per_s": round(o_tok / gen_secs, 2) if gen_secs else None,
                 "flags": flags, **m, "timestamp": datetime.now().isoformat(timespec="seconds"),
             })
+            if resp.get("provider"):
+                record["provider"] = resp["provider"]
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
             f.flush()
 
