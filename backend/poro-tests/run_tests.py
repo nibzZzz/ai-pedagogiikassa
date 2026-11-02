@@ -18,8 +18,8 @@ from pathlib import Path
 import requests
 
 # ================= EXPERIMENT CONFIGURATION: edit for each round =================
-EXPERIMENT = "e8_v5_q8"                   # results go to results/<EXPERIMENT>/
-MODEL = "poro2_Q8"   # Ollama alias for hf.co/mradermacher/Llama-Poro-2-8B-Instruct-GGUF:Q8_0 (Q4_K_M = "poro2")
+EXPERIMENT = "e9_v5_gemma4"               # results go to results/<EXPERIMENT>/
+MODEL = "gemma4:12b"   # Poro 2 8B: "poro2" (Q4_K_M), "poro2_Q8" (Q8_0)
 PROMPT_VERSIONS = ["v5"]                  # folders under prompts/
 LEVELS = ["A1", "A2", "B1", "B2"]                     # files under prompts/<version>/levels/, else prompts/levels/
 TEMPERATURES = [0.2]
