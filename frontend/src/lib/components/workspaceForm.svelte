@@ -50,7 +50,7 @@
 		<div class="level-grid">
 			<label class="level-option">
 				<input
-					type="radio"
+					type="checkbox"
 					name="level"
 					value="A1"
 					checked
@@ -61,7 +61,7 @@
 
 			<label class="level-option">
 				<input
-					type="radio"
+					type="checkbox"
 					name="level"
 					value="A2"
 					bind:group={selectedLevel}
@@ -71,7 +71,7 @@
 
 			<label class="level-option">
 				<input
-					type="radio"
+					type="checkbox"
 					name="level"
 					value="B1"
 					bind:group={selectedLevel}
@@ -81,12 +81,32 @@
 
 			<label class="level-option">
 				<input
-					type="radio"
+					type="checkbox"
 					name="level"
 					value="B2"
 					bind:group={selectedLevel}
 				/>
 				<span>B2</span>
+			</label>
+			
+			<label class="level-option">
+				<input
+					type="checkbox"
+					name="level"
+					value="C1"
+					bind:group={selectedLevel}
+				/>
+				<span>C1</span>
+			</label>
+			
+			<label class="level-option">
+				<input
+					type="checkbox"
+					name="level"
+					value="C2"
+					bind:group={selectedLevel}
+				/>
+				<span>C2</span>
 			</label>
 		</div>
 	</fieldset>
@@ -150,7 +170,7 @@
 
 	.level-grid {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(6, minmax(0, 1fr));
 		gap: 12px;
 	}
 

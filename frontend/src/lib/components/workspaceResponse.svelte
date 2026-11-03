@@ -1,13 +1,41 @@
 <!-- Koodiblokki -->
 <script lang="ts">
 	import type { components } from '../api/schema';
+	import ResponseBlock from './individualResponseBlock.svelte';
 
+	/**
+	 * TODO: muokkaukset
+	 */
 	let { response, textLevel }: 
 		{ 
 			response: components['schemas']['GenerateTextResponse']['modified_text'] | null, 
 			textLevel: string | null
 		} 
 		= $props();
+	
+	/**
+	 * Vain testaamiseen käytettävät muuttujat. Demoaa miten näyttää jos useampi teksti palautetaan, tai ylipäätään miltä palautettu teksti näyttäisi
+	 */
+	let tempQuestions = [ "Kuka", "Missä", "Mitä" ];
+	let tempMaterials = [
+    {
+		readingLvl: "A1",
+		returnedText: "Eka teksti",
+		temp2Questions: [
+			"Kuka",
+			"Mitä"
+		]
+    },
+    {
+		readingLvl: "A2",
+		returnedText: "Toka teksti",
+		temp2Questions: [
+			"Kuka",
+			"Mitä",
+			"Missä"
+		]
+    }
+	];
 </script>
 
 <!-- Pohja, itse vastaus -->
@@ -20,7 +48,21 @@
     </div>
 
     <div class="output-content">
-        <p>{response ?? "Eriytetty materiaali näkyy tässä."}</p>
+		{#if !response}
+			<p>{response ?? "Eriytetty materiaali näkyy tässä."}</p>
+		{:else} <!-- Tämä näkyviin vasta kun palautetana vastaus -->
+			<!-- AI:n generoima kuva. NOTE: VOI POISTAA JOS EI TULE KUVAA -->
+			<div class="image-card">
+				<img
+					src="https://placehold.co/900x300"
+					alt="Aiheeseen liittyvä kuva"
+				> <!-- TEMP KUVA, lisää propseihin oikea kuva jos otetaan vastaan -->
+			</div>
+			<ResponseBlock readingLvl={textLevel} modifiedText={response} questions={tempQuestions} />
+			{#each tempMaterials as material} <!-- TÄMÄ KÄYTTÄÄ TESTIDATAA. Näyttä vain että pystyy luomaan useamman nätisti -->
+				<ResponseBlock readingLvl={material.readingLvl} modifiedText={material.returnedText} questions={material.temp2Questions} />
+            {/each}
+		{/if}
     </div>
 </section>
 
@@ -65,6 +107,21 @@
 		margin: 0;
 		font-size: 16px;
 		line-height: 26px;
+	}
+	
+	.image-card {
+		margin-bottom: 24px;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		background: #ffffff;
+	}
+
+	.image-card img {
+		display: block;
+		width: 100%;
+		height: 280px;
+		object-fit: cover;
 	}
 	
 	@media (max-width: 1100px) {
