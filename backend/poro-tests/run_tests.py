@@ -19,14 +19,19 @@ from pathlib import Path
 import requests
 
 # ================= EXPERIMENT CONFIGURATION: edit for each round =================
-EXPERIMENT = "e10_v5_gemma4_31b"          # results go to results/<EXPERIMENT>/
-MODEL = "google/gemma-4-31b-it:free"   # Ollama: "poro2" (Q4_K_M), "poro2_Q8" (Q8_0), "gemma4:12b"; OpenRouter ids contain "/"
+EXPERIMENT = "e10_v5_sonnet55"            # results go to results/<EXPERIMENT>/
+# Sonnet 5.5 ignores temperature, repeat penalty and seed (OpenRouter drops them): the seeds are just two samples
+MODEL = "anthropic/claude-sonnet-5.5"   # Ollama: "poro2" (Q4_K_M), "poro2_Q8" (Q8_0), "gemma4:12b"; OpenRouter ids contain "/"
 PROMPT_VERSIONS = ["v5"]                  # folders under prompts/
 LEVELS = ["A1", "A2", "B1", "B2"]                     # files under prompts/<version>/levels/, else prompts/levels/
 TEMPERATURES = [0.2]
 REPEAT_PENALTIES = [1.1]                  # e3: 1.0 vs 1.1 made no visible difference
 SEEDS = [1, 2]
 FIXED_OPTIONS = {"num_ctx": 8192, "num_predict": 1500}
+OPENROUTER_PROVIDER = {"ignore": ["google-ai-studio"]}   # e10: Google's Gemma endpoint kept failing (429/500/504)
+# Sonnet 5.5 can't disable reasoning, so keep it minimal and out of the output. Gemma: {"enabled": False}
+OPENROUTER_REASONING = {"effort": "low", "exclude": True}
+OPENROUTER_REASONING_TOKENS = 3000   # reasoning counts toward max_tokens; the answer still gets num_predict
 # =================================================================================
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434/api/generate")
@@ -115,10 +120,12 @@ def call_openrouter(system, user, options):
         raise SystemExit("OPENROUTER_API_KEY is not set in this shell.")
     messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
     payload = {
-        "model": MODEL, "messages": messages, "reasoning": {"enabled": False},
+        "model": MODEL, "messages": messages, "reasoning": OPENROUTER_REASONING, "provider": OPENROUTER_PROVIDER,
         "temperature": options.get("temperature"), "repetition_penalty": options.get("repeat_penalty"),
         "seed": options.get("seed"), "max_tokens": options.get("num_predict"),
     }
+    if OPENROUTER_REASONING.get("enabled") is not False:
+        payload["max_tokens"] += OPENROUTER_REASONING_TOKENS
     t0 = time.time()
     r = requests.post(OPENROUTER_URL, json=payload, headers={"Authorization": f"Bearer {key}"}, timeout=600)
     data = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
@@ -131,6 +138,7 @@ def call_openrouter(system, user, options):
         "eval_duration": (time.time() - t0) * 1e9,   # wall time incl. network and queueing, so tok/s is a lower bound
         "done_reason": choice.get("finish_reason"),  # "stop" / "length", same values as Ollama
         "provider": data.get("provider"),            # free models may be served by different providers
+        "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0),  # incl. in eval_count
     }
 
 
@@ -208,7 +216,8 @@ def cmd_try(args):
     print(f"total {secs:.1f}s (model load {resp.get('load_duration', 0) / 1e9:.1f}s)  "
           f"prompt {resp.get('prompt_eval_count', 0)} tok  output {resp.get('eval_count', 0)} tok  "
           f"{resp.get('eval_count', 0) / gen_secs if gen_secs else 0:.1f} tok/s  "
-          f"done_reason={resp.get('done_reason')}" + (f"  provider={resp['provider']}" if resp.get("provider") else ""))
+          f"done_reason={resp.get('done_reason')}" + (f"  provider={resp['provider']}" if resp.get("provider") else "")
+          + (f"  reasoning {resp['reasoning_tokens']} tok" if resp.get("reasoning_tokens") else ""))
     print(f"flags: {' '.join(make_flags(resp, m)) or 'ok'}")
     print(f"metrics: {m}")
 
@@ -259,6 +268,8 @@ def cmd_run(args):
             })
             if resp.get("provider"):
                 record["provider"] = resp["provider"]
+            if resp.get("reasoning_tokens"):
+                record["reasoning_tokens"] = resp["reasoning_tokens"]
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
             f.flush()
 
