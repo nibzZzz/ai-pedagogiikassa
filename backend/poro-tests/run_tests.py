@@ -19,9 +19,10 @@ from pathlib import Path
 import requests
 
 # ================= EXPERIMENT CONFIGURATION: edit for each round =================
-EXPERIMENT = "e11_v5_opus55"              # results go to results/<EXPERIMENT>/
-# Claude 5.x ignores temperature, repeat penalty and seed (OpenRouter drops them): the seeds are just samples
-MODEL = "anthropic/claude-opus-5.5"   # Ollama: "poro2" (Q4_K_M), "poro2_Q8" (Q8_0), "gemma4:12b"; OpenRouter ids contain "/"
+EXPERIMENT = "e12_v5_gpt61_sol"           # results go to results/<EXPERIMENT>/
+# OpenRouter drops unsupported settings: Claude 5.x ignores temperature, repeat penalty and seed;
+# GPT-6.x ignores temperature and repeat penalty but uses the seed
+MODEL = "openai/gpt-6.1-sol"   # Ollama: "poro2" (Q4_K_M), "poro2_Q8" (Q8_0), "gemma4:12b"; OpenRouter ids contain "/"
 PROMPT_VERSIONS = ["v5"]                  # folders under prompts/
 LEVELS = ["A1", "A2", "B1", "B2"]                     # files under prompts/<version>/levels/, else prompts/levels/
 TEMPERATURES = [0.2]
