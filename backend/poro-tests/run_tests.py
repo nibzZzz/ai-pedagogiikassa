@@ -19,14 +19,14 @@ from pathlib import Path
 import requests
 
 # ================= EXPERIMENT CONFIGURATION: edit for each round =================
-EXPERIMENT = "e10_v5_sonnet55"            # results go to results/<EXPERIMENT>/
-# Sonnet 5.5 ignores temperature, repeat penalty and seed (OpenRouter drops them): the seeds are just two samples
-MODEL = "anthropic/claude-sonnet-5.5"   # Ollama: "poro2" (Q4_K_M), "poro2_Q8" (Q8_0), "gemma4:12b"; OpenRouter ids contain "/"
+EXPERIMENT = "e11_v5_opus55"              # results go to results/<EXPERIMENT>/
+# Claude 5.x ignores temperature, repeat penalty and seed (OpenRouter drops them): the seeds are just samples
+MODEL = "anthropic/claude-opus-5.5"   # Ollama: "poro2" (Q4_K_M), "poro2_Q8" (Q8_0), "gemma4:12b"; OpenRouter ids contain "/"
 PROMPT_VERSIONS = ["v5"]                  # folders under prompts/
 LEVELS = ["A1", "A2", "B1", "B2"]                     # files under prompts/<version>/levels/, else prompts/levels/
 TEMPERATURES = [0.2]
 REPEAT_PENALTIES = [1.1]                  # e3: 1.0 vs 1.1 made no visible difference
-SEEDS = [1, 2]
+SEEDS = [1]                               # e11-: one sample per condition for the extra API models
 FIXED_OPTIONS = {"num_ctx": 8192, "num_predict": 1500}
 OPENROUTER_PROVIDER = {"ignore": ["google-ai-studio"]}   # e10: Google's Gemma endpoint kept failing (429/500/504)
 # Sonnet 5.5 can't disable reasoning, so keep it minimal and out of the output. Gemma: {"enabled": False}
