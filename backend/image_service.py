@@ -25,8 +25,7 @@ OUTPUT_DIR = Path(os.environ.get("IMAGE_OUTPUT_DIR", BACKEND_DIR / "generated_im
 # but SDXL doesn't fit in under ~12GB of VRAM otherwise. "auto", "1" or "0".
 CPU_OFFLOAD = os.environ.get("IMAGE_CPU_OFFLOAD", "auto")
 # Set USE_COMFYUI=1 to generate images through the local ComfyUI API instead.
-#USE_COMFYUI = os.environ.get("USE_COMFYUI", "0") == "1"
-USE_COMFYUI = 0
+USE_COMFYUI = os.environ.get("USE_COMFYUI", "0") == "1"
 COMFYUI_URL = os.environ.get("COMFYUI_URL", "http://127.0.0.1:8188").rstrip("/")
 COMFYUI_MODEL = os.environ.get("COMFYUI_MODEL", "sd_xl_base_1.0.safetensors")
 COMFYUI_TIMEOUT = 600
@@ -190,8 +189,10 @@ def _save_image(png: bytes) -> tuple[bytes, Path]:
 
 def generate_image(prompt: str, steps: int, width: int, height: int) -> tuple[bytes, Path]:
     if USE_COMFYUI:
+        print("\nGenerating image through ComfyUI...")
         return _generate_with_comfyui(prompt, steps, width, height)
 
+    print("\nGenerating image through diffusers...")
     image = get_pipeline()(
         prompt=prompt,
         num_inference_steps=steps,
