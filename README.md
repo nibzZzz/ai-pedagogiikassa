@@ -74,6 +74,17 @@ uv run fastapi dev main.py
 
 API on saatavilla osoitteessa `http://localhost:8000`.
 
+### Valinnainen ComfyUI-kuvagenerointi
+
+Kuvien generointi käyttää oletuksena backendin Diffusers-mallia. Voit ohjata pyynnöt käynnissä olevaan ComfyUI-palvelimeen asettamalla ympäristömuuttujan ennen backendin käynnistystä:
+
+```powershell
+$env:USE_COMFYUI = "1"
+uv run fastapi dev main.py
+```
+
+Oletusosoite on `http://127.0.0.1:8188`. Jos ComfyUI on muualla, aseta myös `COMFYUI_URL`. ComfyUI-palvelimella tulee olla `sd_xl_base_1.0.safetensors` `models/checkpoints`-kansiossa. Mallin tiedostonimeä voi vaihtaa `COMFYUI_MODEL`-muuttujalla. Diffusersiin palaat asettamalla `USE_COMFYUI`-arvoksi `"0"` tai käynnistämällä backendin ilman sitä.
+
 Voit tarkistaa API:n avaamalla:
 
 - `http://localhost:8000/`
