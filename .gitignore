@@ -3,7 +3,7 @@ __pycache__/
 *.pyc
 
 # Generated images
-backend/generates_images/
+backend/generated_images/
 
 # Downloaded AI models
 backend/models/
