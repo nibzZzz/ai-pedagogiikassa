@@ -58,7 +58,7 @@
 				/>
 				<span class="level-text">A1</span>
 				<div class="hide">
-					<p>A1 - Alkeiskielitaito</p>
+					<p class="hide_title">A1 - Alkeiskielitaito</p>
 					<p>Ymmärtää hyvin yksinkertaisia sanoja ja ilmauksia.</p>
 					<p>Kykenee suppeaan viestintään kaikkein tutuimmissa tilanteissa.</p>
 				</div>
@@ -73,7 +73,7 @@
 				/>
 				<span class="level-text">A2</span>
 				<div class="hide">
-					<p>A2 - Peruskielitaito</p>
+					<p class="hide_title">A2 - Peruskielitaito</p>
 					<p>Osaa käyttää tavallisimpia ilmauksia.</p>
 					<p>Kykenee välittömään sosiaaliseen kanssakäymiseen.</p>
 				</div>
@@ -88,7 +88,7 @@
 				/>
 				<span class="level-text">B1</span>
 				<div class="hide">
-					<p>B1 - Sujuva peruskielitaito</p>
+					<p class="hide_title">B1 - Sujuva peruskielitaito</p>
 					<p>Pystyy käyttämään kieltä selviytyäkseen arkielämässä.</p>
 					<p>Ymmärtää pääasiat selkeästä puheesta ja tekstistä.</p>
 				</div>
@@ -103,7 +103,7 @@
 				/>
 				<span class="level-text">B2</span>
                 <div class="hide">
-					<p>B2 - Itsenäinen kielitaito</p>
+					<p class="hide_title">B2 - Itsenäinen kielitaito</p>
 					<p>Selviytyy monipuolisista vuorovaikutustilanteista.</p>
 					<p>Osaa käyttää kieltä melko sujuvasti.</p>
 				</div>
@@ -118,7 +118,7 @@
 				/>
 				<span class="level-text">C1</span>
 				<div class="hide">
-					<p>C1 - Taitavan kielenkäyttäjän kielitaito</p>
+					<p class="hide_title">C1 - Taitavan kielenkäyttäjän kielitaito</p>
 					<p>Selviytyy monissa vaativissa kielenkäyttötilanteissa.</p>
 					<p>Ymmärtää tekstejä yksityiskohtaisesti ja osaa käyttää kieltä sujuvasti.</p>
 				</div>
@@ -133,7 +133,7 @@
 				/>
 				<span class="level-text">C2</span>
 				<div class="hide">
-					<p>C2 - Äidinkieltä vastaava kielitaito</p>
+					<p class="hide_title">C2 - Äidinkieltä vastaava kielitaito</p>
 					<p>Hallitsee kielen erittäin monipuolisesti.</p>
 					<p>Pystyy ilmaisemaan itseään tarkasti, luontevasti ja vaivattomasti.</p>
 				</div>
@@ -252,11 +252,17 @@
   		left: 50%;
   		transform: translateY(-5px);
   		background: white;
-  		color: black;
-  		border: 1px solid black;
+  		color: #374151;
+  		border: 1px solid #374151;
   		padding: 6px 10px;
   		z-index: 10;
   		white-space: nowrap;
+		border-radius: 12px;
+	}
+
+	.hide_title {
+		color: black;
+		font-weight: 600;
 	}
 
 	.level-text:hover + .hide {
