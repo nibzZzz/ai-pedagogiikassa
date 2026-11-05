@@ -56,7 +56,12 @@
 					checked
 					bind:group={selectedLevel}
 				/>
-				<span>A1</span>
+				<span class="level-text">A1</span>
+				<div class="hide">
+					<p>A1 - Alkeiskielitaito</p>
+					<p>Ymmärtää hyvin yksinkertaisia sanoja ja ilmauksia.</p>
+					<p>Kykenee suppeaan viestintään kaikkein tutuimmissa tilanteissa.</p>
+				</div>
 			</label>
 
 			<label class="level-option">
@@ -66,7 +71,12 @@
 					value="A2"
 					bind:group={selectedLevel}
 				/>
-				<span>A2</span>
+				<span class="level-text">A2</span>
+				<div class="hide">
+					<p>A2 - Peruskielitaito</p>
+					<p>Osaa käyttää tavallisimpia ilmauksia.</p>
+					<p>Kykenee välittömään sosiaaliseen kanssakäymiseen.</p>
+				</div>
 			</label>
 
 			<label class="level-option">
@@ -76,7 +86,12 @@
 					value="B1"
 					bind:group={selectedLevel}
 				/>
-				<span>B1</span>
+				<span class="level-text">B1</span>
+				<div class="hide">
+					<p>B1 - Sujuva peruskielitaito</p>
+					<p>Pystyy käyttämään kieltä selviytyäkseen arkielämässä.</p>
+					<p>Ymmärtää pääasiat selkeästä puheesta ja tekstistä.</p>
+				</div>
 			</label>
 
 			<label class="level-option">
@@ -86,7 +101,12 @@
 					value="B2"
 					bind:group={selectedLevel}
 				/>
-				<span>B2</span>
+				<span class="level-text">B2</span>
+                <div class="hide">
+					<p>B2 - Itsenäinen kielitaito</p>
+					<p>Selviytyy monipuolisista vuorovaikutustilanteista.</p>
+					<p>Osaa käyttää kieltä melko sujuvasti.</p>
+				</div>
 			</label>
 			
 			<label class="level-option">
@@ -96,7 +116,12 @@
 					value="C1"
 					bind:group={selectedLevel}
 				/>
-				<span>C1</span>
+				<span class="level-text">C1</span>
+				<div class="hide">
+					<p>C1 - Taitavan kielenkäyttäjän kielitaito</p>
+					<p>Selviytyy monissa vaativissa kielenkäyttötilanteissa.</p>
+					<p>Ymmärtää tekstejä yksityiskohtaisesti ja osaa käyttää kieltä sujuvasti.</p>
+				</div>
 			</label>
 			
 			<label class="level-option">
@@ -106,7 +131,12 @@
 					value="C2"
 					bind:group={selectedLevel}
 				/>
-				<span>C2</span>
+				<span class="level-text">C2</span>
+				<div class="hide">
+					<p>C2 - Äidinkieltä vastaava kielitaito</p>
+					<p>Hallitsee kielen erittäin monipuolisesti.</p>
+					<p>Pystyy ilmaisemaan itseään tarkasti, luontevasti ja vaivattomasti.</p>
+				</div>
 			</label>
 		</div>
 	</fieldset>
@@ -145,7 +175,7 @@
 	</button>
 </form>
 
-<!-- Tyliiblokki -->
+<!-- Tyyliblokki -->
 <style>
 	.material-form {
 		display: flex;
@@ -215,6 +245,25 @@
 		outline-offset: 3px;
 	}
 
+	.hide {
+  		display: none;
+  		position: absolute;
+  		bottom: 100%;
+  		left: 50%;
+  		transform: translateY(-5px);
+  		background: white;
+  		color: black;
+  		border: 1px solid black;
+  		padding: 6px 10px;
+  		z-index: 10;
+  		white-space: nowrap;
+	}
+
+	.level-text:hover + .hide {
+  		display: block;
+  		font-size: small;
+	}
+
 	.text-field {
 		display: flex;
 		flex-direction: column;
@@ -245,6 +294,11 @@
 		color: #9ca3af;
 		opacity: 1;
 	}
+
+	textarea:focus {
+    border-color: var(--green);
+    box-shadow: none;
+    }
 
 	.adapt-button {
 		width: 100%;
