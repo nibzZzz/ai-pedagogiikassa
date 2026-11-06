@@ -1,9 +1,16 @@
+import base64
+import logging
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from pydantic import BaseModel
 
-from schemas import GenerateEvaluationRequest, GenerateEvaluationResponse, GenerateTextPackageRequest, GenerateTextPackageResponse, GenerateTextRequest, GenerateTextResponse
-from llm_service import evaluate_text_level, generate_text
+from schemas import GenerateEvaluationRequest, GenerateEvaluationResponse, GenerateImageRequest, GenerateTextPackageRequest, GenerateTextPackageResponse, GenerateTextRequest, GenerateTextResponse
+from llm_service import evaluate_text_level, generate_free_text, generate_text
+from image_service import generate_image
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI()
 
@@ -53,17 +60,33 @@ async def generate_complete_package_endpoint(request: GenerateTextPackageRequest
         # Generate modified texts for each target level
         resp = {}
         for level in target_levels:
+            print(f"Generating text for level: {level}")
             modified_text = await generate_text(text, level)
             resp[level] = modified_text
             
+        # Image generation
+        print("Translating text to english...")
+        #text_eng = await generate_free_text(f"Translate the following Finnish text to English:\n\n{text}. ONLY include the translated text, no other text.")
+        print("Generating image prompt...")
+        #img_prompt = await generate_free_text(f"Generate a short and detailed image prompt in English for the following text:\n\n{text_eng}. ONLY include the prompt.")
+        #print(f"Image prompt: {img_prompt}")
+        print("Generating image...")
+        imgData, _ = generate_image("image of a cat", steps=1, width=512, height=512)
+        
+        print("Image generated successfully.")
+        
+            
         # Return the response containing modified texts for all target levels
-        return GenerateTextPackageResponse(modified_texts=resp)
+        return GenerateTextPackageResponse(
+            modified_texts=resp, 
+            image_data=base64.b64encode(imgData).decode("utf-8")
+            )
     except Exception as exc:
         # If an error occurs during the generation process, raise an HTTPException with a 500 status code 
         # and a relevant error message.
         raise HTTPException(
             status_code=500,
-            detail="Failed to generate text package using LLM."
+            detail=str(exc) or "Failed to generate text package using LLM."
         ) from exc
         
 # Route for evaluating the CEFR level of a given Finnish text
@@ -79,4 +102,29 @@ async def evaluate_endpoint(request: GenerateEvaluationRequest):
         raise HTTPException(
             status_code=500,
             detail="Failed to evaluate text level."
+        ) from exc
+
+
+@app.post("/generate-image", response_class=Response)
+def generate_image_endpoint(request: GenerateImageRequest):
+    # `def` instead of `async def` so FastAPI runs the heavy GPU work
+    # in a thread pool without blocking the event loop.
+    try:
+        png, path = generate_image(
+            request.prompt,
+            request.steps,
+            request.width,
+            request.height,
+        )
+        return Response(
+            content=png,
+            media_type="image/png",
+            headers={"X-Image-Filename": path.name},
+        )
+
+    except Exception as exc:
+        logger.exception("Image generation failed")
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to generate image."
         ) from exc
