@@ -66,12 +66,12 @@ async def generate_complete_package_endpoint(request: GenerateTextPackageRequest
             
         # Image generation
         print("Translating text to english...")
-        #text_eng = await generate_free_text(f"Translate the following Finnish text to English:\n\n{text}. ONLY include the translated text, no other text.")
+        text_eng = await generate_free_text(f"Translate the following Finnish text to English:\n\n{text}. ONLY include the translated text, no other text.")
         print("Generating image prompt...")
-        #img_prompt = await generate_free_text(f"Generate a short and detailed image prompt in English for the following text:\n\n{text_eng}. ONLY include the prompt.")
-        #print(f"Image prompt: {img_prompt}")
+        img_prompt = await generate_free_text(f"Generate a short and detailed image prompt in English for the following text:\n\n{text_eng}. ONLY include the prompt.")
+        print(f"Image prompt: {img_prompt}")
         print("Generating image...")
-        imgData, _ = generate_image("image of a cat", steps=1, width=512, height=512)
+        imgData, _ = generate_image(img_prompt, steps=1, width=512, height=512)
         
         print("Image generated successfully.")
         
