@@ -7,7 +7,6 @@ from pydantic import BaseModel
 
 from schemas import GenerateImageRequest, GenerateTextRequest, GenerateTextResponse
 from llm_service import generate_text
-from image_service import generate_image
 
 logger = logging.getLogger(__name__)
 
@@ -55,6 +54,11 @@ def generate_image_endpoint(request: GenerateImageRequest):
     # `def` instead of `async def` so FastAPI runs the heavy GPU work
     # in a thread pool without blocking the event loop.
     try:
+        # Imported here rather than at module level so a broken torch /
+        # diffusers install only breaks this endpoint, not the whole backend.
+        # It also keeps `fastapi dev` reloads fast.
+        from image_service import generate_image
+
         png, path = generate_image(
             request.prompt,
             request.steps,

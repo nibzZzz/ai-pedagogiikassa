@@ -1,4 +1,5 @@
 import os
+import threading
 from datetime import datetime
 from functools import lru_cache
 from io import BytesIO
@@ -30,6 +31,12 @@ DEVICE = (
     else "cpu"
 )
 DTYPE = torch.float16 if DEVICE != "cpu" else torch.float32
+
+# FastAPI runs the sync image endpoint in a thread pool, so requests can arrive
+# in parallel. Diffusers pipelines are not thread-safe, and lru_cache doesn't
+# stop two early requests from both loading the model. One lock around loading
+# and generation serialises everything; extra requests wait their turn.
+_pipeline_lock = threading.Lock()
 
 
 def use_cpu_offload() -> bool:
@@ -68,13 +75,14 @@ def get_pipeline() -> AutoPipelineForText2Image:
 
 
 def generate_image(prompt: str, steps: int, width: int, height: int) -> tuple[bytes, Path]:
-    image = get_pipeline()(
-        prompt=prompt,
-        num_inference_steps=steps,
-        guidance_scale=0.0,  # SDXL-Turbo doesn't use guidance scale
-        width=width,
-        height=height,
-    ).images[0]
+    with _pipeline_lock:
+        image = get_pipeline()(
+            prompt=prompt,
+            num_inference_steps=steps,
+            guidance_scale=0.0,  # SDXL-Turbo doesn't use guidance scale
+            width=width,
+            height=height,
+        ).images[0]
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     path = OUTPUT_DIR / f"{datetime.now():%Y%m%d-%H%M%S}-{uuid4().hex[:8]}.png"
