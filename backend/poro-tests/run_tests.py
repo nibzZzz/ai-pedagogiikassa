@@ -19,15 +19,15 @@ from pathlib import Path
 import requests
 
 # ================= EXPERIMENT CONFIGURATION: edit for each round =================
-EXPERIMENT = "e13_v5_gpt6_astra"          # results go to results/<EXPERIMENT>/
+EXPERIMENT = "e14_prompt_v6"          # results go to results/<EXPERIMENT>/
 # OpenRouter drops unsupported settings: Claude 5.x ignores temperature, repeat penalty and seed;
 # GPT-6.x ignores temperature and repeat penalty but uses the seed
-MODEL = "openai/gpt-6-astra"   # Ollama: "poro2" (Q4_K_M), "poro2_Q8" (Q8_0), "gemma4:12b"; OpenRouter ids contain "/"
-PROMPT_VERSIONS = ["v5"]                  # folders under prompts/
+MODEL = "poro2"   # Ollama: "poro2" (Q4_K_M), "poro2_Q8" (Q8_0), "gemma4:12b"; OpenRouter ids contain "/"
+PROMPT_VERSIONS = ["v6"]                  # folders under prompts/
 LEVELS = ["A1", "A2", "B1", "B2"]                     # files under prompts/<version>/levels/, else prompts/levels/
 TEMPERATURES = [0.2]
 REPEAT_PENALTIES = [1.1]                  # e3: 1.0 vs 1.1 made no visible difference
-SEEDS = [1]                               # e11-: one sample per condition for the extra API models
+SEEDS = [1, 2]                            # e11-e13 used [1] for the extra API models
 FIXED_OPTIONS = {"num_ctx": 8192, "num_predict": 1500}
 OPENROUTER_PROVIDER = {"ignore": ["google-ai-studio"]}   # e10: Google's Gemma endpoint kept failing (429/500/504)
 # Sonnet 5.5 can't disable reasoning, so keep it minimal and out of the output. Gemma: {"enabled": False}
