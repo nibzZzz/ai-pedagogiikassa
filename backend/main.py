@@ -6,7 +6,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel
 
 from schemas import GenerateImageRequest, GenerateEvaluationRequest, GenerateEvaluationResponse, GenerateTextRequest, GenerateTextResponse
-from llm_service import evaluate_text_level, generate_text
+from services.llm_service import evaluate_text_level, generate_text
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +32,7 @@ def read_root() -> RootResponse:
 @app.get("/items/{item_id}")
 def read_item(item_id: int, q: str | None = None):
     return {"item_id": item_id, "q": q}
+
 
 @app.post("/generate", response_model=GenerateTextResponse)
 async def generate_endpoint(request: GenerateTextRequest):
@@ -78,8 +79,7 @@ def generate_image_endpoint(request: GenerateImageRequest):
             detail="Failed to generate image."
         ) from exc
 
-        
-        
+
 # Route for evaluating the CEFR level of a given Finnish text
 @app.post("/evaluate", response_model=GenerateEvaluationResponse)
 async def evaluate_endpoint(request: GenerateEvaluationRequest):
