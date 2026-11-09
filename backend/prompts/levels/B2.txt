@@ -4,5 +4,5 @@ Taitotaso B2:
 - Muuta raskaat substantiivirakenteet (esim. "toteuttamisen edellytysten parantaminen") verbirakenteiksi.
 - Säilytä erikoistermit sellaisinaan.
 - Korvaa idiomit ja kulttuuriviittaukset suoralla ilmauksella.
-- Yleiset lauseenvastikkeet ovat sallittuja.
+- Tavalliset lauseenvastikkeet ovat sallittuja, mutta muuta monimutkaiset lauseenvastike- ja partisiippirakenteet selkeämmiksi sivulauseiksi.
 - Säilytä alkuperäinen kappalejako.
