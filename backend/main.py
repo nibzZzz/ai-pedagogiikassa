@@ -5,8 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel
 
-from schemas import GenerateImageRequest, GenerateTextRequest, GenerateTextResponse
-from llm_service import generate_text
+from schemas import GenerateImageRequest, GenerateEvaluationRequest, GenerateEvaluationResponse, GenerateTextRequest, GenerateTextResponse
+from llm_service import evaluate_text_level, generate_text
 
 logger = logging.getLogger(__name__)
 
@@ -76,4 +76,21 @@ def generate_image_endpoint(request: GenerateImageRequest):
         raise HTTPException(
             status_code=500,
             detail="Failed to generate image."
+        ) from exc
+
+        
+        
+# Route for evaluating the CEFR level of a given Finnish text
+@app.post("/evaluate", response_model=GenerateEvaluationResponse)
+async def evaluate_endpoint(request: GenerateEvaluationRequest):
+    try:
+        # Here you would implement the logic to evaluate the text and determine its CEFR level.
+        # For demonstration purposes, let's assume we have a function `evaluate_text_level`.
+        evaluated_level = await evaluate_text_level(request.text)
+        return GenerateEvaluationResponse(evaluated_text=evaluated_level)
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to evaluate text level."
         ) from exc

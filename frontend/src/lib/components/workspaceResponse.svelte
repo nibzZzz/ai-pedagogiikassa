@@ -2,7 +2,12 @@
 <script lang="ts">
 	import type { components } from '../api/schema';
 
-	let { response }: { response: components['schemas']['GenerateTextResponse']['modified_text'] | null } = $props();
+	let { response, textLevel }: 
+		{ 
+			response: components['schemas']['GenerateTextResponse']['modified_text'] | null, 
+			textLevel: string | null
+		} 
+		= $props();
 </script>
 
 <!-- Pohja, itse vastaus -->
@@ -11,7 +16,7 @@
     aria-labelledby="output-heading"
 >
     <div class="panel-heading">
-        <h2 id="output-heading">Eriytetty materiaali (A1)</h2>
+        <h2 id="output-heading">Eriytetty materiaali { textLevel !== null ? `(${textLevel})` : ""}</h2>
     </div>
 
     <div class="output-content">
