@@ -1,3 +1,6 @@
 # Python
 __pycache__/
 *.pyc
+# Local image model and generated images
+backend/models/
+backend/generated_images/
