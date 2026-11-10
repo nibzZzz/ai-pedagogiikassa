@@ -1,0 +1,7 @@
+{LEVEL_SPEC}
+
+<teksti>
+{TEXT}
+</teksti>
+
+Kirjoita yllä oleva teksti uudelleen taitotasolle {LEVEL}. Vastaa pelkällä uudelleen kirjoitetulla tekstillä. Älä kirjoita johdantoa (esim. "Tässä on uudelleen kirjoitettu teksti"), äläkä lisää tekstin perään osioita kuten "Huomautuksia", "Muutokset", "Tärkeimmät tiedot", "Tärkeimmät sanat" tai "Yksinkertaiset lauseet".

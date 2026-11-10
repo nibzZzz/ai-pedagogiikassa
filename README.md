@@ -92,10 +92,11 @@ Generoitu `frontend/src/lib/api/schema.d.ts` on jätetty pois Gitistä, joten aj
 
 ## 4. Asenna kielimalli
 
-Huom! Kielimallin koko on n. 8 GB. Varmista, että vapaata levytilaa on riittävästi.
+Huom! Kielimallin koko on n. 5 GB. Varmista, että vapaata levytilaa on riittävästi.
 
 ```powershell
-ollama pull gemma4:12b
+ollama pull hf.co/mradermacher/Llama-Poro-2-8B-Instruct-GGUF:Q4_K_M
+ollama cp hf.co/mradermacher/Llama-Poro-2-8B-Instruct-GGUF:Q4_K_M poro2  
 ```
 
 Voit tarkistaa, että Ollama on käynnissä osoitteesta `http://localhost:11434/`
@@ -127,4 +128,4 @@ ai-pedagogiikassa/
 - Python 3.13
 - uv
 - npm
-- Ollama + Gemma 4
+- Ollama + Llama-Poro 2

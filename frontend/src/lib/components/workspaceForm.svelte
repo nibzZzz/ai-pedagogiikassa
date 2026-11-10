@@ -50,43 +50,93 @@
 		<div class="level-grid">
 			<label class="level-option">
 				<input
-					type="radio"
+					type="checkbox"
 					name="level"
 					value="A1"
 					checked
 					bind:group={selectedLevel}
 				/>
-				<span>A1</span>
+				<span class="level-text">A1</span>
+				<div class="hide">
+					<p class="hide_title">A1 - Alkeiskielitaito</p>
+					<p>Ymmärtää hyvin yksinkertaisia sanoja ja ilmauksia.</p>
+					<p>Kykenee suppeaan viestintään kaikkein tutuimmissa tilanteissa.</p>
+				</div>
 			</label>
 
 			<label class="level-option">
 				<input
-					type="radio"
+					type="checkbox"
 					name="level"
 					value="A2"
 					bind:group={selectedLevel}
 				/>
-				<span>A2</span>
+				<span class="level-text">A2</span>
+				<div class="hide">
+					<p class="hide_title">A2 - Peruskielitaito</p>
+					<p>Osaa käyttää tavallisimpia ilmauksia.</p>
+					<p>Kykenee välittömään sosiaaliseen kanssakäymiseen.</p>
+				</div>
 			</label>
 
 			<label class="level-option">
 				<input
-					type="radio"
+					type="checkbox"
 					name="level"
 					value="B1"
 					bind:group={selectedLevel}
 				/>
-				<span>B1</span>
+				<span class="level-text">B1</span>
+				<div class="hide">
+					<p class="hide_title">B1 - Sujuva peruskielitaito</p>
+					<p>Pystyy käyttämään kieltä selviytyäkseen arkielämässä.</p>
+					<p>Ymmärtää pääasiat selkeästä puheesta ja tekstistä.</p>
+				</div>
 			</label>
 
 			<label class="level-option">
 				<input
-					type="radio"
+					type="checkbox"
 					name="level"
 					value="B2"
 					bind:group={selectedLevel}
 				/>
-				<span>B2</span>
+				<span class="level-text">B2</span>
+                <div class="hide">
+					<p class="hide_title">B2 - Itsenäinen kielitaito</p>
+					<p>Selviytyy monipuolisista vuorovaikutustilanteista.</p>
+					<p>Osaa käyttää kieltä melko sujuvasti.</p>
+				</div>
+			</label>
+			
+			<label class="level-option">
+				<input
+					type="checkbox"
+					name="level"
+					value="C1"
+					bind:group={selectedLevel}
+				/>
+				<span class="level-text">C1</span>
+				<div class="hide">
+					<p class="hide_title">C1 - Taitavan kielenkäyttäjän kielitaito</p>
+					<p>Selviytyy monissa vaativissa kielenkäyttötilanteissa.</p>
+					<p>Ymmärtää tekstejä yksityiskohtaisesti ja osaa käyttää kieltä sujuvasti.</p>
+				</div>
+			</label>
+			
+			<label class="level-option">
+				<input
+					type="checkbox"
+					name="level"
+					value="C2"
+					bind:group={selectedLevel}
+				/>
+				<span class="level-text">C2</span>
+				<div class="hide">
+					<p class="hide_title">C2 - Äidinkieltä vastaava kielitaito</p>
+					<p>Hallitsee kielen erittäin monipuolisesti.</p>
+					<p>Pystyy ilmaisemaan itseään tarkasti, luontevasti ja vaivattomasti.</p>
+				</div>
 			</label>
 		</div>
 	</fieldset>
@@ -125,7 +175,7 @@
 	</button>
 </form>
 
-<!-- Tyliiblokki -->
+<!-- Tyyliblokki -->
 <style>
 	.material-form {
 		display: flex;
@@ -150,7 +200,7 @@
 
 	.level-grid {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(6, minmax(0, 1fr));
 		gap: 12px;
 	}
 
@@ -195,6 +245,31 @@
 		outline-offset: 3px;
 	}
 
+	.hide {
+  		display: none;
+  		position: absolute;
+  		bottom: 100%;
+  		left: 50%;
+  		transform: translateY(-5px);
+  		background: white;
+  		color: #374151;
+  		border: 1px solid #374151;
+  		padding: 6px 10px;
+  		z-index: 10;
+  		white-space: nowrap;
+		border-radius: 12px;
+	}
+
+	.hide_title {
+		color: black;
+		font-weight: 600;
+	}
+
+	.level-text:hover + .hide {
+  		display: block;
+  		font-size: small;
+	}
+
 	.text-field {
 		display: flex;
 		flex-direction: column;
@@ -225,6 +300,11 @@
 		color: #9ca3af;
 		opacity: 1;
 	}
+
+	textarea:focus {
+    border-color: var(--green);
+    box-shadow: none;
+    }
 
 	.adapt-button {
 		width: 100%;
