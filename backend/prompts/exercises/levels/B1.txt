@@ -1,0 +1,5 @@
+- Luo väitteitä keskeisen tiedon löytämiseen tekstistä ja perussanaston harjoitteluun, tekstin tietojen yhdistämiseen ja yksinkertaisten päätelmien ja tulkintojen tekemiseen.
+- Väite voi yhdistää tiedon kahdesta lauseesta. Kopioi silloin molemmat lauseet kenttään "source_sentence".
+- Väite voi koskea syitä ja seurauksia: miksi jotain tapahtui tai mikä vaikutti johonkin.
+- Päätelmän pitää olla tekstin perusteella yksiselitteisesti oikein tai väärin.
+- Väärässä väitteessä voit vaihtaa myös syyn tai seurauksen.

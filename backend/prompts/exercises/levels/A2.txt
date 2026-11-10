@@ -1,0 +1,6 @@
+- Luo yksinkertaisia väitteitä keskeisen tiedon löytämiseen tekstistä ja perussanaston harjoitteluun.
+- Harjoita tehtävissä tekstin keskeisimpiä sisältöjä.
+- Vastauksen tulee löytyä suoraan tekstistä.
+- Kysy vain yhtä asiaa kerrallaan: yhdessä väitteessä on yksi tieto.
+- Väite voi koskea myös yksinkertaista syy-seuraussuhdetta (esim. "Koira etsi paikkaa nukkua, koska sitä väsytti.").
+- Väärässä väitteessä vaihda tieto, joka vastaa kysymykseen kuka, mitä, mihin, miten, miksi tai mitä tapahtui.
