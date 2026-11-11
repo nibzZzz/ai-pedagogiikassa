@@ -20,7 +20,7 @@
 			</div>
 			<div class="ohje_rivi">
 				<span class="number">3.</span>
-				<span class="text">Paina "Luo eriytetty materiaali" nappia.</span>
+				<span class="text">Luodaksesi eriytetyn materiaalin paina "Luo eriytetty materiaali" nappia.</span>
 			</div>
 			<div class="ohje_rivi">
 				<span class="number">4.</span>
