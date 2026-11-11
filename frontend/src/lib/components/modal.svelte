@@ -22,6 +22,10 @@
 				<span class="number">4.</span>
 				<span class="text">Tekoälyn luoma eriytetty materiaali näkyy näytössä oikealla puolella olevassa tekstikentässä.</span>
 			</div>
+			<div class="ohje_rivi">
+				<span class="number">5.</span>
+				<span class="text">Voit tulostaa tekoälyn luoman materiaalin tulostus painikkeesta. </span>
+			</div>
 		</div>
         <button type="button" onclick={closeInstructions}>Sulje ohjeet</button>
     </div>
