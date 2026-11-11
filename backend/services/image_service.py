@@ -75,6 +75,7 @@ def get_pipeline() -> AutoPipelineForText2Image:
 
 
 def generate_image(prompt: str, steps: int, width: int, height: int) -> tuple[bytes, Path]:
+    print(f"Device: {DEVICE}")
     with _pipeline_lock:
         image = get_pipeline()(
             prompt=prompt,

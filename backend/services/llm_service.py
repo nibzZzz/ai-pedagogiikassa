@@ -111,6 +111,12 @@ async def generate_text(text: str, target_level: str) -> str:
         {"num_ctx": NUM_CTX, "temperature": TEMPERATURE, "repeat_penalty": REPEAT_PENALTY},
     )
 
+async def generate_free_text(prompt: str) -> str:
+    return await call_llm(
+        prompt,
+        None,
+        {"num_ctx": NUM_CTX, "temperature": TEMPERATURE, "repeat_penalty": REPEAT_PENALTY},
+    )
 
 # Function to evaluate the CEFR level of a given Finnish text
 async def evaluate_text_level(text: str) -> str:
