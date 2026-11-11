@@ -8,8 +8,10 @@ from pydantic import BaseModel
 
 from starlette.concurrency import run_in_threadpool
 
+from util.conf import USE_EXAMPLE_IMAGE
+
 from schemas import GenerateEvaluationRequest, GenerateEvaluationResponse, GenerateImageRequest, GenerateTextPackageRequest, GenerateTextPackageResponse, GenerateTextRequest, GenerateTextResponse
-from services.image_service import generate_image
+from services.image_service import OUTPUT_DIR, generate_image
 from services.llm_service import evaluate_text_level, generate_text, generate_free_text
 
 logger = logging.getLogger(__name__)
@@ -84,6 +86,17 @@ async def generate_image_endpoint(request: GenerateImageRequest):
         # Imported here rather than at module level so a broken torch /
         # diffusers install only breaks this endpoint, not the whole backend.
         # It also keeps `fastapi dev` reloads fast.
+
+        # If we are using a premade example image, return it instead of generating a new one.
+        if USE_EXAMPLE_IMAGE:
+            path = OUTPUT_DIR / "koira_aavikolla.png"
+            png = path.read_bytes()
+
+            return Response(
+                content=png,
+                media_type="image/png",
+                headers={"X-Image-Filename": path.name},
+            )
 
         # Image generation
         print("Generating image prompt...")
