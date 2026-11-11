@@ -9,15 +9,15 @@
 		disabled = false,
 	}: {
 		onSubmit: (
-			request: components["schemas"]["GenerateTextRequest"],
+			request: components["schemas"]["GenerateTextPackageRequest"],
 		) => void;
 		disabled?: boolean;
 	} = $props();
 
 	let enteredText = $state("");
 	let selectedLevel =
-		$state<components["schemas"]["GenerateTextRequest"]["target_level"]>(
-			"A1",
+		$state<components["schemas"]["GenerateTextRequest"]["target_level"][]>(
+			["A1"],
 		);
 	let evaluationResult = $state<CEFRLevel | null>(null);
 	let loadingEvaluation = $state(false);
@@ -27,7 +27,7 @@
 
 		if (disabled || !enteredText.trim()) return;
 
-		onSubmit({ text: enteredText, target_level: selectedLevel });
+		onSubmit({ text: enteredText, target_levels: selectedLevel });
 	}
 
 	// Function evaluates CEFR level of the entered text via an external API call

@@ -6,10 +6,9 @@
 	/**
 	 * TODO: muokkaukset
 	 */
-	let { response, textLevel }: 
+	let { data }: 
 		{ 
-			response: components['schemas']['GenerateTextResponse']['modified_text'] | null, 
-			textLevel: string | null
+			data: components['schemas']['GenerateTextPackageResponse'] | null
 		} 
 		= $props();
 	
@@ -44,25 +43,19 @@
     aria-labelledby="output-heading"
 >
     <div class="panel-heading">
-        <h2 id="output-heading">Eriytetty materiaali { textLevel !== null ? `(${textLevel})` : ""}</h2>
+        <h2 id="output-heading">Eriytetty materiaali</h2>
     </div>
 
     <div class="output-content">
-		{#if !response}
-			<p>{response ?? "Eriytetty materiaali näkyy tässä."}</p>
-		{:else} <!-- Tämä näkyviin vasta kun palautetana vastaus -->
-			<!-- AI:n generoima kuva. NOTE: VOI POISTAA JOS EI TULE KUVAA -->
-			<div class="image-card">
-				<img
-					src="https://placehold.co/900x300"
-					alt="Aiheeseen liittyvä kuva"
-				> <!-- TEMP KUVA, lisää propseihin oikea kuva jos otetaan vastaan -->
-			</div>
-			<ResponseBlock readingLvl={textLevel} modifiedText={response} questions={tempQuestions} />
-			{#each tempMaterials as material} <!-- TÄMÄ KÄYTTÄÄ TESTIDATAA. Näyttä vain että pystyy luomaan useamman nätisti -->
-				<ResponseBlock readingLvl={material.readingLvl} modifiedText={material.returnedText} questions={material.temp2Questions} />
-            {/each}
-		{/if}
+		<div class="image-card">
+			<img
+				src="https://placehold.co/900x300"
+				alt="Aiheeseen liittyvä kuva"
+			> <!-- TEMP KUVA, lisää propseihin oikea kuva jos otetaan vastaan -->
+		</div>
+		{#each Object.entries(data?.modified_texts || {}) as [level, text]} <!-- TÄMÄ KÄYTTÄÄ TESTIDATAA. Näyttä vain että pystyy luomaan useamman nätisti -->
+			<ResponseBlock readingLvl={level} modifiedText={text} questions={[]} />
+		{/each}
     </div>
 </section>
 

@@ -53,7 +53,7 @@ async def generate_endpoint(request: GenerateTextRequest):
             detail="Failed to generate text using LLM."
         ) from exc
         
-@app.post("/generate_complete_package", response_model=GenerateTextPackageResponse)
+@app.post("/generate-complete-package", response_model=GenerateTextPackageResponse)
 async def generate_complete_package_endpoint(request: GenerateTextPackageRequest):
     try:
         # Read original text and target levels from the request

@@ -11,14 +11,12 @@
 	 */
 	let {
 		onSubmit,
-		response,
-		disabled = false,
-		textLevel
+		data = null,
+		disabled = false
 	}: {
-		onSubmit: (request: components['schemas']['GenerateTextRequest']) => void;
-		response: components['schemas']['GenerateTextResponse']['modified_text'] | null;
+		onSubmit: (request: components['schemas']['GenerateTextPackageRequest']) => void;
+		data: components['schemas']['GenerateTextPackageResponse'] | null;
 		disabled?: boolean;
-		textLevel: string | null;
 	} = $props();
 </script>
 
@@ -34,7 +32,7 @@
 			</div>
 			<CompleteForm onSubmit={onSubmit} disabled={disabled} />
 		</section>
-		<CompleteResponse response={response} textLevel={textLevel} />
+		<CompleteResponse data={data} />
 	</div>
 </main>
 
