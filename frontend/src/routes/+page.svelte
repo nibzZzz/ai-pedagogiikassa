@@ -37,7 +37,6 @@
 	let generatedData = $state<components['schemas']['GenerateTextPackageResponse'] | null>(null);
 
 	async function handleSubmit(request: components['schemas']['GenerateTextPackageRequest']) {
-		console.log("submitting");
 		generating = true;
 		generatedData = null;
 
@@ -68,7 +67,7 @@
 <WorkspaceComplete 
 	onSubmit={handleSubmit} 
 	data={generatedData}
-	disabled={generating}
+	loading={generating}
 />
 
 {#if showInstructions}

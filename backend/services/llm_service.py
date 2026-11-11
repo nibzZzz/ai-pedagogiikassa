@@ -15,7 +15,7 @@ LOCAL_MODELS = [
 ]
 
 OLLAMA_URL = "http://127.0.0.1:11434"
-LOCAL_MODEL = LOCAL_MODELS[0]  # Change this to the model you want to use
+LOCAL_MODEL = LOCAL_MODELS[1]  # Change this to the model you want to use
 NUM_CTX = 8192
 TEMPERATURE = 0.2
 REPEAT_PENALTY = 1.1

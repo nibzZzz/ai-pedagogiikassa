@@ -1,62 +1,51 @@
 <!-- Koodiblokki -->
 <script lang="ts">
-	import type { components } from '../api/schema';
-	import ResponseBlock from './individualResponseBlock.svelte';
+	import type { components } from "../api/schema";
+	import ResponseBlock from "./individualResponseBlock.svelte";
 
 	/**
 	 * TODO: muokkaukset
 	 */
-	let { data }: 
-		{ 
-			data: components['schemas']['GenerateTextPackageResponse'] | null
-		} 
-		= $props();
-	
-	/**
-	 * Vain testaamiseen käytettävät muuttujat. Demoaa miten näyttää jos useampi teksti palautetaan, tai ylipäätään miltä palautettu teksti näyttäisi
-	 */
-	let tempQuestions = [ "Kuka", "Missä", "Mitä" ];
-	let tempMaterials = [
-    {
-		readingLvl: "A1",
-		returnedText: "Eka teksti",
-		temp2Questions: [
-			"Kuka",
-			"Mitä"
-		]
-    },
-    {
-		readingLvl: "A2",
-		returnedText: "Toka teksti",
-		temp2Questions: [
-			"Kuka",
-			"Mitä",
-			"Missä"
-		]
-    }
-	];
+	let {
+		data,
+		loading,
+	}: {
+		data: components["schemas"]["GenerateTextPackageResponse"] | null;
+		loading?: boolean;
+	} = $props();
 </script>
 
 <!-- Pohja, itse vastaus -->
-<section
-    class="workspace-panel output-panel"
-    aria-labelledby="output-heading"
->
-    <div class="panel-heading">
-        <h2 id="output-heading">Eriytetty materiaali</h2>
-    </div>
+<section class="workspace-panel output-panel" aria-labelledby="output-heading">
+	<div class="panel-heading">
+		<h2 id="output-heading">Eriytetty materiaali</h2>
+	</div>
 
-    <div class="output-content">
+	<div class="output-content">
 		<div class="image-card">
 			<img
 				src="https://placehold.co/900x300"
 				alt="Aiheeseen liittyvä kuva"
-			> <!-- TEMP KUVA, lisää propseihin oikea kuva jos otetaan vastaan -->
+			/>
+			<!-- TEMP KUVA, lisää propseihin oikea kuva jos otetaan vastaan -->
 		</div>
-		{#each Object.entries(data?.modified_texts || {}) as [level, text]} <!-- TÄMÄ KÄYTTÄÄ TESTIDATAA. Näyttä vain että pystyy luomaan useamman nätisti -->
-			<ResponseBlock readingLvl={level} modifiedText={text} questions={[]} />
-		{/each}
-    </div>
+		{#if !data}
+			<p class={`!mt-8 text-gray-600 ${loading ? "animate-pulse" : ""}`}>
+				{loading
+					? "Odota..."
+					: "Ei vielä eriytettyä materiaalia. Lähetä teksti ja odota vastausta."}
+			</p>
+		{:else}
+			{#each Object.entries(data?.modified_texts || {}) as [level, text]}
+				<!-- TÄMÄ KÄYTTÄÄ TESTIDATAA. Näyttä vain että pystyy luomaan useamman nätisti -->
+				<ResponseBlock
+					readingLvl={level}
+					modifiedText={text}
+					questions={[]}
+				/>
+			{/each}
+		{/if}
+	</div>
 </section>
 
 <!-- Tyliiblokki -->
@@ -67,26 +56,26 @@
 		border: 1px solid var(--border);
 		border-radius: 16px;
 	}
-	
+
 	.output-panel {
 		min-height: 660px;
 		background: var(--surface);
 	}
-	
+
 	.panel-heading {
 		display: flex;
 		align-items: center;
 		gap: 12px;
 		margin-bottom: 24px;
 	}
-	
+
 	.panel-heading h2 {
 		margin: 0;
 		font-size: 20px;
 		font-weight: 600;
 		line-height: 1.4;
 	}
-	
+
 	.output-content {
 		min-height: 480px;
 		padding: 24px;
@@ -101,7 +90,7 @@
 		font-size: 16px;
 		line-height: 26px;
 	}
-	
+
 	.image-card {
 		margin-bottom: 24px;
 		overflow: hidden;
@@ -116,7 +105,7 @@
 		height: 280px;
 		object-fit: cover;
 	}
-	
+
 	@media (max-width: 1100px) {
 		.workspace-panel {
 			padding: 24px;
@@ -126,12 +115,12 @@
 			font-size: 18px;
 		}
 	}
-	
+
 	@media (max-width: 760px) {
 		.output-panel {
 			min-height: auto;
 		}
-		
+
 		.output-content {
 			min-height: 300px;
 		}
