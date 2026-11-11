@@ -37,11 +37,10 @@
 			</p>
 		{:else}
 			{#each Object.entries(data?.modified_texts || {}) as [level, text]}
-				<!-- TÄMÄ KÄYTTÄÄ TESTIDATAA. Näyttä vain että pystyy luomaan useamman nätisti -->
 				<ResponseBlock
 					readingLvl={level}
 					modifiedText={text}
-					questions={[]}
+					questions={[]} // LISÄÄ TASOKOHTAISET KYSYMYKSET TÄHÄN, KUN OVAT SAATAVILLA FRONTISSA!
 				/>
 			{/each}
 		{/if}
