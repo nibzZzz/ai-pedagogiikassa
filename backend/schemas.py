@@ -24,7 +24,6 @@ class GenerateTextPackageRequest(BaseModel):
 # Lisää tänne kuvat, kysymykset yms.
 class GenerateTextPackageResponse(BaseModel):
     modified_texts: dict[CEFRLevel, str]
-    image_data: bytes | None = None  # Optional image data, can be None if not generated
     
 class GenerateImageRequest(BaseModel):
     prompt: str = Field(min_length=1)

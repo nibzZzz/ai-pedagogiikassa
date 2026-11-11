@@ -112,24 +112,11 @@ async def generate_text(text: str, target_level: str) -> str:
     )
 
 async def generate_free_text(prompt: str) -> str:
-    async with httpx.AsyncClient(
-        timeout=300,
-        trust_env=False,
-    ) as client:
-        response = await client.post(
-            f"{OLLAMA_URL}/api/generate",
-            json={
-                "model": MODEL,
-                "prompt": prompt,
-                "stream": False,
-                "think": False,
-            },
-        )
-
-        print("Status:", response.status_code)
-        print("Response:", response.text)
-
-    return response.json()["response"]
+    return await call_llm(
+        prompt,
+        None,
+        {"num_ctx": NUM_CTX, "temperature": TEMPERATURE, "repeat_penalty": REPEAT_PENALTY},
+    )
 
 # Function to evaluate the CEFR level of a given Finnish text
 async def evaluate_text_level(text: str) -> str:
