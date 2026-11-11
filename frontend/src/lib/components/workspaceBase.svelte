@@ -41,14 +41,14 @@
 <!-- Tyliiblokki -->
 <style>
 	.main-content {
-		padding: 40px 64px 64px;
+		padding: 24px 32px 16px 24px;
 	}
 	
 	.workspace {
 		display: grid;
-		grid-template-columns: minmax(0, 7fr) minmax(0, 9fr);
+		grid-template-columns: minmax(0, 5.5fr) minmax(0, 9fr);
 		align-items: start;
-		gap: 32px;
+		gap: 24px;
 	}
 
 	.workspace-panel {

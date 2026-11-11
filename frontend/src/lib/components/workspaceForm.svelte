@@ -25,7 +25,7 @@
 	function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 
-		if (disabled || !enteredText.trim()) return;
+		if (disabled || !enteredText.trim() || selectedLevel.length === 0) return;
 
 		onSubmit({ text: enteredText, target_level: selectedLevel });
 	}
@@ -108,36 +108,6 @@
 					<p>Osaa käyttää kieltä melko sujuvasti.</p>
 				</div>
 			</label>
-			
-			<label class="level-option">
-				<input
-					type="checkbox"
-					name="level"
-					value="C1"
-					bind:group={selectedLevel}
-				/>
-				<span class="level-text">C1</span>
-				<div class="hide">
-					<p class="hide_title">C1 - Taitavan kielenkäyttäjän kielitaito</p>
-					<p>Selviytyy monissa vaativissa kielenkäyttötilanteissa.</p>
-					<p>Ymmärtää tekstejä yksityiskohtaisesti ja osaa käyttää kieltä sujuvasti.</p>
-				</div>
-			</label>
-			
-			<label class="level-option">
-				<input
-					type="checkbox"
-					name="level"
-					value="C2"
-					bind:group={selectedLevel}
-				/>
-				<span class="level-text">C2</span>
-				<div class="hide">
-					<p class="hide_title">C2 - Äidinkieltä vastaava kielitaito</p>
-					<p>Hallitsee kielen erittäin monipuolisesti.</p>
-					<p>Pystyy ilmaisemaan itseään tarkasti, luontevasti ja vaivattomasti.</p>
-				</div>
-			</label>
 		</div>
 	</fieldset>
 
@@ -159,6 +129,9 @@
 			placeholder="Liitä oppimateriaali tähän."
 			oninput={() => (evaluationResult = null)}></textarea>
 	</div>
+	{#if selectedLevel.length === 0}
+    <p class="level-instruction">Valitse vähintään yksi kielitaso ennen materiaalin eriyttämistä.</p>
+    {/if}
 
 	<button type="submit" class="adapt-button" {disabled}>
 		Luo eriytetty materiaali
@@ -180,8 +153,14 @@
 	.material-form {
 		display: flex;
 		flex-direction: column;
-		gap: 24px;
+		gap: 15px;
 	}
+
+	.level-instruction {
+    	margin: 0;
+    	color: #6b7280;
+    	font-size: 13px;
+    }
 
 	.level-fieldset {
 		min-width: 0;
@@ -200,7 +179,7 @@
 
 	.level-grid {
 		display: grid;
-		grid-template-columns: repeat(6, minmax(0, 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 12px;
 	}
 
@@ -285,7 +264,7 @@
 	textarea {
 		display: block;
 		width: 100%;
-		min-height: 240px;
+		min-height: 200px;
 		padding: 16px;
 		border: 1px solid var(--border);
 		border-radius: 12px;
@@ -302,8 +281,8 @@
 	}
 
 	textarea:focus {
-    border-color: var(--green);
-    box-shadow: none;
+    	border-color: var(--green);
+    	box-shadow: none;
     }
 
 	.adapt-button {
