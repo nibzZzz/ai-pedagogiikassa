@@ -15,10 +15,9 @@
 	} = $props();
 
 	let enteredText = $state("");
-	let selectedLevel =
-		$state<components["schemas"]["GenerateTextRequest"]["target_level"][]>(
-			["A1"],
-		);
+	let selectedLevel = $state<
+		components["schemas"]["GenerateTextRequest"]["target_level"][]
+	>(["A1"]);
 	let evaluationResult = $state<CEFRLevel | null>(null);
 	let loadingEvaluation = $state(false);
 
@@ -33,7 +32,9 @@
 	// Function evaluates CEFR level of the entered text via an external API call
 	async function evaluateLevel(text: string) {
 		loadingEvaluation = true;
-		const { data, response } = await api.POST("/evaluate", { body: { text } });
+		const { data, response } = await api.POST("/evaluate", {
+			body: { text },
+		});
 		const respText = data?.evaluated_text ?? "Arviointi epäonnistui.";
 
 		evaluationResult =
@@ -60,7 +61,10 @@
 				<div class="hide">
 					<p class="hide_title">A1 - Alkeiskielitaito</p>
 					<p>Ymmärtää hyvin yksinkertaisia sanoja ja ilmauksia.</p>
-					<p>Kykenee suppeaan viestintään kaikkein tutuimmissa tilanteissa.</p>
+					<p>
+						Kykenee suppeaan viestintään kaikkein tutuimmissa
+						tilanteissa.
+					</p>
 				</div>
 			</label>
 
@@ -102,13 +106,14 @@
 					bind:group={selectedLevel}
 				/>
 				<span class="level-text">B2</span>
-                <div class="hide">
+				<div class="hide">
 					<p class="hide_title">B2 - Itsenäinen kielitaito</p>
 					<p>Selviytyy monipuolisista vuorovaikutustilanteista.</p>
 					<p>Osaa käyttää kieltä melko sujuvasti.</p>
 				</div>
 			</label>
-			
+
+			<!--
 			<label class="level-option">
 				<input
 					type="checkbox"
@@ -138,6 +143,7 @@
 					<p>Pystyy ilmaisemaan itseään tarkasti, luontevasti ja vaivattomasti.</p>
 				</div>
 			</label>
+			-->
 		</div>
 	</fieldset>
 
@@ -246,17 +252,17 @@
 	}
 
 	.hide {
-  		display: none;
-  		position: absolute;
-  		bottom: 100%;
-  		left: 50%;
-  		transform: translateY(-5px);
-  		background: white;
-  		color: #374151;
-  		border: 1px solid #374151;
-  		padding: 6px 10px;
-  		z-index: 10;
-  		white-space: nowrap;
+		display: none;
+		position: absolute;
+		bottom: 100%;
+		left: 50%;
+		transform: translateY(-5px);
+		background: white;
+		color: #374151;
+		border: 1px solid #374151;
+		padding: 6px 10px;
+		z-index: 10;
+		white-space: nowrap;
 		border-radius: 12px;
 	}
 
@@ -266,8 +272,8 @@
 	}
 
 	.level-text:hover + .hide {
-  		display: block;
-  		font-size: small;
+		display: block;
+		font-size: small;
 	}
 
 	.text-field {
@@ -302,9 +308,9 @@
 	}
 
 	textarea:focus {
-    border-color: var(--green);
-    box-shadow: none;
-    }
+		border-color: var(--green);
+		box-shadow: none;
+	}
 
 	.adapt-button {
 		width: 100%;
