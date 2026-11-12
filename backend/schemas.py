@@ -11,6 +11,11 @@ class GenerateTextResponse(BaseModel):
     modified_text: str
 
 
+class NoticesResponse(BaseModel):
+    disclaimer: str | None
+    footer: str | None
+
+
 class GenerateEvaluationRequest(BaseModel):
     text: str = Field(min_length=1)
     

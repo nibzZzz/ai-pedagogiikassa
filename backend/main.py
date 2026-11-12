@@ -8,8 +8,9 @@ from pydantic import BaseModel
 
 from starlette.concurrency import run_in_threadpool
 
-from schemas import GenerateEvaluationRequest, GenerateEvaluationResponse, GenerateImageRequest, GenerateTextPackageRequest, GenerateTextPackageResponse, GenerateTextRequest, GenerateTextResponse
+from schemas import GenerateEvaluationRequest, GenerateEvaluationResponse, GenerateImageRequest, GenerateTextPackageRequest, GenerateTextPackageResponse, GenerateTextRequest, GenerateTextResponse, NoticesResponse
 from services.image_service import generate_image
+from services.llm_service import ui_notices
 from services.llm_service import evaluate_text_level, generate_text, generate_free_text
 
 logger = logging.getLogger(__name__)
@@ -125,3 +126,8 @@ async def evaluate_endpoint(request: GenerateEvaluationRequest):
             status_code=500,
             detail="Failed to evaluate text level."
         ) from exc
+
+
+@app.get("/notices", response_model=NoticesResponse)
+def notices_endpoint():
+    return NoticesResponse(**ui_notices())

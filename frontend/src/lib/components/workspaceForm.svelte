@@ -7,11 +7,13 @@
 	let {
 		onSubmit,
 		disabled = false,
+		disclaimer = null,
 	}: {
 		onSubmit: (
 			request: components["schemas"]["GenerateTextPackageRequest"],
 		) => void;
 		disabled?: boolean;
+		disclaimer?: string | null;
 	} = $props();
 
 	let enteredText = $state("");
@@ -166,6 +168,10 @@
 			oninput={() => (evaluationResult = null)}></textarea>
 	</div>
 
+	{#if disclaimer}
+		<p class="disclaimer" role="note">{disclaimer}</p>
+	{/if}
+
 	<button type="submit" class="adapt-button" {disabled}>
 		Luo eriytetty materiaali
 	</button>
@@ -310,6 +316,13 @@
 	textarea:focus {
 		border-color: var(--green);
 		box-shadow: none;
+	}
+
+	.disclaimer {
+		margin: 0;
+		color: #374151;
+		font-size: 14px;
+		line-height: 1.4;
 	}
 
 	.adapt-button {
