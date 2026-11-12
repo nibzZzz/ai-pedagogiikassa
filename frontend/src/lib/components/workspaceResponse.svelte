@@ -1,100 +1,50 @@
 <!-- Koodiblokki -->
 <script lang="ts">
-	import type { components } from '../api/schema';
-	import ResponseBlock from './individualResponseBlock.svelte';
+	import type { components } from "../api/schema";
+	import ResponseBlock from "./individualResponseBlock.svelte";
 
 	/**
 	 * TODO: muokkaukset
 	 */
-	let { response, textLevel }: 
-		{ 
-			response: components['schemas']['GenerateTextResponse']['modified_text'] | null, 
-			textLevel: string | null
-		} 
-		= $props();
-	
-	/**
-	 * Vain testaamiseen käytettävät muuttujat. Demoaa miten näyttää jos useampi teksti palautetaan, tai ylipäätään miltä palautettu teksti näyttäisi
-	 */
-	let tempQuestions = [ "Kuka", "Missä", "Mitä" ];
-	let tempMaterials = [
-    {
-		readingLvl: "A1",
-		returnedText: "Eka teksti",
-		temp2Questions: [
-			"Kuka",
-			"Mitä"
-		]
-    },
-    {
-		readingLvl: "A2",
-		returnedText: "Toka teksti",
-		temp2Questions: [
-			"Kuka",
-			"Mitä",
-			"Missä"
-		]
-    }
-	
-	];
-
-	
-	function printMaterial() {window.print();}
-
+	let {
+		data,
+		loading,
+	}: {
+		data: components["schemas"]["GenerateTextPackageResponse"] | null;
+		loading?: boolean;
+	} = $props();
 </script>
 
 <!-- Pohja, itse vastaus -->
-<section
-    class="workspace-panel output-panel"
-    aria-labelledby="output-heading"
->
-    <div class="panel-heading">
-        <h2 id="output-heading">Eriytetty materiaali { textLevel !== null ? `(${textLevel})` : ""}</h2>
-    
-	
-	<!-- Tulostuspainike -->
-        <button
-            class="print-button"
-            onclick={printMaterial}
-			aria-label="Tulosta materiaali"
-        >
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			width="20"
-			height="20"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="1.8"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-			aria-hidden="true"
-		>
-			<polyline points="6 9 6 2 18 2 18 9" />
-			<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-			<rect x="6" y="14" width="12" height="8" />
-		</svg>
-        <span class="print-tooltip">Tulosta</span>
-        </button>
+<section class="workspace-panel output-panel" aria-labelledby="output-heading">
+	<div class="panel-heading">
+		<h2 id="output-heading">Eriytetty materiaali</h2>
 	</div>
 
-    <div class="output-content">
-		{#if !response}
-			<p>{response ?? "Eriytetty materiaali näkyy tässä."}</p>
-		{:else} <!-- Tämä näkyviin vasta kun palautetana vastaus -->
-			<!-- AI:n generoima kuva. NOTE: VOI POISTAA JOS EI TULE KUVAA -->
-			<div class="image-card">
-				<img
-					src="https://placehold.co/900x300"
-					alt="Aiheeseen liittyvä kuva"
-				> <!-- TEMP KUVA, lisää propseihin oikea kuva jos otetaan vastaan -->
-			</div>
-			<ResponseBlock readingLvl={textLevel} modifiedText={response} questions={tempQuestions} />
-			{#each tempMaterials as material, i (i)} <!-- TÄMÄ KÄYTTÄÄ TESTIDATAA. Näyttä vain että pystyy luomaan useamman nätisti -->
-				<ResponseBlock readingLvl={material.readingLvl} modifiedText={material.returnedText} questions={material.temp2Questions} />
-            {/each}
+	<div class="output-content">
+		<div class="image-card">
+			<img
+				src="https://placehold.co/900x300"
+				alt="Aiheeseen liittyvä kuva"
+			/>
+			<!-- TEMP KUVA, lisää propseihin oikea kuva jos otetaan vastaan -->
+		</div>
+		{#if !data}
+			<p class={`!mt-8 text-gray-600 ${loading ? "animate-pulse" : ""}`}>
+				{loading
+					? "Odota..."
+					: "Ei vielä eriytettyä materiaalia. Lähetä teksti ja odota vastausta."}
+			</p>
+		{:else}
+			{#each Object.entries(data?.modified_texts || {}) as [level, text]}
+				<ResponseBlock
+					readingLvl={level}
+					modifiedText={text}
+					questions={[]} // LISÄÄ TASOKOHTAISET KYSYMYKSET TÄHÄN, KUN OVAT SAATAVILLA FRONTISSA!
+				/>
+			{/each}
 		{/if}
-    </div>
+	</div>
 </section>
 
 <!-- Tyyliblokki -->
@@ -105,19 +55,19 @@
 		border: 1px solid var(--border);
 		border-radius: 16px;
 	}
-	
+
 	.output-panel {
 		min-height: 660px;
 		background: var(--surface);
 	}
-	
+
 	.panel-heading {
 		display: flex;
 		align-items: center;
 		gap: 12px;
 		margin-bottom: 24px;
 	}
-	
+
 	.panel-heading h2 {
 		margin: 0;
 		font-size: 20px;
@@ -189,7 +139,7 @@
 		font-size: 16px;
 		line-height: 26px;
 	}
-	
+
 	.image-card {
 		margin-bottom: 24px;
 		overflow: hidden;
@@ -204,7 +154,7 @@
 		height: 280px;
 		object-fit: cover;
 	}
-	
+
 	@media (max-width: 1100px) {
 		.workspace-panel {
 			padding: 24px;
@@ -214,12 +164,12 @@
 			font-size: 18px;
 		}
 	}
-	
+
 	@media (max-width: 760px) {
 		.output-panel {
 			min-height: auto;
 		}
-		
+
 		.output-content {
 			min-height: 300px;
 		}

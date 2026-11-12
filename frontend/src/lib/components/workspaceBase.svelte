@@ -11,14 +11,12 @@
 	 */
 	let {
 		onSubmit,
-		response,
-		disabled = false,
-		textLevel
+		data = null,
+		loading = false
 	}: {
-		onSubmit: (request: components['schemas']['GenerateTextRequest']) => void;
-		response: components['schemas']['GenerateTextResponse']['modified_text'] | null;
-		disabled?: boolean;
-		textLevel: string | null;
+		onSubmit: (request: components['schemas']['GenerateTextPackageRequest']) => void;
+		data: components['schemas']['GenerateTextPackageResponse'] | null;
+		loading?: boolean;
 	} = $props();
 </script>
 
@@ -32,9 +30,9 @@
 			<div class="panel-heading">
 				<h2 id="input-heading">Alkuperäinen materiaali</h2>
 			</div>
-			<CompleteForm onSubmit={onSubmit} disabled={disabled} />
+			<CompleteForm onSubmit={onSubmit} disabled={loading} />
 		</section>
-		<CompleteResponse response={response} textLevel={textLevel} />
+		<CompleteResponse data={data} loading={loading} />
 	</div>
 </main>
 

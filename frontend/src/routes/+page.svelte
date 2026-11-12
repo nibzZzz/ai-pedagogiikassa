@@ -33,26 +33,23 @@
 	}
 	
 	/* Formiin liittyvät koodit */
-	let generatedResponse = $state<string | null>(null);
 	let generating = $state(false);
-	let textLevel = $state<string | null>(null);
+	let generatedData = $state<components['schemas']['GenerateTextPackageResponse'] | null>(null);
 
-	async function handleSubmit(request: components['schemas']['GenerateTextRequest']) {
+	async function handleSubmit(request: components['schemas']['GenerateTextPackageRequest']) {
 		generating = true;
-		generatedResponse = 'Luodaan eriytettyä materiaalia…';
-		textLevel = null;
+		generatedData = null;
 
 		try {
-			const { data, error: requestError } = await api.POST('/generate', { body: request });
+			const { data, error: requestError } = await api.POST('/generate-complete-package', { body: request });
 			if (requestError || !data) {
 				throw new Error('Backend palautti virheen.');
 			}
 
-			generatedResponse = data.modified_text;
-			textLevel = request.target_level;
+			generatedData = data;
 		} catch (cause) {
-			generatedResponse =
-				cause instanceof Error ? cause.message : 'Yhteys backendiin epäonnistui.';
+			generatedData = null;
+			console.error('Virhe backendin käsittelyssä:', cause);
 		} finally {
 			generating = false;
 		}
@@ -69,9 +66,8 @@
 <!-- Pääkoodi sivuun itse -->
 <WorkspaceComplete 
 	onSubmit={handleSubmit} 
-	response={generatedResponse}
-	disabled={generating}
-	textLevel={textLevel}
+	data={generatedData}
+	loading={generating}
 />
 
 {#if showInstructions}
