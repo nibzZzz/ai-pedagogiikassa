@@ -129,20 +129,17 @@
 			placeholder="Liitä oppimateriaali tähän."
 			oninput={() => (evaluationResult = null)}></textarea>
 	</div>
-	{#if selectedLevel.length === 0}
-    <p class="level-instruction">Valitse vähintään yksi kielitaso ennen materiaalin eriyttämistä.</p>
-    {/if}
-
-	<button type="submit" class="adapt-button" {disabled}>
+	<p class={`level-instruction ${selectedLevel.length === 0 ? "" : "invisible opacity-0"} transition-opacity duration-200`}>Valitse vähintään yksi kielitaso ennen materiaalin eriyttämistä.</p>
+	<button type="submit" class="adapt-button" disabled={disabled || !enteredText.trim() || selectedLevel.length === 0}>
 		Luo eriytetty materiaali
 	</button>
 	<button
-		class="bg-[#768894] text-white rounded-md py-3 hover:bg-[#5a6b7a] font-semibold disabled:cursor-wait disabled:opacity-70"
+		class="bg-[#768894] text-white rounded-md py-3 hover:bg-[#5a6b7a] font-semibold disabled:cursor-not-allowed disabled:opacity-70"
 		onclick={(e: MouseEvent) => {
 			e.preventDefault();
 			evaluateLevel(enteredText);
 		}}
-		disabled={loadingEvaluation}
+		disabled={loadingEvaluation || !enteredText.trim()}
 	>
 		Arvioi lähtömateriaalin kielitaso
 	</button>
@@ -306,8 +303,8 @@
 	}
 
 	.adapt-button:disabled {
-		cursor: wait;
-		opacity: 0.7;
+		cursor: not-allowed;
+		opacity: 0.5;
 	}
 
 	@media (max-width: 1100px) {
