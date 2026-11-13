@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import type { components } from '../lib/api/schema';
 	import Topbar from '../lib/components/topbar.svelte';
 	import Modal from '../lib/components/modal.svelte';
@@ -33,30 +34,32 @@
 	}
 	
 	/* Formiin liittyvät koodit */
-	let generatedResponse = $state<string | null>(null);
 	let generating = $state(false);
-	let textLevel = $state<string | null>(null);
+	let generatedData = $state<components['schemas']['GenerateTextPackageResponse'] | null>(null);
 
-	async function handleSubmit(request: components['schemas']['GenerateTextRequest']) {
+	async function handleSubmit(request: components['schemas']['GenerateTextPackageRequest']) {
 		generating = true;
-		generatedResponse = 'Luodaan eriytettyä materiaalia…';
-		textLevel = null;
+		generatedData = null;
 
 		try {
-			const { data, error: requestError } = await api.POST('/generate', { body: request });
+			const { data, error: requestError } = await api.POST('/generate-complete-package', { body: request });
 			if (requestError || !data) {
 				throw new Error('Backend palautti virheen.');
 			}
 
-			generatedResponse = data.modified_text;
-			textLevel = request.target_level;
+			generatedData = data;
 		} catch (cause) {
-			generatedResponse =
-				cause instanceof Error ? cause.message : 'Yhteys backendiin epäonnistui.';
+			generatedData = null;
+			console.error('Virhe backendin käsittelyssä:', cause);
 		} finally {
 			generating = false;
 		}
 	}
+
+	/* Backendin määräämät tekstit käytössä olevien mallien mukaan (ulkoisen API:n huomautus,
+	   lisenssimaininta). Haetaan +page.ts:ssä ennen sivun renderöintiä. */
+	let { data: pageData }: PageProps = $props();
+	let notices = $derived(pageData.notices);
 
 </script>
 
@@ -69,10 +72,14 @@
 <!-- Pääkoodi sivuun itse -->
 <WorkspaceComplete 
 	onSubmit={handleSubmit} 
-	response={generatedResponse}
-	disabled={generating}
-	textLevel={textLevel}
+	data={generatedData}
+	loading={generating}
+	disclaimer={notices?.disclaimer}
 />
+
+{#if notices?.footer}
+	<footer class="model-footer">{notices.footer}</footer>
+{/if}
 
 {#if showInstructions}
     <Modal closeInstructions={() => showInstructions = false} />
@@ -95,5 +102,14 @@
 
 	* {
 		box-sizing: border-box;
+	}
+
+	.model-footer {
+		padding: 16px 32px;
+		border-top: 1px solid var(--border);
+		color: #374151;
+		font-size: 14px;
+		font-weight: 500;
+		text-align: center;
 	}
 </style>

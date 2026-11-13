@@ -24,7 +24,7 @@
 			</div>
 			<div class="ohje_rivi">
 				<span class="number">5.</span>
-				<span class="text">Voit tulostaa tekoälyn luoman materiaalin tulostus painikkeesta. </span>
+				<span class="text">Voit tulostaa tekoälyn luoman materiaalin tulostuspainikkeesta. </span>
 			</div>
 		</div>
         <button type="button" onclick={closeInstructions}>Sulje ohjeet</button>

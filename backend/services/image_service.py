@@ -9,7 +9,7 @@ from uuid import uuid4
 import torch
 from diffusers import AutoPipelineForText2Image
 
-BACKEND_DIR = Path(__file__).resolve().parent
+BACKEND_DIR = Path(__file__).resolve().parent.parent
 
 # --- Configuration (each value can be overridden with an environment variable) ---
 
@@ -75,6 +75,7 @@ def get_pipeline() -> AutoPipelineForText2Image:
 
 
 def generate_image(prompt: str, steps: int, width: int, height: int) -> tuple[bytes, Path]:
+    print(f"Device: {DEVICE}")
     with _pipeline_lock:
         image = get_pipeline()(
             prompt=prompt,

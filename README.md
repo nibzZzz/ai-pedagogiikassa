@@ -101,6 +101,12 @@ ollama cp hf.co/mradermacher/Llama-Poro-2-8B-Instruct-GGUF:Q4_K_M poro2
 
 Voit tarkistaa, että Ollama on käynnissä osoitteesta `http://localhost:11434/`
 
+Jos backendin käynnistys tai mallipyyntö päättyy virheeseen `provided PTX was
+compiled with an unsupported toolchain`, päivitä Ollama uusimpaan versioon ja
+NVIDIA-näytönohjaimen ajuri, käynnistä Ollama uudelleen ja kokeile pyyntöä
+uudestaan. Tämä CUDA-virhe tulee Ollaman mallipalvelimesta eikä sitä voi korjata
+backendin Python-asetuksilla.
+
 ## 5. Projektin käynnistäminen yhdessä
 
 Frontend käyttää oletusarvoisesti porttia `5173`, backend porttia `8000` ja Ollama porttia `11434`.
