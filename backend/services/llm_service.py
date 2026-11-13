@@ -130,3 +130,19 @@ async def evaluate_text_level(text: str) -> str:
         {text}
     """
     return await call_llm(prompt)
+
+
+EXTERNAL_API_DISCLAIMER = ("Huom! Teksti lähetetään kolmannen osapuolen palveluun. "
+                           "Älä syötä arkaluontoisia tai tekijänoikeuden alaisia tietoja.")
+LLAMA_ATTRIBUTION = "Built with Llama"
+
+
+def ui_notices() -> dict:
+    """Texts the UI must show with the current model settings: a disclaimer when an external
+    API is used, and the licence attribution required by the local models.
+    Add any local model a new feature calls to `local_models`."""
+    if USE_EXTERNAL_API:
+        return {"disclaimer": EXTERNAL_API_DISCLAIMER, "footer": None}
+    local_models = [LOCAL_MODEL]
+    uses_llama = any("poro" in m.lower() or "llama" in m.lower() for m in local_models)
+    return {"disclaimer": None, "footer": LLAMA_ATTRIBUTION if uses_llama else None}

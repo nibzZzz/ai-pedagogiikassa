@@ -5,7 +5,7 @@
 <header class="topbar">
     <ul>
         <li class="brand">
-            <span class="brand-name">TÄHÄN PROTOTYYPIN NIMI</span>
+            <span class="brand-name">S2-apuri</span>
             <span class="brand-label">OPETTAJAN TYÖKALU</span>
         </li>
     </ul>

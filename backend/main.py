@@ -1,4 +1,3 @@
-import base64
 import logging
 
 from fastapi import FastAPI, HTTPException
@@ -10,9 +9,9 @@ from starlette.concurrency import run_in_threadpool
 
 from util.conf import USE_EXAMPLE_IMAGE
 
-from schemas import GenerateEvaluationRequest, GenerateEvaluationResponse, GenerateImageRequest, GenerateTextPackageRequest, GenerateTextPackageResponse, GenerateTextRequest, GenerateTextResponse
 from services.image_service import OUTPUT_DIR, generate_image
-from services.llm_service import evaluate_text_level, generate_text, generate_free_text
+from schemas import GenerateEvaluationRequest, GenerateEvaluationResponse, GenerateImageRequest, GenerateTextPackageRequest, GenerateTextPackageResponse, GenerateTextRequest, GenerateTextResponse, NoticesResponse
+from services.llm_service import evaluate_text_level, generate_text, generate_free_text, ui_notices
 
 logger = logging.getLogger(__name__)
 
@@ -55,7 +54,7 @@ async def generate_endpoint(request: GenerateTextRequest):
             detail="Failed to generate text using LLM."
         ) from exc
         
-@app.post("/generate_complete_package", response_model=GenerateTextPackageResponse)
+@app.post("/generate-complete-package", response_model=GenerateTextPackageResponse)
 async def generate_complete_package_endpoint(request: GenerateTextPackageRequest):
     try:
         # Read original text and target levels from the request
@@ -138,3 +137,8 @@ async def evaluate_endpoint(request: GenerateEvaluationRequest):
             status_code=500,
             detail="Failed to evaluate text level."
         ) from exc
+
+
+@app.get("/notices", response_model=NoticesResponse)
+def notices_endpoint():
+    return NoticesResponse(**ui_notices())
