@@ -13,15 +13,15 @@
 		data: components["schemas"]["GenerateTextPackageResponse"] | null;
 		loading?: boolean;
 	} = $props();
-
+	
 	function printMaterial() {window.print();}
-
 </script>
 
 <!-- Pohja, itse vastaus -->
 <section class="workspace-panel output-panel" aria-labelledby="output-heading">
 	<div class="panel-heading">
 		<h2 id="output-heading">Eriytetty materiaali</h2>
+		
 		<!-- Tulostuspainike -->
         <button
             class="print-button"
@@ -142,8 +142,8 @@
 	}
 
 	.print-button:hover {
-    	border-color: var(--green);
-    	color: var(--green);
+		border-color: var(--green);
+		color: var(--green);
 	}
 
 	.print-button:focus-visible {
@@ -151,7 +151,6 @@
 		outline-offset: 3px;
 	}
 
-	
 	.output-content {
 		min-height: 480px;
 		padding: 24px;
@@ -209,7 +208,6 @@
 	}
 
 	@media print {
-
 		:global(body *) {
 			visibility: hidden;
 		}
