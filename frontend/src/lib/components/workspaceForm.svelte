@@ -26,7 +26,7 @@
 	function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 
-		if (disabled || !enteredText.trim()) return;
+		if (disabled || !enteredText.trim() || selectedLevel.length === 0) return;
 
 		onSubmit({ text: enteredText, target_levels: selectedLevel });
 	}
@@ -114,38 +114,6 @@
 					<p>Osaa käyttää kieltä melko sujuvasti.</p>
 				</div>
 			</label>
-
-			<!--
-			<label class="level-option">
-				<input
-					type="checkbox"
-					name="level"
-					value="C1"
-					bind:group={selectedLevel}
-				/>
-				<span class="level-text">C1</span>
-				<div class="hide">
-					<p class="hide_title">C1 - Taitavan kielenkäyttäjän kielitaito</p>
-					<p>Selviytyy monissa vaativissa kielenkäyttötilanteissa.</p>
-					<p>Ymmärtää tekstejä yksityiskohtaisesti ja osaa käyttää kieltä sujuvasti.</p>
-				</div>
-			</label>
-			
-			<label class="level-option">
-				<input
-					type="checkbox"
-					name="level"
-					value="C2"
-					bind:group={selectedLevel}
-				/>
-				<span class="level-text">C2</span>
-				<div class="hide">
-					<p class="hide_title">C2 - Äidinkieltä vastaava kielitaito</p>
-					<p>Hallitsee kielen erittäin monipuolisesti.</p>
-					<p>Pystyy ilmaisemaan itseään tarkasti, luontevasti ja vaivattomasti.</p>
-				</div>
-			</label>
-			-->
 		</div>
 	</fieldset>
 
@@ -167,21 +135,22 @@
 			placeholder="Liitä oppimateriaali tähän."
 			oninput={() => (evaluationResult = null)}></textarea>
 	</div>
+	<p class={`level-instruction ${selectedLevel.length === 0 ? "" : "invisible opacity-0"} transition-opacity duration-200`}>Valitse vähintään yksi kielitaso ennen materiaalin eriyttämistä.</p>
 
 	{#if disclaimer}
 		<p class="disclaimer" role="note">{disclaimer}</p>
 	{/if}
 
-	<button type="submit" class="adapt-button" {disabled}>
+	<button type="submit" class="adapt-button" disabled={disabled || !enteredText.trim() || selectedLevel.length === 0}>
 		Luo eriytetty materiaali
 	</button>
 	<button
-		class="bg-[#768894] text-white rounded-md py-3 hover:bg-[#5a6b7a] font-semibold disabled:cursor-wait disabled:opacity-70"
+		class="bg-[#768894] text-white rounded-md py-3 hover:bg-[#5a6b7a] font-semibold disabled:cursor-not-allowed disabled:opacity-70"
 		onclick={(e: MouseEvent) => {
 			e.preventDefault();
 			evaluateLevel(enteredText);
 		}}
-		disabled={loadingEvaluation}
+		disabled={loadingEvaluation || !enteredText.trim()}
 	>
 		Arvioi lähtömateriaalin kielitaso
 	</button>
@@ -192,8 +161,14 @@
 	.material-form {
 		display: flex;
 		flex-direction: column;
-		gap: 24px;
+		gap: 15px;
 	}
+
+	.level-instruction {
+    	margin: 0;
+    	color: #6b7280;
+    	font-size: 13px;
+    }
 
 	.level-fieldset {
 		min-width: 0;
@@ -297,7 +272,7 @@
 	textarea {
 		display: block;
 		width: 100%;
-		min-height: 240px;
+		min-height: 200px;
 		padding: 16px;
 		border: 1px solid var(--border);
 		border-radius: 12px;
@@ -346,8 +321,8 @@
 	}
 
 	.adapt-button:disabled {
-		cursor: wait;
-		opacity: 0.7;
+		cursor: not-allowed;
+		opacity: 0.5;
 	}
 
 	@media (max-width: 1100px) {

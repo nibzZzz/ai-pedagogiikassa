@@ -12,7 +12,7 @@
     <div class="material-layout">
         <div class="material-text">
             <h4>Eriytetty teksti</h4>
-            <p contenteditable=true>{modifiedText}</p>
+            <textarea contenteditable=true>{modifiedText}</textarea>
         </div>
 
         <aside class="material-questions">
@@ -26,8 +26,32 @@
     </div>
 </article>
 
-<!-- Tyliiblokki -->
+<!-- Tyyliiblokki -->
 <style>
+
+	textarea {
+		display: block;
+		width: 100%;
+		min-height: 200px;
+		padding: 16px;
+		border: 1px solid var(--border);
+		border-radius: 12px;
+		background: var(--surface);
+		color: var(--text);
+		font-size: 15px;
+		line-height: 24px;
+		resize: vertical;
+	}
+
+	textarea:focus {
+    border-color: var(--green);
+    box-shadow: none;
+    }
+
+	h4 {
+		padding: 10px;
+	}
+
 	.level-material {
 		margin-bottom: 24px;
 		border: 1px solid var(--border);
@@ -45,7 +69,7 @@
 
 	.material-layout {
 		display: grid;
-		grid-template-columns: 2fr 1fr;
+		grid-template-columns: 1.5fr 1.5fr;
 	}
 
 	.material-text,

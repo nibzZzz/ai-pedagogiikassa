@@ -15,8 +15,12 @@
 				<span class="text">Kirjoita tai liitä haluamasi materiaali lomakkeen tekstikenttään.</span>
 			</div>
 			<div class="ohje_rivi">
+				<span class="number"></span>
+				<span class="text">Voit arvioida liittämäsi materiaalin kielitason painamalla "Arvioi lähtömateriaalin kielitaso" nappia.</span>
+			</div>
+			<div class="ohje_rivi">
 				<span class="number">3.</span>
-				<span class="text">Paina "Luo eriytetty materiaali" nappia.</span>
+				<span class="text">Luodaksesi eriytetyn materiaalin paina "Luo eriytetty materiaali" nappia.</span>
 			</div>
 			<div class="ohje_rivi">
 				<span class="number">4.</span>
@@ -24,7 +28,7 @@
 			</div>
 			<div class="ohje_rivi">
 				<span class="number">5.</span>
-				<span class="text">Voit tulostaa tekoälyn luoman materiaalin tulostus painikkeesta. </span>
+				<span class="text">Voit tulostaa tekoälyn luoman materiaalin tulostuspainikkeesta.</span>
 			</div>
 		</div>
         <button type="button" onclick={closeInstructions}>Sulje ohjeet</button>
