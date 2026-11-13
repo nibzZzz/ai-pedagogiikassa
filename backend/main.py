@@ -5,8 +5,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 from pydantic import BaseModel
 
-from schemas import GenerateImageRequest, GenerateEvaluationRequest, GenerateEvaluationResponse, GenerateTextRequest, GenerateTextResponse
-from services.llm_service import evaluate_text_level, generate_text
+from starlette.concurrency import run_in_threadpool
+
+from util.conf import USE_EXAMPLE_IMAGE
+
+from services.image_service import OUTPUT_DIR, generate_image
+from schemas import GenerateEvaluationRequest, GenerateEvaluationResponse, GenerateImageRequest, GenerateTextPackageRequest, GenerateTextPackageResponse, GenerateTextRequest, GenerateTextResponse, NoticesResponse
+from services.llm_service import evaluate_text_level, generate_text, generate_free_text, ui_notices
 
 logger = logging.getLogger(__name__)
 
@@ -48,23 +53,61 @@ async def generate_endpoint(request: GenerateTextRequest):
             status_code=500,
             detail="Failed to generate text using LLM."
         ) from exc
+        
+@app.post("/generate-complete-package", response_model=GenerateTextPackageResponse)
+async def generate_complete_package_endpoint(request: GenerateTextPackageRequest):
+    try:
+        # Read original text and target levels from the request
+        text = request.text
+        target_levels = request.target_levels
+        
+        # Generate modified texts for each target level
+        resp = {}
+        for level in target_levels:
+            print(f"Generating text for level: {level}")
+            modified_text = await generate_text(text, level)
+            resp[level] = modified_text
+
+        # Return the response containing modified texts for all target levels
+        return GenerateTextPackageResponse(modified_texts=resp)
+    except Exception as exc:
+        # If an error occurs during the generation process, raise an HTTPException with a 500 status code 
+        # and a relevant error message.
+        raise HTTPException(
+            status_code=500,
+            detail=str(exc) or "Failed to generate text package using LLM."
+        ) from exc
 
 
 @app.post("/generate-image", response_class=Response)
-def generate_image_endpoint(request: GenerateImageRequest):
-    # `def` instead of `async def` so FastAPI runs the heavy GPU work
-    # in a thread pool without blocking the event loop.
+async def generate_image_endpoint(request: GenerateImageRequest):
     try:
         # Imported here rather than at module level so a broken torch /
         # diffusers install only breaks this endpoint, not the whole backend.
         # It also keeps `fastapi dev` reloads fast.
-        from image_service import generate_image
 
-        png, path = generate_image(
-            request.prompt,
+        # If we are using a premade example image, return it instead of generating a new one.
+        if USE_EXAMPLE_IMAGE:
+            path = OUTPUT_DIR / "koira_aavikolla.png"
+            png = path.read_bytes()
+
+            return Response(
+                content=png,
+                media_type="image/png",
+                headers={"X-Image-Filename": path.name},
+            )
+
+        # Image generation
+        print("Generating image prompt...")
+        img_prompt = await generate_free_text(f"Generate a short and detailed image prompt in English for the following text:\n\n{request.prompt}. ONLY include the prompt.")
+        print("Generating image...")
+
+        png, path = await run_in_threadpool( 
+            generate_image,
+            img_prompt,
             request.steps,
             request.width,
-            request.height,
+            request.height
         )
         return Response(
             content=png,
@@ -94,3 +137,8 @@ async def evaluate_endpoint(request: GenerateEvaluationRequest):
             status_code=500,
             detail="Failed to evaluate text level."
         ) from exc
+
+
+@app.get("/notices", response_model=NoticesResponse)
+def notices_endpoint():
+    return NoticesResponse(**ui_notices())

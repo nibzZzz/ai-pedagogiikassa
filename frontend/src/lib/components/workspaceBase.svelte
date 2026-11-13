@@ -8,17 +8,18 @@
 	 * onSubmit = Palauttaa ensin funktion jolla hoidetaan lomakkeen tietojen siirto 
 	 * response = Tekoälyn antama vastaus joka tulee näyttää
 	 * disabled = Estää lomakkeen lähetyksen kun vastausta odotetaan
+	 * disclaimer = Backendin antama huomautus (esim. ulkoinen API), näytetään lähetysnapin yläpuolella
 	 */
 	let {
 		onSubmit,
-		response,
-		disabled = false,
-		textLevel
+		data = null,
+		loading = false,
+		disclaimer = null
 	}: {
-		onSubmit: (request: components['schemas']['GenerateTextRequest']) => void;
-		response: components['schemas']['GenerateTextResponse']['modified_text'] | null;
-		disabled?: boolean;
-		textLevel: string | null;
+		onSubmit: (request: components['schemas']['GenerateTextPackageRequest']) => void;
+		data: components['schemas']['GenerateTextPackageResponse'] | null;
+		loading?: boolean;
+		disclaimer?: string | null;
 	} = $props();
 </script>
 
@@ -32,9 +33,9 @@
 			<div class="panel-heading">
 				<h2 id="input-heading">Alkuperäinen materiaali</h2>
 			</div>
-			<CompleteForm onSubmit={onSubmit} disabled={disabled} />
+			<CompleteForm onSubmit={onSubmit} disabled={loading} {disclaimer} />
 		</section>
-		<CompleteResponse response={response} textLevel={textLevel} />
+		<CompleteResponse data={data} loading={loading} />
 	</div>
 </main>
 
