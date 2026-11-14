@@ -1,0 +1,11 @@
+Väitteiden kielen tulee vastata tätä tasokuvausta:
+{LANGUAGE_SPEC}
+
+Väitteiden sisältö tällä taitotasolla:
+{EXERCISE_SPEC}
+
+<teksti>
+{TEXT}
+</teksti>
+
+Laadi yllä olevasta tekstistä {TRUE_COUNT} oikeaa väitettä (true_statements) ja {FALSE_COUNT} väärää väitettä (false_statements) taitotason {LEVEL} oppijoille.

@@ -90,14 +90,22 @@ FastAPI tarjoaa skeeman automaattisesti osoitteessa `http://localhost:8000/opena
 
 Generoitu `frontend/src/lib/api/schema.d.ts` on jätetty pois Gitistä, joten aja generointikomento.
 
-## 4. Asenna kielimalli
+## 4. Asenna kielimallit
 
-Huom! Kielimallin koko on n. 5 GB. Varmista, että vapaata levytilaa on riittävästi.
+Tekstien eriyttämiseen käytetään Poro 2 -mallia (n. 5 GB):
 
 ```powershell
 ollama pull hf.co/mradermacher/Llama-Poro-2-8B-Instruct-GGUF:Q4_K_M
 ollama cp hf.co/mradermacher/Llama-Poro-2-8B-Instruct-GGUF:Q4_K_M poro2  
 ```
+
+Tehtävien luomiseen käytetään Gemma 4 -mallia (n. 8 GB):
+
+```powershell
+ollama pull gemma4:12b
+```
+
+Huom! Mallit vievät yhteensä n. 13 GB. Varmista, että vapaata levytilaa on riittävästi.
 
 Voit tarkistaa, että Ollama on käynnissä osoitteesta `http://localhost:11434/`
 
@@ -134,4 +142,4 @@ ai-pedagogiikassa/
 - Python 3.13
 - uv
 - npm
-- Ollama + Llama-Poro 2
+- Ollama + Llama-Poro 2 + Gemma 4

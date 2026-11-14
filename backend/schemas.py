@@ -1,5 +1,5 @@
 from typing import Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 CEFRLevel = Literal["A1", "A2", "B1", "B2", "C1", "C2"]
 
@@ -42,3 +42,46 @@ class GenerateEvaluationRequest(BaseModel):
     
 class GenerateEvaluationResponse(BaseModel):
     evaluated_text: CEFRLevel
+
+
+class GenerateExercisesRequest(BaseModel):
+    text: str = Field(min_length=1)  # the adapted text as the teacher left it, edits included
+    level: CEFRLevel
+    count: int = Field(default=6, ge=2, le=10)
+
+
+class TrueFalseExercise(BaseModel):
+    statement: str
+    answer: bool  # True = the statement is correct according to the text
+    evidence: str  # sentence(s) from the text that prove the answer, for the teacher
+
+
+class GenerateExercisesResponse(BaseModel):
+    level: CEFRLevel
+    true_false: list[TrueFalseExercise]
+
+
+# What the LLM is asked to return (sent to it as a JSON schema). Field order is the
+# order the model writes them in: sentence -> key fact (-> replacement) -> statement, so it
+# decides what the statement is about before writing it. The code then checks that true
+# statements keep the key fact and false ones swap it for the replacement.
+# extra="forbid" -> additionalProperties: false, which strict structured output requires.
+class TrueStatementDraft(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    source_sentence: str
+    key_fact: str
+    statement: str
+
+
+class FalseStatementDraft(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    source_sentence: str
+    key_fact: str
+    replacement: str
+    statement: str
+
+
+class TrueFalseDraft(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    true_statements: list[TrueStatementDraft]
+    false_statements: list[FalseStatementDraft]
