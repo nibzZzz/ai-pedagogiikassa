@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import type { components } from '../lib/api/schema';
 	import Topbar from '../lib/components/topbar.svelte';
 	import Modal from '../lib/components/modal.svelte';
@@ -55,6 +56,11 @@
 		}
 	}
 
+	/* Backendin määräämät tekstit käytössä olevien mallien mukaan (ulkoisen API:n huomautus,
+	   lisenssimaininta). Haetaan +page.ts:ssä ennen sivun renderöintiä. */
+	let { data: pageData }: PageProps = $props();
+	let notices = $derived(pageData.notices);
+
 </script>
 
 <svelte:head>
@@ -68,7 +74,12 @@
 	onSubmit={handleSubmit} 
 	data={generatedData}
 	loading={generating}
+	disclaimer={notices?.disclaimer}
 />
+
+{#if notices?.footer}
+	<footer class="model-footer">{notices.footer}</footer>
+{/if}
 
 {#if showInstructions}
     <Modal closeInstructions={() => showInstructions = false} />
@@ -91,5 +102,14 @@
 
 	* {
 		box-sizing: border-box;
+	}
+
+	.model-footer {
+		padding: 16px 32px;
+		border-top: 1px solid var(--border);
+		color: #374151;
+		font-size: 14px;
+		font-weight: 500;
+		text-align: center;
 	}
 </style>
