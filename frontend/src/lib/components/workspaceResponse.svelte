@@ -39,7 +39,7 @@
 				body: JSON.stringify({
 					prompt: text,
 					steps: 2,
-					width: 1024,
+					width: 512,
 					height: 512
 				})
 			});
@@ -242,9 +242,9 @@
 	}
 
 	.image-card {
-	    width: 100%;
-        aspect-ratio: 2 / 1;
-		margin-bottom: 24px;
+	    width: min(100%, 250px);
+        aspect-ratio: 1;
+		margin: 0 auto 24px;
 		overflow: hidden;
 		border: 1px solid var(--border);
 		border-radius: 12px;
