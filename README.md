@@ -65,6 +65,12 @@ uv sync
 ```
 
 Tämä luo virtuaaliympäristön ja asentaa projektin riippuvuudet määritellyistä `pyproject.toml`-asetuksista.
+Windowsissa PyTorch asennetaan CUDA 13.0 -versiona NVIDIA-näytönohjaimen käyttöä varten. Varmista
+asennuksen jälkeen, että PyTorch tunnistaa näytönohjaimen:
+
+```powershell
+uv run python -c "import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CUDA GPU not detected')"
+```
 
 Käynnistä FastAPI-kehityspalvelin:
 
