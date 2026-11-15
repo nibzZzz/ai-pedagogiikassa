@@ -1,8 +1,13 @@
 <!-- Koodiblokki -->
 <script lang="ts">
+	import { onDestroy } from "svelte";
 	import type { components } from "../api/schema";
 	import ResponseBlock from "./individualResponseBlock.svelte";
 
+	let imageUrl = $state<string | null>(null);
+	let imageLoading = $state(false);
+	let imageError = $state<string | null>(null);
+	let lastGeneratedText = "";
 	/**
 	 * TODO: muokkaukset
 	 */
@@ -15,6 +20,66 @@
 	} = $props();
 	
 	function printMaterial() {window.print();}
+
+	async function generateImage(text: string) {
+		// Poistetaan vanha kuva ja vapautetaan sen käyttämä osoite
+    	if (imageUrl) {
+        	URL.revokeObjectURL(imageUrl);
+        	imageUrl = null;
+    	}
+		imageLoading = true;
+		imageError = null;
+
+		try {
+			const result = await fetch("http://localhost:8000/generate-image", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify({
+					prompt: text,
+					steps: 2,
+					width: 512,
+					height: 512
+				})
+			});
+
+			if (!result.ok) {
+				throw new Error("Kuvan generointi epäonnistui.")
+			}
+
+			const blob = await result.blob();
+
+        	imageUrl = URL.createObjectURL(blob);
+
+		} catch (error) {
+			console.error(error);
+			imageError = "Kuvan luominen epäonnistui."
+		} finally {
+			imageLoading = false;
+		}
+	}
+
+	// Käynnistetään kuvan generointi, kun uudet tekstit ovat saatavilla.
+	$effect(() => {
+		if (!data) return;
+
+		const generatedText = Object.values(data.modified_texts ?? {})
+			.join("\n\n")
+			.trim();
+
+		if (generatedText && generatedText !== lastGeneratedText) {
+			lastGeneratedText = generatedText;
+			void generateImage(generatedText);
+		}
+	});
+
+	onDestroy(() => {
+		if (imageUrl) {
+			URL.revokeObjectURL(imageUrl);
+		}
+	});
+
 </script>
 
 <!-- Pohja, itse vastaus -->
@@ -49,13 +114,6 @@
 	</div>
 
 	<div class="output-content">
-		<div class="image-card">
-			<img
-				src="https://placehold.co/900x300"
-				alt="Aiheeseen liittyvä kuva"
-			/>
-			<!-- TEMP KUVA, lisää propseihin oikea kuva jos otetaan vastaan -->
-		</div>
 		{#if !data}
 			<p class={`!mt-8 text-gray-600 ${loading ? "animate-pulse" : ""}`}>
 				{loading
@@ -63,6 +121,23 @@
 					: "Ei vielä eriytettyä materiaalia. Lähetä teksti ja odota vastausta."}
 			</p>
 		{:else}
+			<!-- AI:n generoima kuva -->
+			{#if imageLoading}
+    			<div class="image-card image-placeholder">
+        			<p>Luodaan kuvaa...</p>
+    			</div>
+			{:else if imageUrl}
+    			<div class="image-card">
+        			<img
+            			src={imageUrl}
+            			alt="Tekstiin liittyvä tekoälyn luoma kuva"
+        			>
+    			</div>
+			{:else if imageError}
+    			<div class="image-card image-placeholder">
+       				<p>{imageError}</p>
+    			</div>
+			{/if}
 			{#each Object.entries(data?.modified_texts || {}) as [level, text] (level)}
 				<ResponseBlock
 					readingLvl={level}
@@ -166,7 +241,9 @@
 	}
 
 	.image-card {
-		margin-bottom: 24px;
+	    width: min(100%, 250px);
+        aspect-ratio: 1;
+		margin: 0 auto 24px;
 		overflow: hidden;
 		border: 1px solid var(--border);
 		border-radius: 12px;
@@ -174,10 +251,18 @@
 	}
 
 	.image-card img {
-		display: block;
-		width: 100%;
-		height: 280px;
-		object-fit: cover;
+    	display: block;
+    	width: 100%;
+    	height: 100%;
+    	object-fit: contain;
+	}
+
+	.image-placeholder {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		color: #6b7280;
+		background: #f9fafb;
 	}
 
 	@media (max-width: 1100px) {
