@@ -1,0 +1,5 @@
+- Luo yksinkertaisia väitteitä yksittäisen tiedon löytämiseen tekstistä ja perussanaston harjoitteluun.
+- Harjoita tehtävissä tekstin keskeisimpiä sisältöjä.
+- Vastauksen tulee löytyä suoraan tekstistä. Oikea väite voi olla lähes sama kuin tekstin lause.
+- Kysy vain yhtä asiaa kerrallaan: yhdessä väitteessä on yksi tieto.
+- Väärässä väitteessä vaihda yksi selvä tieto, joka vastaa kysymykseen kuka, mikä, missä tai milloin.

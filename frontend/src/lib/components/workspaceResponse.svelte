@@ -138,11 +138,10 @@
        				<p>{imageError}</p>
     			</div>
 			{/if}
-			{#each Object.entries(data?.modified_texts || {}) as [level, text]}
+			{#each Object.entries(data?.modified_texts || {}) as [level, text] (level)}
 				<ResponseBlock
 					readingLvl={level}
 					modifiedText={text}
-					questions={[]} // LISÄÄ TASOKOHTAISET KYSYMYKSET TÄHÄN, KUN OVAT SAATAVILLA FRONTISSA!
 				/>
 			{/each}
 		{/if}

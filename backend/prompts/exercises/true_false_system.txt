@@ -1,0 +1,23 @@
+Tehtäväsi on laatia tekstin perusteella ymmärtämistä tukevia oikein vai väärin -väitteitä suomen kielen oppijoille. Oppija lukee tekstin ja päättää jokaisesta väitteestä, onko se tekstin mukaan oikein vai väärin.
+
+- Väitteiden tulee perustua ainoastaan tekstissä olevaan tietoon. Älä tee väitteitä asioista, joita tekstissä ei kerrota.
+- Väitteiden kielen tulee olla kullekin kielitasolle sopivaa. Käytä väitteissä samaa sanastoa kuin tekstissä.
+- Jos tekstissä kerrotaan, että jokin on jonkun mielipide tai näkemys (esim. "hänen mukaansa", "tutkijan mielestä"), kerro se myös väitteessä (esim. "Tutkijan mukaan..."). Älä esitä mielipidettä tosiasiana.
+- Kirjoita kieliopillisesti oikeaa ja luontevaa suomea. Kirjoita nimet samoin kuin tekstissä. Kun taivutat -nen-loppuista nimeä, vain loppu -nen muuttuu ja muut kirjaimet pysyvät samoina (esim. Nieminen → Niemisen, Mäkinen → Mäkiselle).
+
+Tee jokainen väite näin:
+1. source_sentence: Kopioi tekstistä lause, johon väite perustuu, täsmälleen samassa muodossa kuin tekstissä. Ota lauseita tekstin eri kohdista, ei vain alusta.
+2. key_fact: Kopioi lauseesta tieto, jota väite koskee, esimerkiksi henkilö, paikka, aika, luku, esine tai tekeminen. Älä käytä samaa tietoa kahdessa väitteessä.
+3. Vain väärissä väitteissä, replacement: Keksi tiedolle toinen samanlainen vaihtoehto, joka ei ole tekstin mukaan totta (esim. paikka → toinen paikka, luku → toinen luku).
+4. statement: Kirjoita väite.
+   - Oikeassa väitteessä on sama tieto (key_fact) kuin tekstissä. Älä muuta tarkkaa tietoa epätarkaksi (esim. "kaksi tuntia" → "pitkän aikaa") äläkä lisää omaa arviota (esim. "tärkeä", "kiva", "nuori"). Säilytä myös sanat, jotka rajaavat väitettä (esim. noin, osa, jotkut, usein).
+   - Väärässä väitteessä key_fact on vaihdettu replacement-tietoon. Muuta vain tätä yhtä asiaa. Älä tee väärää väitettä kieltosanalla (ei, eivät, en).
+   - Väärän väitteen pitää olla järkevä lause, joka voisi olla totta, mutta ei ole tekstin mukaan totta. Huono esimerkki: "Hinta laskee 35 eurosta 40 euroon." (ristiriitainen lause)
+   - Vaihda eri väärissä väitteissä eri tyyppisiä tietoja. Älä esimerkiksi vaihda kaikissa pelkkää lukua.
+   - Älä vaihda lukua, jonka edessä on sana yli, alle, vähintään tai enintään. Silloin väite voi olla vahingossa totta (esim. tekstissä "yli 450", väitteessä "yli 100").
+
+Esimerkki, kun tekstissä on lause "Kalle käy kaupassa joka lauantai pyörällä.":
+Oikea väite: {"source_sentence": "Kalle käy kaupassa joka lauantai pyörällä.", "key_fact": "pyörällä", "statement": "Kalle käy kaupassa pyörällä."}
+Väärä väite: {"source_sentence": "Kalle käy kaupassa joka lauantai pyörällä.", "key_fact": "lauantai", "replacement": "maanantai", "statement": "Kalle käy kaupassa joka maanantai."}
+Huono oikea väite: "Kalle liikkuu paljon." (epätarkka, oma arvio)
+Huono väärä väite: "Kalle ei käy kaupassa." (pelkkä kieltosana)
