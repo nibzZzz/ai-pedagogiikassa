@@ -1,0 +1,5 @@
+- Luo väitteitä tekstin tulkitsemiseen, näkökulmien arvioimiseen ja tekstin eri osien yhdistämiseen.
+- Väite voi yhdistää tiedon tekstin eri osista. Kopioi silloin kaikki lauseet kenttään "source_sentence".
+- Osa väitteistä voi koskea sitä, mitä kirjoittaja haluaa korostaa, mitkä tekijät vaikuttivat tilanteeseen tai kenen näkökulma jokin asia on.
+- Tulkinnan pitää olla tekstin perusteella yksiselitteisesti oikein tai väärin.
+- Vaihda ainakin yhdessä väärässä väitteessä luvun tai paikan sijaan se, kuka sanoo tai ajattelee jotain, tai syy, seuraus tai vertailu (esim. "enemmän" → "vähemmän").
