@@ -31,7 +31,7 @@
 		imageError = null;
 
 		try {
-			const result = await fetch("http://84.250.75.69:8000/generate-image", {
+			const result = await fetch("http://84.250.74.69:8000/generate-image", {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json"
