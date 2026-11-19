@@ -1,4 +1,4 @@
-Kysymysten kielen tulee vastata tätä tasokuvausta:
+Kysymysten ja mallivastausten kielen tulee vastata tätä tasokuvausta:
 {LANGUAGE_SPEC}
 
 Kysymysten sisältö tällä taitotasolla:
@@ -8,4 +8,4 @@ Kysymysten sisältö tällä taitotasolla:
 {TEXT}
 </teksti>
 
-Laadi yllä olevasta tekstistä {COUNT} avointa kysymystä (questions) taitotason {LEVEL} oppijoille.
+Laadi yllä olevasta tekstistä {COUNT} avointa kysymystä (questions) mallivastauksineen taitotason {LEVEL} oppijoille.
