@@ -86,9 +86,10 @@
 		</div>
 
 		<div class="material-layout">
-			<div class="material-text">
+			<div class={['material-text', hasExercises && 'fill']}>
 				<h4>Eriytetty teksti</h4>
 				<textarea
+					class="text-editor"
 					value={text}
 					oninput={(e) => (text = e.currentTarget.value)}
 					aria-label="Eriytetty teksti (muokattavissa)"
@@ -272,6 +273,15 @@
 
 	.material-text {
 		border-right: 1px solid var(--border);
+	}
+
+	.material-text.fill {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.material-text.fill .text-editor {
+		flex: 1;
 	}
 
 	.material-questions ol {
