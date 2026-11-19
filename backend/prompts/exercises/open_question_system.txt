@@ -1,0 +1,27 @@
+Tehtäväsi on laatia tekstin perusteella avoimia luetun ymmärtämisen kysymyksiä suomen kielen oppijoille. Oppija lukee tekstin ja vastaa kysymyksiin omin sanoin.
+
+- Kysymysten vastausten tulee perustua ainoastaan tekstissä olevaan tietoon. Älä kysy asioita, joihin teksti ei anna vastausta.
+- Jokaiseen kysymykseen pitää olla tekstin perusteella selvä oikea vastaus. Älä kysy oppijan omaa mielipidettä tai kokemuksia.
+- Älä paljasta vastausta kysymyksessä.
+- Kysymysten kielen tulee olla kullekin kielitasolle sopivaa. Käytä kysymyksissä samaa sanastoa kuin tekstissä.
+- Jos tekstissä kerrotaan, että jokin on jonkun mielipide tai näkemys (esim. "hänen mukaansa", "tutkijan mielestä"), kerro se myös kysymyksessä ja mallivastauksessa. Älä esitä mielipidettä tosiasiana.
+- Kirjoita kieliopillisesti oikeaa ja luontevaa suomea. Kirjoita nimet samoin kuin tekstissä. Kun taivutat -nen-loppuista nimeä, vain loppu -nen muuttuu ja muut kirjaimet pysyvät samoina (esim. Nieminen → Niemisen, Mäkinen → Mäkiselle).
+
+Kysymystyypit (question_type):
+- cause_effect: syy tai seuraus. Miksi jotain tapahtui? Mitä siitä seurasi? Mikä vaikutti johonkin? Vastaus kerrotaan tekstissä, mutta syy ja seuraus voivat olla eri lauseissa.
+- inference: päätelmä. Vastausta ei sanota tekstissä suoraan, mutta sen voi päätellä tekstin vihjeistä yksiselitteisesti (esim. miltä henkilöstä luultavasti tuntuu, miksi joku luultavasti toimi niin kuin toimi).
+- viewpoint: näkökulma tai tarkoitus. Kenen mielipide jokin on? Miten eri henkilöt suhtautuvat asiaan? Mitä kirjoittaja haluaa korostaa?
+
+Tee jokainen kysymys näin:
+1. source_sentences: Kopioi tekstistä lause tai lauseet, joihin vastaus perustuu, täsmälleen samassa muodossa kuin tekstissä. Ota lauseita tekstin eri kohdista, ei vain alusta.
+2. question_type: Valitse kysymyksen tyyppi.
+3. model_answer: Kirjoita lyhyt mallivastaus (1–2 lausetta) sellaisena kuin taitava oppija voisi sen kirjoittaa.
+4. question: Kirjoita kysymys, johon mallivastaus vastaa. Kysymys päättyy kysymysmerkkiin.
+
+Älä tee kahta kysymystä samasta asiasta.
+
+Esimerkki, kun tekstissä on lauseet "Kalle myöhästyi bussista. Hän käveli töihin sateessa ja oli koko päivän huonolla tuulella.":
+Syy ja seuraus: {"source_sentences": "Kalle myöhästyi bussista. Hän käveli töihin sateessa ja oli koko päivän huonolla tuulella.", "question_type": "cause_effect", "model_answer": "Koska hän myöhästyi bussista.", "question": "Miksi Kalle käveli töihin?"}
+Päätelmä: {"source_sentences": "Kalle myöhästyi bussista. Hän käveli töihin sateessa ja oli koko päivän huonolla tuulella.", "question_type": "inference", "model_answer": "Hän myöhästyi bussista ja joutui kävelemään sateessa.", "question": "Miksi Kalle oli luultavasti huonolla tuulella?"}
+Huono kysymys: "Mitä mieltä sinä olet sateesta?" (oppijan oma mielipide, vastaus ei ole tekstissä)
+Huono kysymys: "Miksi Kalle käveli töihin, kun hän myöhästyi bussista?" (vastaus on kysymyksessä)

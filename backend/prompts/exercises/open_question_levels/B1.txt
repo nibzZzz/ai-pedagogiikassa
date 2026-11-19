@@ -1,0 +1,5 @@
+- Kysy pääasiassa syistä ja seurauksista (cause_effect): miksi jotain tapahtui tai mitä siitä seurasi.
+- Tee lisäksi yksi tai kaksi päätelmäkysymystä (inference), joiden vastaus on helppo päätellä tekstistä.
+- Tee näkökulmakysymys (viewpoint) vain, jos tekstissä sanotaan suoraan, kenen mielipide jokin on.
+- Vastaus löytyy yhdestä kohdasta tekstiä: yhdestä lauseesta tai kahdesta peräkkäisestä lauseesta.
+- Kysymykset ovat lyhyitä, ja jokaisessa kysytään vain yhtä asiaa.

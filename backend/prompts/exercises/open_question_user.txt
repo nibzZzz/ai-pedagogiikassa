@@ -1,0 +1,11 @@
+Kysymysten kielen tulee vastata tätä tasokuvausta:
+{LANGUAGE_SPEC}
+
+Kysymysten sisältö tällä taitotasolla:
+{EXERCISE_SPEC}
+
+<teksti>
+{TEXT}
+</teksti>
+
+Laadi yllä olevasta tekstistä {COUNT} avointa kysymystä (questions) taitotason {LEVEL} oppijoille.

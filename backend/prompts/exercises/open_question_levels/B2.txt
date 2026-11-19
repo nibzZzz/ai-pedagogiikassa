@@ -1,0 +1,5 @@
+- Tee kaikkia kolmea tyyppiä: syy ja seuraus (cause_effect), päätelmä (inference) ja näkökulma (viewpoint).
+- Kysymys voi yhdistää tietoa tekstin eri osista. Kopioi silloin kaikki lauseet kenttään "source_sentences".
+- Syy-seuraus-kysymys voi koskea useaa tekijää (esim. "Mitkä asiat vaikuttivat siihen, että...?").
+- Näkökulmakysymyksessä voit kysyä, kenen näkökulma jokin on, miten eri henkilöiden näkökulmat eroavat tai mitä kirjoittaja haluaa korostaa.
+- Päätelmän pitää olla tekstin perusteella yksiselitteinen: kaksi opettajaa päätyisi samaan vastaukseen.

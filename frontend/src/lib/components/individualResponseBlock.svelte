@@ -1,10 +1,13 @@
 <!-- Koodiblokki -->
 <script lang="ts">
-	import { api } from '#lib/conf/generalConf.ts';
+	import { api, isOpenQuestionLevel } from '#lib/conf/generalConf.ts';
 	import type { CEFRLevel } from '#lib/util/types.ts';
 	import {
 		copyStudentVersion,
 		printStudentVersion,
+		QUESTION_TYPE_LABELS,
+		type ExerciseSet,
+		type OpenQuestionExercise,
 		type TrueFalseExercise
 	} from '#lib/util/exerciseExport.ts';
 
@@ -12,25 +15,45 @@
 
 	let text = $derived(modifiedText);
 
+	// A levels: true/false statements. B levels: open questions (cause-effect, inference, viewpoint).
+	let isOpenLevel = $derived(isOpenQuestionLevel(readingLvl));
+
 	let exercises = $state<TrueFalseExercise[]>([]);
+	let openQuestions = $state<OpenQuestionExercise[]>([]);
 	let exercisesSourceText = $state<string | null>(null);
 	let generating = $state(false);
 	let errorMessage = $state<string | null>(null);
 	let showAnswers = $state(true);
 	let copyNote = $state<string | null>(null);
 
+	let exerciseSet = $derived<ExerciseSet>(
+		isOpenLevel ? { kind: 'open', items: openQuestions } : { kind: 'true_false', items: exercises }
+	);
+	let hasExercises = $derived(exerciseSet.items.length > 0);
 	let stale = $derived(exercisesSourceText !== null && exercisesSourceText !== text);
+
+	async function requestExercises(sentText: string) {
+		if (isOpenQuestionLevel(readingLvl)) {
+			const { data, error } = await api.POST('/generate-open-questions', {
+				body: { text: sentText, level: readingLvl, count: 5 }
+			});
+			if (error || !data) throw new Error('Backend palautti virheen.');
+			openQuestions = data.open_questions;
+		} else {
+			const { data, error } = await api.POST('/generate-exercises', {
+				body: { text: sentText, level: readingLvl as CEFRLevel, count: 6 }
+			});
+			if (error || !data) throw new Error('Backend palautti virheen.');
+			exercises = data.true_false;
+		}
+	}
 
 	async function generateExercises() {
 		generating = true;
 		errorMessage = null;
 		const sentText = text;
 		try {
-			const { data, error } = await api.POST('/generate-exercises', {
-				body: { text: sentText, level: readingLvl as CEFRLevel, count: 6 }
-			});
-			if (error || !data) throw new Error('Backend palautti virheen.');
-			exercises = data.true_false;
+			await requestExercises(sentText);
 			exercisesSourceText = sentText;
 		} catch {
 			errorMessage = 'Tehtävien luonti epäonnistui. Yritä uudelleen.';
@@ -41,7 +64,7 @@
 
 	async function copy() {
 		try {
-			await copyStudentVersion(text, exercises);
+			await copyStudentVersion(text, exerciseSet);
 			copyNote = 'Oppilaan versio kopioitu leikepöydälle.';
 		} catch {
 			copyNote = 'Kopiointi epäonnistui.';
@@ -73,9 +96,9 @@
 			</div>
 
 			<aside class="material-questions">
-				<h4>Oikein vai väärin?</h4>
+				<h4>{isOpenLevel ? 'Avoimet kysymykset' : 'Oikein vai väärin?'}</h4>
 
-				{#if exercises.length === 0}
+				{#if !hasExercises}
 					<p class="muted">
 						Tehtävät luodaan tekstistä sellaisena kuin se on nyt, joten tee mahdolliset muokkaukset
 						ensin.
@@ -92,6 +115,36 @@
 						Näytä vastaukset
 					</label>
 
+					{#if isOpenLevel}
+					<ol>
+						{#each openQuestions as q, i (q)}
+							<li>
+								<div class="statement-row">
+									<textarea
+										class="statement"
+										rows="1"
+										bind:value={q.question}
+										aria-label={`Kysymys ${i + 1}`}
+									></textarea>
+									<button
+										type="button"
+										class="remove"
+										title="Poista kysymys"
+										aria-label={`Poista kysymys ${i + 1}`}
+										onclick={() => openQuestions.splice(i, 1)}>×</button
+									>
+								</div>
+								{#if showAnswers}
+									<div class="answer-row">
+										<span class="answer question-type">{QUESTION_TYPE_LABELS[q.question_type]}</span>
+										<span class="model-answer">Mallivastaus: {q.model_answer}</span>
+										<span class="evidence">Tekstissä: ”{q.evidence}”</span>
+									</div>
+								{/if}
+							</li>
+						{/each}
+					</ol>
+				{:else}
 					<ol>
 						{#each exercises as exercise, i (exercise)}
 							<li>
@@ -126,21 +179,24 @@
 							</li>
 						{/each}
 					</ol>
-
-					<div class="export-actions">
-						<button type="button" class="secondary" onclick={copy}>Kopioi oppilaan versio</button>
-						<button
-							type="button"
-							class="secondary"
-							onclick={() => printStudentVersion(text, exercises)}>Tulosta oppilaan versio</button
-						>
-					</div>
-					<p class="muted small">Oppilaan versiossa on teksti ja väitteet ilman vastauksia ja tasoa.</p>
-					{#if copyNote}
-						<p class="muted small" role="status">{copyNote}</p>
-					{/if}
 				{/if}
 
+				<div class="export-actions">
+					<button type="button" class="secondary" onclick={copy}>Kopioi oppilaan versio</button>
+					<button
+						type="button"
+						class="secondary"
+						onclick={() => printStudentVersion(text, exerciseSet)}>Tulosta oppilaan versio</button
+					>
+				</div>
+				<p class="muted small">
+					Oppilaan versiossa on teksti ja {isOpenLevel ? 'kysymykset vastausviivoineen' : 'väitteet'}
+					ilman vastauksia ja tasoa.
+				</p>
+				{#if copyNote}
+					<p class="muted small" role="status">{copyNote}</p>
+				{/if}
+				{/if}
 				{#if errorMessage}
 					<p class="error" role="alert">{errorMessage}</p>
 				{/if}
@@ -153,7 +209,7 @@
 				>
 					{generating
 						? 'Luodaan tehtäviä…'
-						: exercises.length > 0
+						: hasExercises
 							? 'Luo tehtävät uudelleen'
 							: 'Luo tehtävät'}
 				</button>
@@ -296,6 +352,15 @@
 		color: var(--muted);
 		font-size: 12px;
 		font-style: italic;
+	}
+
+	.question-type {
+		background: #e0e7ff;
+		color: #3730a3;
+	}
+
+	.model-answer {
+		font-size: 13px;
 	}
 
 	.toggle {
