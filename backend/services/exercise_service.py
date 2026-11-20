@@ -4,12 +4,15 @@ import logging
 import os
 import random
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import TypeVar
 
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
-from schemas import FalseStatementDraft, TrueFalseDraft, TrueFalseExercise, TrueStatementDraft
+from schemas import (FalseStatementDraft, OpenQuestionDraft, OpenQuestionExercise, OpenQuestionsDraft,
+                     TrueFalseDraft, TrueFalseExercise, TrueStatementDraft)
 from services.llm_service import EXERCISE_LOCAL_MODEL, OLLAMA_OPTIONS, call_llm
 
 logger = logging.getLogger(__name__)
@@ -17,25 +20,32 @@ logger = logging.getLogger(__name__)
 PROMPTS_DIR = Path(__file__).resolve().parent.parent / "prompts"
 EXERCISES_DIR = PROMPTS_DIR / "exercises"
 EXERCISE_ATTEMPTS = 2  # one retry if the model returns JSON that doesn't fit the schema
-EXTRA_STATEMENTS = 1  # asked for on top of the requested count, to replace ones filtered out
+# asked for on top of the requested count, to replace ones filtered out
+EXTRA_STATEMENTS = 1
+EXTRA_QUESTIONS = 1  # the same for open questions
 NEGATION_WORDS = {"ei", "en", "et", "emme", "ette", "eivät"}
 # With these, swapping the number may not make a statement false ("yli 450" -> "yli 100")
-RANGE_WORDS = {"yli", "alle", "vähintään", "ainakin", "enintään", "korkeintaan"}
+RANGE_WORDS = {"yli", "alle", "vähintään",
+               "ainakin", "enintään", "korkeintaan"}
 NUMBER_PATTERN = re.compile(r"\d+(?:\s\d{3})*(?:,\d+)?")
 FACT_STEM_LENGTH = 4  # letters compared when checking a fact appears in a statement
+# Ignored when checking whether a question already contains its own answer
+ANSWER_FILLER_WORDS = {"koska", "sillä", "siksi", "että", "jotta", "kun", "hän", "he", "se", "ne",
+                       "on", "oli", "ovat", "olivat", "ja", "myös"}
+
+
+def _read(path: Path) -> str:
+    return path.read_text(encoding="utf-8").strip()
 
 
 def build_true_false_prompt(text: str, level: str, true_count: int, false_count: int) -> tuple[str, str]:
     """System prompt + user prompt from prompts/exercises/. The language of the statements
     follows the same level description as the adapted text (prompts/levels/), and
     prompts/exercises/levels/ says what the statements test at each level."""
-    def read(path: Path) -> str:
-        return path.read_text(encoding="utf-8").strip()
-
-    system = read(EXERCISES_DIR / "true_false_system.txt")
-    user_template = read(EXERCISES_DIR / "true_false_user.txt")
-    language_spec = read(PROMPTS_DIR / "levels" / f"{level}.txt")
-    exercise_spec = read(EXERCISES_DIR / "levels" / f"{level}.txt")
+    system = _read(EXERCISES_DIR / "true_false_system.txt")
+    user_template = _read(EXERCISES_DIR / "true_false_user.txt")
+    language_spec = _read(PROMPTS_DIR / "levels" / f"{level}.txt")
+    exercise_spec = _read(EXERCISES_DIR / "levels" / f"{level}.txt")
     user = (user_template.replace("{LANGUAGE_SPEC}", language_spec)
             .replace("{EXERCISE_SPEC}", exercise_spec)
             .replace("{LEVEL}", level)
@@ -86,7 +96,8 @@ class _Used:
     One sentence may give several statements, but each fact is tested only once
     (otherwise e.g. "asuu Tampereella" (true) and "asuu Helsingissä" (false) give each other away)."""
     statements: set[str] = field(default_factory=set)
-    facts: dict[str, list[str]] = field(default_factory=dict)  # source sentence -> key facts
+    facts: dict[str, list[str]] = field(
+        default_factory=dict)  # source sentence -> key facts
 
     def has_fact(self, source: str, key_fact: str) -> bool:
         return any(_mentions(f, key_fact) or _mentions(key_fact, f)
@@ -94,7 +105,8 @@ class _Used:
 
     def add(self, draft: TrueStatementDraft | FalseStatementDraft) -> None:
         self.statements.add(_normalize(draft.statement))
-        self.facts.setdefault(_normalize(draft.source_sentence), []).append(draft.key_fact)
+        self.facts.setdefault(_normalize(
+            draft.source_sentence), []).append(draft.key_fact)
 
 
 def _rejection_reason(draft: TrueStatementDraft | FalseStatementDraft, is_false: bool,
@@ -113,7 +125,8 @@ def _rejection_reason(draft: TrueStatementDraft | FalseStatementDraft, is_false:
     if statement == source or _normalize(draft.replacement) == _normalize(draft.key_fact):
         return "nothing changed"
     if _has_negation(statement) and not _has_negation(source):
-        return "false only by negation"  # weak exercise, and the model does it despite the prompt
+        # weak exercise, and the model does it despite the prompt
+        return "false only by negation"
     if not RANGE_WORDS.isdisjoint(_words(statement)):
         # "yli 450" -> "yli 100" is actually true and "yli 600" is undecided
         return "range word makes it ambiguous"
@@ -167,10 +180,27 @@ def _clean_drafts(drafts: list, wanted: int, text: str, is_false: bool, used: _U
                         reason, draft.model_dump())
             continue
         if _normalize(draft.source_sentence) not in norm_text:
-            logger.warning("Source sentence not found in text: %r", draft.source_sentence)
+            logger.warning("Source sentence not found in text: %r",
+                           draft.source_sentence)
         used.add(draft)
         kept.append(draft)
     return kept
+
+
+DraftT = TypeVar("DraftT", bound=BaseModel)
+
+
+async def _ask_for_draft(prompt: str, system: str, draft_model: type[DraftT]) -> DraftT:
+    """Asks the LLM for JSON that fits `draft_model`, retrying if it doesn't."""
+    schema = draft_model.model_json_schema()
+    for attempt in range(1, EXERCISE_ATTEMPTS + 1):
+        raw = await call_llm(prompt, system, OLLAMA_OPTIONS, schema, EXERCISE_LOCAL_MODEL)
+        try:
+            return draft_model.model_validate_json(raw)
+        except ValidationError:
+            logger.warning("Exercise JSON invalid (attempt %d/%d): %r",
+                           attempt, EXERCISE_ATTEMPTS, raw)
+    raise RuntimeError("The model did not return valid exercise JSON.")
 
 
 async def generate_true_false(text: str, level: str, count: int) -> list[TrueFalseExercise]:
@@ -178,27 +208,105 @@ async def generate_true_false(text: str, level: str, count: int) -> list[TrueFal
     true_count = count - false_count
     system, prompt = build_true_false_prompt(
         text, level, true_count + EXTRA_STATEMENTS, false_count + EXTRA_STATEMENTS)
-    schema = TrueFalseDraft.model_json_schema()
-
-    draft = None
-    for attempt in range(1, EXERCISE_ATTEMPTS + 1):
-        raw = await call_llm(prompt, system, OLLAMA_OPTIONS, schema, EXERCISE_LOCAL_MODEL)
-        try:
-            draft = TrueFalseDraft.model_validate_json(raw)
-            break
-        except ValidationError:
-            logger.warning("Exercise JSON invalid (attempt %d/%d): %r", attempt, EXERCISE_ATTEMPTS, raw)
-    if draft is None:
-        raise RuntimeError("The model did not return valid exercise JSON.")
+    draft = await _ask_for_draft(prompt, system, TrueFalseDraft)
 
     used = _Used()
     trues = _clean_drafts(draft.true_statements, true_count, text, False, used)
-    falses = _clean_drafts(draft.false_statements, false_count, text, True, used)
+    falses = _clean_drafts(draft.false_statements,
+                           false_count, text, True, used)
     exercises = (
-        [TrueFalseExercise(statement=d.statement.strip(), answer=True, evidence=d.source_sentence.strip()) for d in trues]
-        + [TrueFalseExercise(statement=d.statement.strip(), answer=False, evidence=d.source_sentence.strip()) for d in falses]
+        [TrueFalseExercise(statement=d.statement.strip(
+        ), answer=True, evidence=d.source_sentence.strip()) for d in trues]
+        + [TrueFalseExercise(statement=d.statement.strip(), answer=False,
+                             evidence=d.source_sentence.strip()) for d in falses]
     )
     if not exercises:
         raise RuntimeError("The model returned no usable statements.")
     random.shuffle(exercises)
     return exercises
+
+
+# --- Open questions (B levels) ---------------------------------------------------------
+
+def build_open_question_prompt(text: str, level: str, count: int) -> tuple[str, str]:
+    """System prompt + user prompt for open questions. Like true/false: the language follows
+    prompts/levels/, and prompts/exercises/open_question_levels/ says what is asked at each level."""
+    system = _read(EXERCISES_DIR / "open_question_system.txt")
+    user_template = _read(EXERCISES_DIR / "open_question_user.txt")
+    language_spec = _read(PROMPTS_DIR / "levels" / f"{level}.txt")
+    exercise_spec = _read(
+        EXERCISES_DIR / "open_question_levels" / f"{level}.txt")
+    user = (user_template.replace("{LANGUAGE_SPEC}", language_spec)
+            .replace("{EXERCISE_SPEC}", exercise_spec)
+            .replace("{LEVEL}", level)
+            .replace("{COUNT}", str(count))
+            .replace("{TEXT}", text.strip()))
+    return system, user
+
+
+def _gives_away(answer: str, question: str) -> bool:
+    """True if every content word of the model answer is already in the question
+    ("Miksi Kalle myöhästyi bussista ja käveli?" / "Koska hän myöhästyi bussista.")."""
+    content = [w for w in _words(answer) if w not in ANSWER_FILLER_WORDS]
+    return bool(content) and _mentions(" ".join(content), question)
+
+
+def _open_question_rejection_reason(draft: OpenQuestionDraft, text_words: list[str],
+                                    used_questions: set[str]) -> str | None:
+    question = _normalize(draft.question)
+    if not question or not draft.model_answer.strip() or not draft.source_sentences.strip():
+        return "empty"
+    if not draft.question.strip().endswith("?"):
+        return "not a question"
+    if question in used_questions:
+        return "repeats a question"
+    if _gives_away(draft.model_answer, draft.question):
+        return "answer given away in the question"
+    for field_text in (draft.question, draft.model_answer):
+        name = _unknown_name(field_text, text_words, "")
+        if name:
+            return f"name not in text: {name}"
+    return None
+
+
+def _position_in_text(source: str, norm_text: str) -> int:
+    """Where the question's source sentences start in the text, for ordering questions in
+    reading order. Only the start is matched, as sentences from different parts of the text
+    are not contiguous. Not found -> after everything else."""
+    pos = norm_text.find(_normalize(source)[:40])
+    return pos if pos >= 0 else len(norm_text)
+
+
+async def generate_open_questions(text: str, level: str, count: int) -> list[OpenQuestionExercise]:
+    system, prompt = build_open_question_prompt(
+        text, level, count + EXTRA_QUESTIONS)
+    draft = await _ask_for_draft(prompt, system, OpenQuestionsDraft)
+
+    norm_text = _normalize(text)
+    text_words = _words(text)
+    used_questions: set[str] = set()
+    kept: list[OpenQuestionDraft] = []
+    for q in draft.questions:
+        if len(kept) == count:
+            break
+        reason = _open_question_rejection_reason(q, text_words, used_questions)
+        if reason:
+            logger.info("Dropped open question (%s): %r",
+                        reason, q.model_dump())
+            continue
+        if _normalize(q.source_sentences) not in norm_text:
+            logger.warning(
+                "Source sentences not found in text: %r", q.source_sentences)
+        used_questions.add(_normalize(q.question))
+        kept.append(q)
+
+    if not kept:
+        raise RuntimeError("The model returned no usable questions.")
+    logger.info("Open question types: %s", dict(
+        Counter(q.question_type for q in kept)))
+
+    kept.sort(key=lambda q: _position_in_text(q.source_sentences, norm_text))
+    return [OpenQuestionExercise(question=q.question.strip(), question_type=q.question_type,
+                                 model_answer=q.model_answer.strip(),
+                                 evidence=q.source_sentences.strip())
+            for q in kept]

@@ -115,7 +115,7 @@
 
 	<div class="output-content">
 		{#if !data}
-			<p class={`!mt-8 text-gray-600 ${loading ? "animate-pulse" : ""}`}>
+			<p class={`text-gray-600${loading ? "animate-pulse" : ""}`}>
 				{loading
 					? "Odota..."
 					: "Ei vielä eriytettyä materiaalia. Lähetä teksti ja odota vastausta."}
