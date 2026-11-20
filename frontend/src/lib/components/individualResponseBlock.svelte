@@ -8,7 +8,7 @@
 		type TrueFalseExercise
 	} from '#lib/util/exerciseExport.ts';
 
-	let { readingLvl, modifiedText }: { readingLvl: string; modifiedText: string } = $props();
+	let { readingLvl, modifiedText, imageUrl = null, first = false }: { readingLvl: string; modifiedText: string; imageUrl?: string | null; first?: boolean; } = $props();
 
 	let text = $derived(modifiedText);
 
@@ -51,114 +51,122 @@
 </script>
 
 <!-- Template vastaukselle-->
-<article class="level-material">
-	<div class="material-header">
-		<h3>{readingLvl}-taso</h3>
-	</div>
-
-	<div class="material-layout">
-		<div class="material-text">
-			<h4>Eriytetty teksti</h4>
-			<textarea
-				value={text}
-				oninput={(e) => (text = e.currentTarget.value)}
-				aria-label="Eriytetty teksti (muokattavissa)"
-			></textarea>
+<div class="print-page">
+	{#if imageUrl}
+		<div class="print-image">
+        	<img src={imageUrl} alt="Tekstiin liittyvä tekoälyn luoma kuva" />
+    	</div>
+	{/if}
+	<article class:print-first={first} class="level-material">
+		<div class="material-header">
+			<h3>{readingLvl}-taso</h3>
 		</div>
 
-		<aside class="material-questions">
-			<h4>Oikein vai väärin?</h4>
+		<div class="material-layout">
+			<div class="material-text">
+				<h4>Eriytetty teksti</h4>
+				<textarea
+					value={text}
+					oninput={(e) => (text = e.currentTarget.value)}
+					aria-label="Eriytetty teksti (muokattavissa)"
+				></textarea>
+			</div>
 
-			{#if exercises.length === 0}
-				<p class="muted">
-					Tehtävät luodaan tekstistä sellaisena kuin se on nyt, joten tee mahdolliset muokkaukset
-					ensin.
-				</p>
-			{:else}
-				{#if stale}
-					<p class="notice">
-						Tekstiä on muokattu tehtävien luomisen jälkeen. Tarkista tehtävät tai luo ne uudelleen.
+			<aside class="material-questions">
+				<h4>Oikein vai väärin?</h4>
+
+				{#if exercises.length === 0}
+					<p class="muted">
+						Tehtävät luodaan tekstistä sellaisena kuin se on nyt, joten tee mahdolliset muokkaukset
+						ensin.
 					</p>
-				{/if}
+				{:else}
+					{#if stale}
+						<p class="notice">
+							Tekstiä on muokattu tehtävien luomisen jälkeen. Tarkista tehtävät tai luo ne uudelleen.
+						</p>
+					{/if}
 
-				<label class="toggle">
-					<input type="checkbox" bind:checked={showAnswers} />
-					Näytä vastaukset
-				</label>
+					<label class="toggle">
+						<input type="checkbox" bind:checked={showAnswers} />
+						Näytä vastaukset
+					</label>
 
-				<ol>
-					{#each exercises as exercise, i (exercise)}
-						<li>
-							<div class="statement-row">
-								<textarea
-									class="statement"
-									rows="1"
-									bind:value={exercise.statement}
-									aria-label={`Väite ${i + 1}`}
-								></textarea>
-								<button
-									type="button"
-									class="remove"
-									title="Poista väite"
-									aria-label={`Poista väite ${i + 1}`}
-									onclick={() => exercises.splice(i, 1)}>×</button
-								>
-							</div>
-							{#if showAnswers}
-								<div class="answer-row">
+					<ol>
+						{#each exercises as exercise, i (exercise)}
+							<li>
+								<div class="statement-row">
+									<textarea
+										class="statement"
+										rows="1"
+										bind:value={exercise.statement}
+										aria-label={`Väite ${i + 1}`}
+									></textarea>
 									<button
 										type="button"
-										class={['answer', exercise.answer ? 'is-true' : 'is-false']}
-										title="Vaihda vastaus"
-										onclick={() => (exercise.answer = !exercise.answer)}
+										class="remove"
+										title="Poista väite"
+										aria-label={`Poista väite ${i + 1}`}
+										onclick={() => exercises.splice(i, 1)}>×</button
 									>
-										{exercise.answer ? 'Oikein' : 'Väärin'}
-									</button>
-									<span class="evidence">Tekstissä: ”{exercise.evidence}”</span>
 								</div>
-							{/if}
-						</li>
-					{/each}
-				</ol>
+								{#if showAnswers}
+									<div class="answer-row">
+										<button
+											type="button"
+											class={['answer', exercise.answer ? 'is-true' : 'is-false']}
+											title="Vaihda vastaus"
+											onclick={() => (exercise.answer = !exercise.answer)}
+										>
+											{exercise.answer ? 'Oikein' : 'Väärin'}
+										</button>
+										<span class="evidence">Tekstissä: ”{exercise.evidence}”</span>
+									</div>
+								{/if}
+							</li>
+						{/each}
+					</ol>
 
-				<div class="export-actions">
-					<button type="button" class="secondary" onclick={copy}>Kopioi oppilaan versio</button>
-					<button
-						type="button"
-						class="secondary"
-						onclick={() => printStudentVersion(text, exercises)}>Tulosta oppilaan versio</button
-					>
-				</div>
-				<p class="muted small">Oppilaan versiossa on teksti ja väitteet ilman vastauksia ja tasoa.</p>
-				{#if copyNote}
-					<p class="muted small" role="status">{copyNote}</p>
+					<div class="export-actions">
+						<button type="button" class="secondary" onclick={copy}>Kopioi oppilaan versio</button>
+						<button
+							type="button"
+							class="secondary"
+							onclick={() => printStudentVersion(text, exercises)}>Tulosta oppilaan versio</button
+						>
+					</div>
+					<p class="muted small">Oppilaan versiossa on teksti ja väitteet ilman vastauksia ja tasoa.</p>
+					{#if copyNote}
+						<p class="muted small" role="status">{copyNote}</p>
+					{/if}
 				{/if}
-			{/if}
 
-			{#if errorMessage}
-				<p class="error" role="alert">{errorMessage}</p>
-			{/if}
+				{#if errorMessage}
+					<p class="error" role="alert">{errorMessage}</p>
+				{/if}
 
-			<button
-				type="button"
-				class="generate"
-				onclick={generateExercises}
-				disabled={generating || !text.trim()}
-			>
-				{generating
-					? 'Luodaan tehtäviä…'
-					: exercises.length > 0
-						? 'Luo tehtävät uudelleen'
-						: 'Luo tehtävät'}
-			</button>
-		</aside>
-	</div>
-</article>
+				<button
+					type="button"
+					class="generate"
+					onclick={generateExercises}
+					disabled={generating || !text.trim()}
+				>
+					{generating
+						? 'Luodaan tehtäviä…'
+						: exercises.length > 0
+							? 'Luo tehtävät uudelleen'
+							: 'Luo tehtävät'}
+				</button>
+			</aside>
+		</div>
+	</article>
+</div>
 
 <!-- Tyyliiblokki -->
 <style>
 
 	textarea {
+		field-sizing: content;
 		display: block;
 		width: 100%;
 		min-height: 200px;
@@ -173,8 +181,8 @@
 	}
 
 	textarea:focus {
-    border-color: var(--green);
-    box-shadow: none;
+    	border-color: var(--green);
+    	box-shadow: none;
     }
 
 	h4 {
@@ -360,6 +368,73 @@
 
 	h4 {
 		font-weight: bolder;
+	}
+
+	/* Kuva piilotetaan normaalissa näkymässä */
+	.print-image {
+    	display: none;
+	}
+
+	@media print {
+    	.print-page {
+        	display: block;
+        	break-inside: avoid;
+        	page-break-inside: avoid;
+    	}
+
+    	.print-page:not(:first-child) {
+        	break-before: page;
+        	page-break-before: always;
+    	}
+
+    	.level-material {
+        	break-before: auto !important;
+        	page-break-before: auto !important;
+        	margin-bottom: 0;
+        	border: none;
+        	border-radius: 0;
+        	overflow: visible;
+    	}
+
+    	.print-image {
+        	display: block;
+        	width: min(100%, 250px);
+        	aspect-ratio: 1;
+        	margin: 0 auto 24px;
+        	overflow: hidden;
+        	break-after: avoid;
+        	page-break-after: avoid;
+    	}
+
+    	.print-image img {
+        	display: block;
+        	width: 100%;
+        	height: 100%;
+        	object-fit: contain;
+    	}
+
+		/* Piilota painikkeet */
+    	button,
+    	.generate,
+    	.export-actions,
+    	.toggle,
+    	.remove {
+        	display: none !important;
+    	}
+
+		.answer {
+    		display: inline-block !important;
+    		border: none;
+    		print-color-adjust: exact;
+    		-webkit-print-color-adjust: exact;
+		}
+
+    	/* Piilota tehtävien luontiin liittyvät ylimääräiset ilmoitukset */
+    	.muted,
+    	.notice,
+    	.error {
+        	display: none !important;
+    	}
 	}
 
 	@media (max-width: 900px) {
