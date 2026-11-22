@@ -17,7 +17,7 @@ LOCAL_MODELS = [
 ]
 
 OLLAMA_URL = "http://127.0.0.1:11434"
-LOCAL_MODEL = LOCAL_MODELS[0]  # Change this to the model you want to use
+LOCAL_MODEL = LOCAL_MODELS[2]  # Change this to the model you want to use
 # Gemma 4 for exercise generation: fallback to LOCAL_MODEL if not installed
 EXERCISE_LOCAL_MODEL = LOCAL_MODELS[1]
 OLLAMA_TIMEOUT = 600

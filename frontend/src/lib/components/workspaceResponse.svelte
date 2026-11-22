@@ -1,6 +1,7 @@
 <!-- Koodiblokki -->
 <script lang="ts">
 	import { onDestroy } from "svelte";
+	import { api } from "#lib/conf/generalConf.ts";
 	import type { components } from "../api/schema";
 	import ResponseBlock from "./individualResponseBlock.svelte";
 
@@ -31,26 +32,21 @@
 		imageError = null;
 
 		try {
-			const result = await fetch("http://84.250.74.69:8000/generate-image", {
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json"
-				},
-				body: JSON.stringify({
+			const { data: blob, response, error } = await api.POST("/generate-image", {
+				body: {
 					prompt: text,
 					steps: 2,
 					width: 512,
 					height: 512
-				})
+				},
+				parseAs: "blob"
 			});
 
-			if (!result.ok) {
-				throw new Error("Kuvan generointi epäonnistui.")
+			if (error || !response.ok || !blob) {
+				throw new Error("Kuvan generointi epäonnistui.");
 			}
 
-			const blob = await result.blob();
-
-        	imageUrl = URL.createObjectURL(blob);
+			imageUrl = URL.createObjectURL(blob);
 
 		} catch (error) {
 			console.error(error);

@@ -16,7 +16,7 @@ from services.exercise_service import generate_true_false
 
 logger = logging.getLogger(__name__)
 
-app = FastAPI()
+app = FastAPI(root_path="/api")
 
 app.add_middleware(
     CORSMiddleware,
