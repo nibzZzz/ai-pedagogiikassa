@@ -85,3 +85,43 @@ class TrueFalseDraft(BaseModel):
     model_config = ConfigDict(extra="forbid")
     true_statements: list[TrueStatementDraft]
     false_statements: list[FalseStatementDraft]
+
+
+# Open reading comprehension questions. B levels get these instead of true/false statements.
+OpenQuestionLevel = Literal["B1", "B2"]
+# cause_effect: why / what followed (stated in the text), inference: not stated but clearly
+# deducible, viewpoint: whose opinion / how views differ / what the writer emphasises
+QuestionType = Literal["cause_effect", "inference", "viewpoint"]
+
+
+class GenerateOpenQuestionsRequest(BaseModel):
+    text: str = Field(min_length=1)  # the adapted text as the teacher left it, edits included
+    level: OpenQuestionLevel
+    count: int = Field(default=5, ge=2, le=8)
+
+
+class OpenQuestionExercise(BaseModel):
+    question: str
+    question_type: QuestionType
+    model_answer: str  # for the teacher; the student answers in their own words
+    evidence: str  # sentence(s) from the text the answer is based on, for the teacher
+
+
+class GenerateOpenQuestionsResponse(BaseModel):
+    level: OpenQuestionLevel
+    open_questions: list[OpenQuestionExercise]
+
+
+# Sent to the LLM as a JSON schema. The model picks the sentences and the type and writes the
+# answer before the question, so every question it writes has an answer in the text.
+class OpenQuestionDraft(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    source_sentences: str
+    question_type: QuestionType
+    model_answer: str
+    question: str
+
+
+class OpenQuestionsDraft(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    questions: list[OpenQuestionDraft]

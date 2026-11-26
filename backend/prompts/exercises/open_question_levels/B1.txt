@@ -1,0 +1,7 @@
+- Kysymykset auttavat löytämään tekstin keskeiset tiedot, yhdistämään tekstin eri tietoja ja tekemään yksinkertaisia päätelmiä ja tulkintoja.
+- Tee sekä syy-seuraus-kysymyksiä (cause_effect) että päätelmäkysymyksiä (inference).
+  - Syy-seuraus-kysymyksissä voit kysyä esim. miksi jotain tapahtui, mikä vaikutti johonkin, mitkä olivat syyt tai miten jokin vaikutti johonkin.
+  - Päätelmäkysymyksissä voit kysyä esim. mitä tekstistä voi päätellä, miltä henkilöstä voisi tuntua tai miksi jokin oli tärkeää. Vastauksen pitää olla helppo päätellä tekstistä.
+- Älä tee näkökulmakysymyksiä (viewpoint).
+- Kysymys voi yhdistää tietoa tekstin eri kohdista. Kopioi silloin kaikki lauseet kenttään "source_sentences".
+- Kysy konkreettisesti ja selkeästi.

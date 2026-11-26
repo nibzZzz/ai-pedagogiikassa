@@ -8,10 +8,10 @@ from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
 
 from util.conf import USE_EXAMPLE_IMAGE
-from schemas import GenerateEvaluationRequest, GenerateEvaluationResponse, GenerateImageRequest, GenerateTextPackageRequest, GenerateTextPackageResponse, GenerateTextRequest, GenerateTextResponse, GenerateExercisesRequest, GenerateExercisesResponse, NoticesResponse
+from schemas import GenerateEvaluationRequest, GenerateEvaluationResponse, GenerateImageRequest, GenerateTextPackageRequest, GenerateTextPackageResponse, GenerateTextRequest, GenerateTextResponse, GenerateExercisesRequest, GenerateExercisesResponse, GenerateOpenQuestionsRequest, GenerateOpenQuestionsResponse, NoticesResponse
 from services.image_service import OUTPUT_DIR, generate_image
 from services.llm_service import evaluate_text_level, generate_text, generate_free_text, ui_notices
-from services.exercise_service import generate_true_false
+from services.exercise_service import generate_open_questions, generate_true_false
 
 
 logger = logging.getLogger(__name__)
@@ -95,6 +95,22 @@ async def generate_exercises_endpoint(request: GenerateExercisesRequest):
         ) from exc
 
 
+# Open reading comprehension questions for B levels (cause-effect, inference, viewpoint).
+# Levels other than B1/B2 are rejected with 422 by the request schema.
+@app.post("/generate-open-questions", response_model=GenerateOpenQuestionsResponse)
+async def generate_open_questions_endpoint(request: GenerateOpenQuestionsRequest):
+    try:
+        questions = await generate_open_questions(request.text, request.level, request.count)
+        return GenerateOpenQuestionsResponse(level=request.level, open_questions=questions)
+
+    except Exception as exc:
+        logger.exception("Open question generation failed")
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to generate open questions."
+        ) from exc
+
+
 @app.post("/generate-image", response_class=Response)
 async def generate_image_endpoint(request: GenerateImageRequest):
     try:
@@ -143,8 +159,6 @@ async def generate_image_endpoint(request: GenerateImageRequest):
 @app.post("/evaluate", response_model=GenerateEvaluationResponse)
 async def evaluate_endpoint(request: GenerateEvaluationRequest):
     try:
-        # Here you would implement the logic to evaluate the text and determine its CEFR level.
-        # For demonstration purposes, let's assume we have a function `evaluate_text_level`.
         evaluated_level = await evaluate_text_level(request.text)
         return GenerateEvaluationResponse(evaluated_text=evaluated_level)
 
